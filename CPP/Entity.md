@@ -22,6 +22,7 @@ This class serves as the foundation for all 3D objects in a world. It provides a
 | tags | set<[WString](WString.md)> | read-only container of tags |
 | velocity | [xVec3](xVec3.md) | read-only linear velocity |
 | [AddComponent](Entity_AddComponent.md) | Method | adds an entity component |
+| [AddBuoyancyForce](Entity_AddBuoyancyForce.md) | Method | apply buoyancy forces for fluids |
 | [AddForce](Entity_AddForce.md) | Method | apply linear force to the entity |
 | [AddPointForce](Entity_AddPointForce.md) | Method | apply linear force at a specific point |
 | [AddTag](Entity_AddTag.md) | Method | adds a tag |
