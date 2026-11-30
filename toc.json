@@ -1067,6 +1067,10 @@
                             "hideFromLua": true
                         },
                         {
+                            "title": "AddBuoyancyForce",
+                            "filename": "Entity_AddBuoyancyForce"
+                        },
+                        {
                             "title": "AddForce",
                             "filename": "Entity_AddForce"
                         },
