@@ -9,7 +9,7 @@ When generating or refactoring code for Leadwerks 5, strictly follow these archi
 1. **Standalone Examples vs. Entity Logic**: The code examples in the Programming Reference are written as standalone `main.lua` or `main.cpp` files (initializing windows, worlds, and main loops) to demonstrate isolated API calls. **However, users asking for gameplay logic almost always want an Entity Component (C++) or Entity Script (Lua)** rather than a standalone `main` loop. Do not include `CreateWindow`, `CreateWorld`, or `while window:Closed()` loops unless the user explicitly asks for a standalone application setup.
 2. **Lua Entity Scripts (Single Script Model)**: In Lua, an entity uses a **single attached script**. Custom properties, state variables, and methods are added directly as fields on the `self` (entity) table (e.g., `self.speed = 5.0` or `function Script:Update()`). Do not attempt to attach multiple script files to one entity in Lua.
 3. **C++ Entity Components (Multi-Component Model)**: In C++, entities use a modular **Component system** where **multiple components can be attached to a single entity** (`entity->AddComponent<MyComponent>()`). Each component inherits from `Component` and overrides virtual lifecycle methods (`Start()`, `Update()`, `Collision()`, etc.).
-4. **Namespace & Naming**: Never use `Leadwerks` namespaces or prefixes. In C++, use `using namespace Leadwerks;`.
+4. **Namespace & Naming**: Never use `UltraEngine` namespaces or prefixes. In C++, use `using namespace Leadwerks;`.
 
 
 ## Reference Lua Entity Scripts
@@ -2681,6 +2681,4652 @@ end
 ```
 
 ## Reference C++ Entity Components
+
+### C++ Component Template: AI/Enemy.cpp
+```cpp
+#include "Leadwerks.h"
+#include "Enemy.h"
+
+void Enemy::Start()
+{
+    auto entity = GetEntity();
+    auto model = entity->As<Model>();
+    if (navmesh)
+    {
+        agent = CreateNavAgent(navmesh, 0.5, 1.8);
+        agent->SetPosition(entity->GetPosition(true));
+        agent->SetRotation(entity->GetRotation(true).y);
+        entity->SetPosition(0, 0, 0);
+        entity->SetRotation(0, 180, 0);
+        entity->Attach(agent);
+    }
+    entity->SetNavObstacle(false);
+    entity->SetCollisionType(COLLISION_PLAYER);
+    entity->SetMass(0);
+    entity->SetPhysicsMode(PHYSICS_RIGIDBODY);
+    Player::Start();
+}
+
+void Enemy::Enable()
+{
+    BaseComponent::Enable();
+    if (sound_alert)
+    {
+        auto target = this->target.lock();
+        if (target)
+        {
+            auto entity = GetEntity();
+            entity->EmitSound(sound_alert, 50);
+        }
+    }
+}
+
+void Enemy::Damage(const int amount, shared_ptr<Entity> attacker)
+{
+    Player::Damage(amount, attacker);
+    if (GetHealth() <= 0) return;
+    auto entity = GetEntity();
+    if (target.lock() == NULL and attacker != entity) target = attacker;// Make him angry if someone hurts him!    
+}
+
+void Enemy::Kill(shared_ptr<Entity> killer)
+{
+    if (not alive) return;
+    auto entity = GetEntity();
+    auto model = entity->As<Model>();
+    alive = false;
+    if (model) model->Animate("death", 1, 250, ANIMATION_ONCE);
+    if (agent) agent->Stop();
+    entity->Detach();
+    agent = NULL;
+    entity->SetCollisionType(COLLISION_NONE);
+    entity->SetPickMode(PICK_NONE);
+}
+
+bool Enemy::Load(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const LoadFlags flags, std::shared_ptr<Object> extra)
+{
+    if (properties["alertsound"].is_string())
+    {
+        sound_alert = LoadSound(std::string(properties["alertsound"]));
+    }
+    for (int n = 0; n < 2; ++n)
+    {
+        std::string key = "attacksound" + String(n + 1);
+        if (properties[key].is_string())
+        {
+            sound_attack[n] = LoadSound(std::string(properties[key]));
+        }
+    }
+    if (properties["runspeed"].is_number()) runspeed = properties["runspeed"];
+    if (properties["walkspeed"].is_number()) walkspeed = properties["walkspeed"];
+    target.reset();
+    if (properties["target"].is_string())
+    {
+        target = scene->GetEntity(std::string(properties["target"]));
+    }
+    navmesh = NULL;
+    if (not scene->navmeshes.empty()) navmesh = scene->navmeshes[0];
+    return BaseComponent::Load(properties, binstream, scene, flags, extra);;
+}
+
+bool Enemy::Save(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const SaveFlags flags, std::shared_ptr<Object> extra)
+{
+    properties["runspeed"] = runspeed;
+    properties["walkspeed"] = walkspeed;
+    auto target = this->target.lock();
+    if (target) properties["target"] = std::string(target->GetUuid());
+
+    return BaseComponent::Save(properties, binstream, scene, flags, extra);
+}
+
+bool Enemy::RayFilter(shared_ptr<Entity> entity, shared_ptr<Object> extra)
+{
+    if (entity == extra) return false;
+    auto type = entity->GetCollisionType();
+    return (type == COLLISION_SCENE or type == COLLISION_PROP);
+}
+
+std::shared_ptr<Player> Enemy::GetEntityPlayer(shared_ptr<Entity> entity)
+{
+    for (auto c : entity->components)
+    {
+        auto player = c->As<Player>();
+        if (player) return player;
+    }
+    return nullptr;
+}
+
+void Enemy::ScanForTarget()
+{
+    auto entity = GetEntity();
+    auto world = entity->GetWorld();
+    if (world)
+    {
+        // We only want to perform this about twice each second, staggering the operation between different entities
+        auto now = world->GetTime();
+        if (now < nextscanfortargettime) return;
+        nextscanfortargettime = now + Random(100, 200);
+
+        auto temp = entity->GetPickMode();
+        entity->SetPickMode(PICK_NONE);
+        //auto entities = world->GetTaggedEntities("player");
+        Vec3 pos;
+        float dist;
+        for (auto wptr : players)
+        {
+            auto player = wptr.lock();
+            if (not player) continue;
+            if (player == Self()) continue;
+            if (player->GetHealth() <= 0) continue;
+            if (player->GetTeam() == GetTeam()) continue;
+            auto e = player->GetEntity();
+            if (not e) continue;
+            dist = e->GetDistance(entity);
+            if (dist > scanrange) continue;
+            /*if (dist > sensingrange)
+            {
+                pos = TransformPoint(e->GetPosition(true), NULL, entity);
+                if (pos.z < 0.0f) continue;
+            }*/
+            auto temp2 = e->GetPickMode();
+            e->SetPickMode(PICK_NONE);
+            auto pick = world->Pick(entity->GetPosition(true) + Vec3(0, eyeheight, 0), e->GetBounds(BOUNDS_RECURSIVE).center, 0, true, RayFilter, entity);
+            e->SetPickMode(temp2);
+            if (not pick.entity)
+            {
+                target = e;
+                if (sound_alert) entity->EmitSound(sound_alert, 50);
+                break;
+            }
+        }
+        entity->SetPickMode(temp);
+    }
+}
+
+```
+
+### C++ Component Template: AI/Enemy.h
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "../BaseComponent.h"
+#include "../Player/Player.h"
+
+using namespace Leadwerks;
+
+class Enemy : public Player
+{
+    uint64_t nextscanfortargettime = 0ull;
+	
+public:
+    std::shared_ptr<Sound> sound_alert;
+    std::array<std::shared_ptr<Sound>, 2> sound_attack;
+    float eyeheight = 1.65f;
+    float runspeed = 4;
+    float walkspeed = 2;
+    float scanrange = 100;
+    float sensingrange = 2;
+    std::weak_ptr<Entity> target;
+    std::shared_ptr<NavAgent> agent;
+    std::shared_ptr<NavMesh> navmesh;
+    bool alive = true;
+    bool attacking = false;
+
+    virtual std::shared_ptr<Player> Enemy::GetEntityPlayer(shared_ptr<Entity> entity);
+    virtual void Enable();
+    virtual void Damage(const int health, shared_ptr<Entity> attacker);
+    virtual void Kill(shared_ptr<Entity> killer);
+    virtual void ScanForTarget();
+    virtual void Start();
+    virtual bool Load(table& properties, std::shared_ptr<Stream> binstream, std::shared_ptr<Scene> scene, const LoadFlags flags, std::shared_ptr<Object> extra);
+    virtual bool Save(table& properties, std::shared_ptr<Stream> binstream, std::shared_ptr<Scene> scene, const SaveFlags flags, std::shared_ptr<Object> extra);
+
+    static bool RayFilter(shared_ptr<Entity> entity, shared_ptr<Object> extra);
+};
+```
+
+### C++ Component Template: AI/Monster.cpp
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "Monster.h"
+
+using namespace Leadwerks;
+
+Monster::Monster()
+{ 
+    //name = "Monster";
+    team = 2;
+}
+
+void Monster::Start()
+{
+    auto entity = GetEntity();
+    auto model = entity->As<Model>();
+    if (model)
+    {
+        auto seq = model->FindAnimation("attack1");
+        if (seq != -1)
+        {
+            int count = model->CountAnimationFrames(seq);
+            model->skeleton->AddHook(seq, count - 1, EndAttackHook, Self());
+        }
+        seq = model->FindAnimation("attack2");
+        if (seq != -1)
+        {
+            int count = model->CountAnimationFrames(seq);
+            model->skeleton->AddHook(seq, count - 1, EndAttackHook, Self());
+        }
+    }
+    Enemy::Start();
+} 
+
+void Monster::EndAttackHook(shared_ptr<Skeleton> skeleton, shared_ptr<Object> extra)
+{
+    auto monster = std::dynamic_pointer_cast<Monster>(extra);
+    if (monster)
+    {
+        /*if (not monster->attackfinished)
+        {
+            monster->attackfinished = true;
+            auto target = monster->target.lock();
+            auto entity = monster->GetEntity();
+            float attackrange = 2.5;
+            if (entity->GetDistance(target) < attackrange)
+            {
+                for (auto c : target->components)
+                {
+                    auto base = c->As<BaseComponent>();
+                    if (base) base->Damage(1, entity);
+                }
+            }
+        }*/
+        monster->attacking = false;
+    }
+}
+
+void Monster::Update()
+{
+    if (not GetEnabled()) return;
+
+    auto entity = GetEntity();    
+    
+    // Exit if dead
+    for (auto c : entity->components)
+    {
+        auto player = c->As<Player>();
+        if (player)
+        {
+            if (player->GetHealth() <= 0) return;
+        }
+    }
+    
+    auto model = entity->As<Model>();
+
+    auto target = this->target.lock();
+
+    // Stop attacking if target is dead
+    if (target)
+    {
+        for (auto c : target->components)
+        {
+            auto player = c->As<Player>();
+            if (player)
+            {
+                if (player->GetHealth() <= 0)
+                {
+                    target = NULL;
+                    if (agent) agent->Stop();
+                }
+            }
+        }
+    }
+
+    if (attacking == true and target != NULL)
+    {
+        float a = ATan(entity->matrix.t.x - target->matrix.t.x, entity->matrix.t.z - target->matrix.t.z);
+        if (agent)
+        {
+            agent->SetRotation(a + 180);
+        }
+        if (not attackfinished)
+        {
+            auto world = entity->GetWorld();
+            if (world)
+            {
+                if (world->GetTime() - meleeattacktime > 300)
+                {
+                    attackfinished = true;
+                    auto entity = GetEntity();
+                    float attackrange = 3.0f;
+                    auto pos = entity->GetPosition(true);
+                    auto dest = target->GetPosition(true) + target->GetVelocity();
+                    if (pos.DistanceToPoint(dest) < attackrange)
+                    //if (entity->GetDistance(target) < attackrange)
+                    {
+                        for (auto c : target->components)
+                        {
+                            auto base = c->As<BaseComponent>();
+                            if (base) base->Damage(20, entity);
+                        }
+                    }
+                }
+            }
+        }
+        return;
+    }
+    
+    //if (target and target->health <= 0) target = NULL;
+    if (not target) ScanForTarget();
+    if (target)
+    {
+        float d = entity->GetDistance(target);
+        if (d > 3.0f)
+        {
+            if (agent) agent->Navigate(target->GetPosition(true));
+            agent->SetMaxSpeed(6);
+            if (model)
+            {
+                model->Animate("run");
+            }
+        }
+        else
+        {
+            if (agent) agent->Stop();
+            if (not attacking)
+            {
+                auto world = entity->GetWorld();
+                if (world) meleeattacktime = world->GetTime();
+                int index = Round(Random(1, 2));
+                if (model) model->Animate("attack" + String(index), 1, 100, ANIMATION_ONCE);
+                if (Round(Random(2)) == 0)
+                {
+                    index = Round(Random(0, 1));
+                    if (sound_attack[index]) entity->EmitSound(sound_attack[index]);
+                }
+                attacking = true;
+                attackfinished = false;
+            }
+            //if (model) model->Animate("idle");
+        }
+    }
+    else
+    {
+        if (model) model->Animate("idle", 1.0, 250, ANIMATION_LOOP, Random(1000));
+    }
+}
+
+void Monster::Collide(shared_ptr<Entity> collidedentity, const Vec3& position, const Vec3& normal, const float speed)
+{
+    
+}
+
+std::any Monster::CallMethod(shared_ptr<Component> caller, const WString& name, const std::vector<std::any>& args)
+{
+    if (name == "Enable")
+    {
+        Enable();
+    }
+    else if (name == "Disable")
+    {
+        Disable();
+    }
+    return false;
+}
+
+//This method will work with simple components
+shared_ptr<Component> Monster::Copy()
+{
+    return std::make_shared<Monster>(*this);
+}
+```
+
+### C++ Component Template: AI/Monster.h
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "Enemy.h"
+
+using namespace Leadwerks;
+
+class Monster : public Enemy//Component
+{
+    bool attackfinished = false;
+public: 
+    int attackanimation = 0;
+    uint64_t meleeattacktime = 0;
+	
+	/*
+	int health = 100;// "Health"
+	int team = 0;// "Team" ["Good", "Bad", "Neutral"]
+	bool enabled = true;// "Enabled"
+	WString alertsound = "";// "Alert sound" SOUND
+	WString attacksound1 = "";// "Attack sound 1" SOUND
+	WString attacksound2 = "";// "Attack sound 2" SOUND
+	shared_ptr<Entity> target;// "Target"
+	virtual void Enable();//in
+	*/
+	
+    Monster();
+
+    virtual void Start();
+    virtual void Update();
+    virtual void Collide(std::shared_ptr<Entity> collidedentity, const Vec3& position, const Vec3& normal, const float speed);
+    virtual std::shared_ptr<Component> Copy();
+    static void EndAttackHook(shared_ptr<Skeleton> skeleton, shared_ptr<Object> extra);
+    virtual std::any CallMethod(shared_ptr<Component> caller, const WString& name, const std::vector<std::any>& args);
+};
+```
+
+### C++ Component Template: Appearance/ChangeEmission.cpp
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "ChangeEmission.h"
+
+using namespace Leadwerks;
+
+ChangeEmission::ChangeEmission()
+{ 
+    //name = "ChangeEmission";
+}
+
+bool ChangeEmission::Load(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const LoadFlags flags, std::shared_ptr<Object> extra)
+{
+    if (properties["soundfile"].is_string())
+    {
+        String path = properties["soundfile"];
+        if (not path.empty()) sound = LoadSound(path);
+    }
+    if (properties["color1"].is_array() and properties["color1"].size() >= 3)
+    {
+        color0.r = properties["color1"][0];
+        color0.g = properties["color1"][1];
+        color0.b = properties["color1"][2];
+    }
+    if (properties["color2"].is_array() and properties["color2"].size() >= 3)
+    {
+        color1.r = properties["color2"][0];
+        color1.g = properties["color2"][1];
+        color1.b = properties["color2"][2];
+    }
+    if (properties["color3"].is_array() and properties["color3"].size() >= 3)
+    {
+        color2.r = properties["color3"][0];
+        color2.g = properties["color3"][1];
+        color2.b = properties["color3"][2];
+    }
+    if (properties["recursive"].is_boolean()) recursive = properties["recursive"];
+    return true;
+}
+
+bool ChangeEmission::Save(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const SaveFlags flags, std::shared_ptr<Object> extra)
+{
+    properties["color1"] = {};
+    properties["color1"][0] = color0.r;
+    properties["color1"][1] = color0.g;
+    properties["color1"][2] = color0.b;
+
+    properties["color2"] = {};
+    properties["color2"][0] = color1.r;
+    properties["color2"][1] = color1.g;
+    properties["color2"][2] = color1.b;
+
+    properties["color3"] = {};
+    properties["color3"][0] = color2.r;
+    properties["color3"][1] = color2.g;
+    properties["color3"][2] = color2.b;
+
+    return true;
+}
+
+std::any ChangeEmission::CallMethod(shared_ptr<Component> caller, const WString& name, const std::vector<std::any>& args)
+{
+    auto entity = GetEntity();
+    if (GetEnabled())
+    {
+        if (name == "SetColor1")
+        {
+            entity->SetEmissionColor(color0.r, color0.g, color0.b, recursive);
+            if (sound) entity->EmitSound(sound, soundrange / 100.0f, soundvolume / 100.0f);
+            return false;
+        }
+        else if (name == "SetColor2")
+        {
+            entity->SetEmissionColor(color1.r, color1.g, color1.b, recursive);
+            if (sound) entity->EmitSound(sound, soundrange / 100.0f, soundvolume / 100.0f);
+            return false;
+        }
+        else if (name == "SetColor3")
+        {
+            entity->SetEmissionColor(color2.r, color2.g, color2.b, recursive);
+            if (sound) entity->EmitSound(sound, soundrange / 100.0f, soundvolume / 100.0f);
+            return false;
+        }
+    }
+    return BaseComponent::CallMethod(caller, name, args);
+}
+
+//This method will work with simple components
+shared_ptr<Component> ChangeEmission::Copy()
+{
+    return std::make_shared<ChangeEmission>(*this);
+}
+```
+
+### C++ Component Template: Appearance/ChangeEmission.h
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "../BaseComponent.h"
+
+using namespace Leadwerks;
+
+class ChangeEmission : public BaseComponent//Component
+{
+public: 
+    bool recursive = false;//"Recursive"
+    Vec3 color0;//"Color 1" COLOR
+    Vec3 color1;//"Color 2" COLOR
+    Vec3 color2;//"Color 3" COLOR
+    WString soundfile;//"Sound file" SOUND
+    float soundvolume = 100;//"Sound volume"
+    float soundrange = 1000;//"Sound range"
+    bool once = true;//"Use once"
+    shared_ptr<Sound> sound;
+
+    ChangeEmission();
+	
+	/*
+	virtual void SetColor1();//in
+	virtual void SetColor2();//in
+	virtual void SetColor3();//in
+	*/
+
+    virtual std::any CallMethod(shared_ptr<Component> caller, const WString& name, const std::vector<std::any>& args);
+	virtual bool Load(table& properties, std::shared_ptr<Stream> binstream, std::shared_ptr<Scene> scene, const LoadFlags flags, std::shared_ptr<Object> extra);
+    virtual bool Save(table& properties, std::shared_ptr<Stream> binstream, std::shared_ptr<Scene> scene, const SaveFlags flags, std::shared_ptr<Object> extra);
+    virtual std::shared_ptr<Component> Copy();
+};
+```
+
+### C++ Component Template: Appearance/ChangeVisibility.cpp
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "ChangeVisibility.h"
+
+using namespace Leadwerks;
+
+ChangeVisibility::ChangeVisibility()
+{ 
+    //name = "ChangeVisibility";
+}
+
+bool ChangeVisibility::Load(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const LoadFlags flags, std::shared_ptr<Object> extra)
+{
+    if (properties["soundfile"].is_string())
+    {
+        String path = properties["soundfile"];
+        if (not path.empty()) sound = LoadSound(path);
+    }
+    if (properties["soundrange"].is_number()) soundrange = properties["soundrange"];
+    if (properties["soundvolume"].is_number()) soundvolume = properties["soundvolume"];
+    return true;
+}
+
+void ChangeVisibility::Hide()
+{
+    auto entity = GetEntity();
+    entity->SetHidden(true);
+    if (sound) entity->EmitSound(sound, soundrange / 100.0f, soundvolume / 100.0f);
+    FireOutputs("Hide");
+}
+
+void ChangeVisibility::Show()
+{
+    auto entity = GetEntity();
+    entity->SetHidden(false);
+    if (sound) entity->EmitSound(sound, soundrange / 100.0f, soundvolume / 100.0f);
+    FireOutputs("Show");
+}
+
+std::any ChangeVisibility::CallMethod(shared_ptr<Component> caller, const WString& name, const std::vector<std::any>& args)
+{
+    if (name == "Hide")
+    {
+        Hide();
+        return false;
+    }
+    else if (name == "Show")
+    {
+        Show();
+        return false;
+    }
+    return BaseComponent::CallMethod(caller, name, args);
+}
+
+//This method will work with simple components
+shared_ptr<Component> ChangeVisibility::Copy()
+{
+    return std::make_shared<ChangeVisibility>(*this);
+}
+```
+
+### C++ Component Template: Appearance/ChangeVisibility.h
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "../BaseComponent.h"
+
+using namespace Leadwerks;
+
+class ChangeVisibility : public BaseComponent//Component
+{
+public:
+    float soundvolume = 100;//"Sound volume"
+    float soundrange = 1000;//"Sound range"
+    bool once = true;//"Use once"
+    shared_ptr<Sound> sound;
+
+    ChangeVisibility();
+
+    virtual void Hide();//inout
+    virtual void Show();//inout
+    virtual std::shared_ptr<Component> Copy();
+    virtual std::any CallMethod(shared_ptr<Component> caller, const WString& name, const std::vector<std::any>& args);
+    virtual bool Load(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const LoadFlags flags, std::shared_ptr<Object> extra);
+};
+```
+
+### C++ Component Template: Logic/MultiRelay.cpp
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "MultiRelay.h"
+
+using namespace Leadwerks;
+
+void MultiRelay::Update() {
+    if (queue.empty()) return;
+        
+    auto entity = GetEntity();
+    auto world = entity->GetWorld();
+    auto currentTime = world->GetTime();
+
+    // Remove timers that are due
+    auto it = queue.begin();
+    while (it != queue.end())
+    {
+        if (currentTime > it->time)
+        {
+            FireOutputs(it->output);
+            it = queue.erase(it);
+            continue;
+        }
+        ++it;
+    }
+}
+
+void MultiRelay::Signal()
+{
+    if (not GetEnabled()) return;
+
+    auto entity = GetEntity();
+    auto world = entity->GetWorld();
+    auto currentTime = world->GetTime();
+    TimedSignal t;
+
+    // For Output1
+    if (delay1 == 0)
+    {
+        FireOutputs("Output1");
+    }
+    else
+    {
+        t.time = currentTime + delay1 * 1000;
+        t.output = "Output1";
+        queue.push_back(t);
+    }
+
+    // For Output2
+    if (delay2 == 0)
+    {
+        FireOutputs("Output2");
+    }
+    else
+    {
+        t.time = currentTime + delay2 * 1000;
+        t.output = "Output2";
+        queue.push_back(t);
+    }
+
+    // For Output3
+    if (delay3 == 0)
+    {
+        FireOutputs("Output3");
+    }
+    else
+    {
+        t.time = currentTime + delay3 * 1000;
+        t.output = "Output3";
+        queue.push_back(t);
+    }
+
+    // For Output4
+    if (delay4 == 0)
+    {
+        FireOutputs("Output4");
+    }
+    else
+    {
+        t.time = currentTime + delay4 * 1000;
+        t.output = "Output4";
+        queue.push_back(t);
+    }
+
+    // For Output5
+    if (delay5 == 0)
+    {
+        FireOutputs("Output5");
+    }
+    else
+    {
+        t.time = currentTime + delay5 * 1000;
+        t.output = "Output5";
+        queue.push_back(t);
+    }
+
+    // For Output6
+    if (delay6 == 0)
+    {
+        FireOutputs("Output6");
+    }
+    else
+    {
+        t.time = currentTime + delay6 * 1000;
+        t.output = "Output6";
+        queue.push_back(t);
+    }
+
+    // For Output7
+    if (delay7 == 0)
+    {
+        FireOutputs("Output7");
+    }
+    else
+    {
+        t.time = currentTime + delay7 * 1000;
+        t.output = "Output7";
+        queue.push_back(t);
+    }
+
+    // For Output8
+    if (delay8 == 0)
+    {
+        FireOutputs("Output8");
+    }
+    else
+    {
+        t.time = currentTime + delay8 * 1000;
+        t.output = "Output8";
+        queue.push_back(t);
+    }
+}
+
+void MultiRelay::Output1()
+{
+    FireOutputs("Outputs1");
+}
+
+void MultiRelay::Output2()
+{
+    FireOutputs("Outputs2");
+}
+
+void MultiRelay::Output3()
+{
+    FireOutputs("Outputs3");
+}
+
+void MultiRelay::Output4()
+{
+    FireOutputs("Outputs4");
+}
+
+void MultiRelay::Output5()
+{
+    FireOutputs("Outputs5");
+}
+
+void MultiRelay::Output6()
+{
+    FireOutputs("Outputs6");
+}
+
+void MultiRelay::Output7()
+{
+    FireOutputs("Outputs7");
+}
+
+void MultiRelay::Output8()
+{
+    FireOutputs("Outputs8");
+}
+
+bool MultiRelay::Load(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const LoadFlags flags, std::shared_ptr<Object> extra)
+{
+    if (properties["delay1"].is_number()) delay1 = properties["delay1"];
+    if (properties["delay2"].is_number()) delay2 = properties["delay2"];
+    if (properties["delay3"].is_number()) delay3 = properties["delay3"];
+    if (properties["delay4"].is_number()) delay4 = properties["delay4"];
+    if (properties["delay5"].is_number()) delay5 = properties["delay5"];
+    if (properties["delay6"].is_number()) delay6 = properties["delay6"];
+    if (properties["delay7"].is_number()) delay7 = properties["delay7"];
+    if (properties["delay8"].is_number()) delay8 = properties["delay8"];
+    return BaseComponent::Load(properties, binstream, scene, flags, extra);
+}
+
+//This method will work with simple components
+shared_ptr<Component> MultiRelay::Copy()
+{
+    return std::make_shared<MultiRelay>(*this);
+}
+
+std::any MultiRelay::CallMethod(shared_ptr<Component> sender, const WString& name, const std::vector<std::any>& arguments)
+{
+    if (name == "Signal")
+    {
+        Signal();
+        return false;
+    }
+    return BaseComponent::CallMethod(sender, name, arguments);
+}
+```
+
+### C++ Component Template: Logic/MultiRelay.h
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "../BaseComponent.h"
+
+using namespace Leadwerks;
+
+class MultiRelay : public BaseComponent//Component
+{
+private:
+    
+    struct TimedSignal {
+        double time; // scheduled time in milliseconds
+        String output;
+    };
+    std::list<TimedSignal> queue;
+
+public: 
+
+    int delay1 = 0;//"Delay 1"
+    int delay2 = 0;//"Delay 2"
+    int delay3 = 0;//"Delay 3"
+    int delay4 = 0;//"Delay 4"
+    int delay5 = 0;//"Delay 5"
+    int delay6 = 0;//"Delay 6"
+    int delay7 = 0;//"Delay 7"
+    int delay8 = 0;//"Delay 8"
+
+    virtual void Signal();//in
+    virtual void Output1();//out
+    virtual void Output2();//out
+    virtual void Output3();//out
+    virtual void Output4();//out
+    virtual void Output5();//out
+    virtual void Output6();//out
+    virtual void Output7();//out
+    virtual void Output8();//out
+    
+    virtual void Update();
+	virtual bool Load(table& properties, std::shared_ptr<Stream> binstream, std::shared_ptr<Scene> scene, const LoadFlags flags, std::shared_ptr<Object> extra);
+    virtual std::shared_ptr<Component> Copy();
+    virtual std::any CallMethod(shared_ptr<Component> sender, const WString& name, const std::vector<std::any>& arguments);
+};
+```
+
+### C++ Component Template: Logic/Relay.cpp
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "Relay.h"
+
+using namespace Leadwerks;
+
+Relay::Relay() {}
+
+void Relay::Update()
+{
+    if (signaltime > 0)
+    {
+        auto now = GetEntity()->GetWorld()->GetTime();
+        if (now > signaltime + (delay * (float)1000))
+        {
+            Signal();
+        }
+    }
+}
+
+void Relay::Signal()
+{
+    if (not GetEnabled()) return;
+    FireOutputs("Signal");
+    signaltime = 0;
+    if (once) Disable();
+}
+
+bool Relay::Load(table& properties, shared_ptr<Stream> binstream, shared_ptr<Map> scene, const LoadFlags flags, shared_ptr<Object> extra)
+{
+    if (properties["delay"].is_number()) delay = properties["delay"];
+    if (properties["once"].is_boolean()) once = properties["once"];
+    if (properties["fastrefiring"].is_boolean()) fastrefiring = properties["fastrefiring"];
+
+    return BaseComponent::Load(properties, binstream, scene, flags, extra);;
+}
+
+bool Relay::Save(table& properties, shared_ptr<Stream> binstream, shared_ptr<Map> scene, const SaveFlags flags, shared_ptr<Object> extra)
+{
+    properties["delay"] = delay;
+    properties["once"] = once;
+    properties["fastrefiring"] = fastrefiring;
+
+    return BaseComponent::Save(properties, binstream, scene, flags, extra);
+}
+
+std::any Relay::CallMethod(shared_ptr<Component> caller, const WString& name, const std::vector<std::any>& args)
+{
+    if (name == "Signal")
+    {
+        if (delay <= 0.0f)
+        {
+            Signal();
+        }
+        else
+        {
+            // If fastretrigger isn't enabled and we have a pending output, abort the new output.
+            // This allows for the switch to finish what it's doing before processing any new inputs.
+            if (not fastrefiring and signaltime != 0) return false;
+
+            signaltime = GetEntity()->GetWorld()->GetTime();
+        }
+    }
+    return BaseComponent::CallMethod(caller, name, args);
+}
+
+//This method will work with simple components
+shared_ptr<Component> Relay::Copy()
+{
+    return std::make_shared<Relay>(*this);
+}
+```
+
+### C++ Component Template: Logic/Relay.h
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "../BaseComponent.h"
+
+using namespace Leadwerks;
+
+class Relay : public BaseComponent//Component
+{
+    uint64_t signaltime = 0;
+public:
+    float delay = 0.0f;//"Dekay"
+    bool once = false;//"Only once"
+    bool fastrefiring = true;//"Fast refire"
+    /*
+    bool enabled = true;//"Enabled"
+    */
+    
+    Relay();
+
+    virtual void Update();
+    virtual void Signal();//inout
+    virtual bool Load(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const LoadFlags flags, shared_ptr<Object> extra);
+    virtual bool Save(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const SaveFlags flags, shared_ptr<Object> extra);
+    virtual std::any CallMethod(shared_ptr<Component> caller, const WString& name, const std::vector<std::any>& args);
+    virtual std::shared_ptr<Component> Copy();
+};
+```
+
+### C++ Component Template: Motion/Mover.cpp
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "Mover.h"
+
+using namespace Leadwerks;
+
+Mover::Mover()
+{ 
+    //name = "Mover";
+}
+
+void Mover::Update()
+{
+    if (GetEnabled())
+    {
+        auto entity = GetEntity();
+        if (globalcoords)
+        {
+            entity->Translate(movementspeed / 60.0f, true);
+        }
+        else
+        {
+            entity->Move(movementspeed / 60.0f);
+        }
+        entity->Turn(rotationspeed / 60.0f, globalcoords);
+    }
+}
+
+bool Mover::Load(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const LoadFlags flags, shared_ptr<Object> extra)
+{
+    if (properties["movementspeed"].is_array() and properties["movementspeed"].size() == 3)
+    {            
+        movementspeed.x = properties["movementspeed"][0];
+        movementspeed.y = properties["movementspeed"][1];
+        movementspeed.z = properties["movementspeed"][2];
+    }
+    if (properties["rotationspeed"].is_array() and properties["rotationspeed"].size() == 3)
+    {            
+        rotationspeed.x = properties["rotationspeed"][0];
+        rotationspeed.y = properties["rotationspeed"][1];
+        rotationspeed.z = properties["rotationspeed"][2];
+    }
+    if (properties["globalcoords"].is_boolean()) globalcoords = properties["globalcoords"];
+
+    // The member "enabled" is located in the base component class.
+    if (properties["enabled"].is_boolean()) enabled = properties["enabled"];
+    return true;
+}
+	
+bool Mover::Save(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const SaveFlags flags, shared_ptr<Object> extra)
+{
+    properties["movementspeed"] = {};
+    properties["movementspeed"][0] = movementspeed.x;
+    properties["movementspeed"][1] = movementspeed.y;
+    properties["movementspeed"][2] = movementspeed.z;
+    properties["rotationspeed"] = {};
+    properties["rotationspeed"][0] = rotationspeed.x;
+    properties["rotationspeed"][1] = rotationspeed.y;
+    properties["rotationspeed"][2] = rotationspeed.z;
+    properties["globalcoords"] = globalcoords;
+
+    // The member "enabled" is located in the base component class.
+    properties["enabled"] = enabled;
+    return true;
+}
+
+//This method will work with simple components
+shared_ptr<Component> Mover::Copy()
+{
+    return std::make_shared<Mover>(*this);
+}
+
+```
+
+### C++ Component Template: Motion/Mover.h
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "../BaseComponent.h"
+
+using namespace Leadwerks;
+
+class Mover : public BaseComponent//Component
+{
+public: 
+    Vec3 movementspeed = Vec3(0,0,0);//"Movement speed"
+    Vec3 rotationspeed = Vec3(0,1,0);//"Rotation speed"
+    bool globalcoords = false;//"World space"
+	
+    Mover();
+    virtual void Update();
+    virtual bool Load(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const LoadFlags flags, shared_ptr<Object> extra);
+    virtual bool Save(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const SaveFlags flags, shared_ptr<Object> extra);
+    virtual std::shared_ptr<Component> Copy();
+};
+```
+
+### C++ Component Template: Physics/SlidingDoor.cpp
+```cpp
+#include "Leadwerks.h"
+#include "SlidingDoor.h"
+
+using namespace Leadwerks;
+
+SlidingDoor::SlidingDoor()
+{ 
+    //name = "SlidingDoor";
+}
+
+void SlidingDoor::Use(shared_ptr<Entity> user)
+{
+    if (enabled)
+    {
+        if (openstate)
+        {
+            Close();
+        }
+        else
+        {
+            Open();
+        }
+    }
+}
+
+void SlidingDoor::BuildJoint()
+{
+    if (not joint)
+    {
+        auto entity = GetEntity();
+        storedmass = entity->GetMass();
+        if (storedmass == 0.0f)
+        {
+            storedmass = 10;
+            entity->SetMass(storedmass);
+        }
+        startposition = entity->GetPosition(true);
+        auto parent = entity->GetParent();
+        if (not parent or parent->GetMass() == 0.0f) entity->SetGravityMode(false);
+
+        if (relativemovement)
+        {
+            movement = TransformVector(movement.x, movement.y, movement.z, entity, NULL);
+        }
+
+        joint = CreateSliderJoint(startposition, movement.Normalize(), parent, entity);
+        joint->SetMotorSpeed(speed);
+        joint->SetMaxForce(maxforce);
+
+        // TODO: Find a way to "teleport" to where it needs to be!
+        //Josh: If it's open, it should already be positioned in the open state, no need to move it
+        //if (openstate) 
+        //    joint->SetPose(movement.Length());
+        //else
+        entity->SetMass(0);
+    }
+}
+
+void SlidingDoor::Start()
+{
+    BuildJoint();
+}
+
+void SlidingDoor::Update()
+{
+    auto entity = GetEntity();
+    if (entity->GetMass() > 0)
+    {
+        auto offset = Abs(joint->GetOffset());
+        if (openstate)
+        {
+            if (offset != 0.0f)
+            {
+                auto dis = Abs(offset - movement.Length());
+                if (dis == 0.0f) return;
+                if (dis < 0.01)
+                {
+                    if (!fullyopened)
+                    {
+                        FireOutputs("FullyOpened");
+                        entity->SetMass(0);
+                        fullyopened = true;
+                        
+                    }
+                }
+            }
+        }
+        else
+        {
+            if (offset != 0.0f)
+            {
+                if (offset < 0.01)
+                {
+                    if (!fullyclosed)
+                    {
+                        Print("Fully Closed");
+                        FireOutputs("FullyClosed");
+                        entity->SetMass(0);
+                        //if (not relativemovement) entity->SetPosition(startposition);
+                        fullyclosed = true;
+
+                    }
+                }
+            }
+        }
+    }
+}
+
+void SlidingDoor::Open()
+{
+    if (openstate) return;
+    if (not GetEnabled())
+    {
+        Print("Can't open disabled door");
+        return;
+    }
+    auto entity = GetEntity();
+    entity->SetMass(storedmass);
+    fullyopened = false;
+    fullyclosed = false;
+    openstate = true;
+    joint->SetPose(movement.Length());
+    FireOutputs("Open");
+}
+
+void SlidingDoor::Close()
+{
+    if (not openstate) return;
+    if (not GetEnabled()) return;
+    auto entity = GetEntity();
+    entity->SetMass(storedmass);
+    fullyopened = false;
+    fullyclosed = false;
+    openstate = false;
+    joint->SetPose(0);
+    FireOutputs("Close");
+}
+
+void SlidingDoor::ToggleDoor()
+{
+    if (GetEnabled())
+    {
+        if (not openstate)
+            Open();
+        else
+            Close();
+
+        FireOutputs("ToggleDoor");
+    }
+}
+
+void SlidingDoor::Disable()
+{
+    enabled = false;
+    FireOutputs("Disable");
+}
+
+void SlidingDoor::Enable()
+{
+    enabled = true;
+    FireOutputs("Enable");
+}
+
+void SlidingDoor::Toggle()
+{
+    enabled = !enabled;
+    FireOutputs("Toggle");
+}
+
+bool SlidingDoor::Load(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const LoadFlags flags, shared_ptr<Object> extra)
+{
+    if (properties["relativemovement"].is_boolean()) relativemovement = properties["relativemovement"];
+    if (properties["speed"].is_number()) speed = properties["speed"];
+    if (properties["maxforce"].is_number()) maxforce = properties["maxforce"];
+
+    if (properties["movement"].is_array() and properties["movement"].size() == 3)
+    {
+        movement.x = float(properties["movement"][0]) / 100.0f;
+        movement.y = float(properties["movement"][1]) / 100.0f;
+        movement.z = float(properties["movement"][2]) / 100.0f;
+    }
+
+    if (properties["startposition"].is_array() and properties["startposition"].size() == 3)
+    {
+        auto entity = GetEntity();
+        startposition.x = properties["startposition"][0];
+        startposition.y = properties["startposition"][1];
+        startposition.z = properties["startposition"][2];
+        auto temp = entity->GetPosition(true);
+        BuildJoint();
+        entity->SetPosition(temp, true);
+    }
+
+    if (properties["openstate"].is_boolean())
+    {
+        openstate = properties["openstate"];
+        if (joint)
+        {
+            if (openstate)
+            {
+                Open();
+            }
+            else
+            {
+                Close();
+            }
+        }
+    }
+
+    // In most cases, we can disable the mass to prevent unwanted physics interaction when
+    // the door is in it's resting state. However, for things such as lifts, it's probably
+    // best to use disable this flag and rely on a high maxforce value instead.
+    //if (properties["togglemass"].is_boolean()) togglemass = properties["togglemass"];
+
+    // The member "enabled" is located in the base component class.
+    if (properties["enabled"].is_boolean()) enabled = properties["enabled"];
+    return true;
+}
+
+bool SlidingDoor::Save(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const SaveFlags flags, shared_ptr<Object> extra)
+{
+    properties["movement"] = {};
+    properties["movement"][0] = movement.x * 100.0f;
+    properties["movement"][1] = movement.y * 100.0f;
+    properties["movement"][2] = movement.z * 100.0f;
+    properties["speed"] = speed;
+    properties["openstate"] = openstate;
+    properties["startposition"] = {};
+    properties["startposition"][0] = startposition.x;
+    properties["startposition"][1] = startposition.y;
+    properties["startposition"][2] = startposition.z;
+    properties["maxforce"] = maxforce;
+    properties["relativemovement"] = relativemovement;
+    //properties["togglemass"] = togglemass;
+
+    // The member "enabled" is located in the base component class.
+    properties["enabled"] = enabled;
+    return true;
+}
+
+std::any SlidingDoor::CallMethod(shared_ptr<Component> caller, const WString& name, const std::vector<std::any>& args)
+{
+    if (name == "Enable")
+    {
+        Enable();
+    }
+    else if (name == "Disable")
+    {
+        Disable();
+    }
+    else if (name == "Toggle")
+    {
+        Toggle();
+    }
+    else if (name == "Open")
+    {
+        Open();
+    }
+    else if (name == "Close")
+    {
+        Close();
+    }
+    else if (name == "ToggleDoor")
+    {
+        ToggleDoor();
+    }
+
+    return false;
+}
+
+//This method will work with simple components
+shared_ptr<Component> SlidingDoor::Copy()
+{
+    return std::make_shared<SlidingDoor>(*this);
+}
+```
+
+### C++ Component Template: Physics/SlidingDoor.h
+```cpp
+#pragma once
+#include "Leadwerks.h"
+
+using namespace Leadwerks;
+
+class SlidingDoor : public Component//Component
+{
+    shared_ptr<Joint> joint;
+    Vec3 startposition;
+    float storedmass = 0.0f;
+    bool fullyopened = false;
+    bool fullyclosed = false;
+
+    void BuildJoint();
+
+public:
+    bool openstate = false;//"Start open"
+    Vec3 movement = Vec3(0, 1.28, 0);
+    float speed = 100.0f;//"Speed"
+    float maxforce = 1000;//"Max force"
+	
+	/*
+	Vec3 movement = Vec3(0, 128, 0);//"Movement"
+	bool enabled = true;//"Enabled"
+	virtual void Enable();//inout
+	*/
+	
+    float distancetolerance = 0.1f;
+    bool relativemovement = false;
+    //bool togglemass = true;
+    
+    SlidingDoor();
+
+    virtual void Start();
+    virtual void Update();
+    virtual void Open();//inout
+    virtual void Close();//inout
+    virtual void ToggleDoor();
+    virtual void Disable();//inout
+    virtual void Enable();//inout
+    virtual void Toggle();
+    virtual void Use(shared_ptr<Entity> user);
+    virtual bool Load(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const LoadFlags flags, shared_ptr<Object> extra);
+    virtual bool Save(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const SaveFlags flags, shared_ptr<Object> extra);
+    virtual std::any CallMethod(shared_ptr<Component> caller, const WString& name, const std::vector<std::any>& args);
+    virtual std::shared_ptr<Component> Copy();
+};
+```
+
+### C++ Component Template: Physics/SwingingDoor.cpp
+```cpp
+#include "Leadwerks.h"
+#include "SwingingDoor.h"
+
+using namespace Leadwerks;
+
+SwingingDoor::SwingingDoor()
+{ 
+    //name = "SwingingDoor";
+}
+
+void SwingingDoor::BuildJoint()
+{
+    if (not joint)
+    {
+        auto entity = GetEntity();
+        storedmass = entity->GetMass();
+        if (storedmass == 0.0f)
+        {
+            storedmass = 10;
+            entity->SetMass(storedmass);
+        }
+        startposition = entity->GetPosition(true);
+        auto parent = entity->GetParent();
+        if (not parent or parent->GetMass() == 0.0f) entity->SetGravityMode(false);
+
+        auto position = entity->GetPosition() + offset;
+        auto translate = TransformNormal(pin.x, pin.y, pin.z, entity, NULL);
+        joint = CreateHingeJoint(position, translate, entity->GetParent(), entity);
+        joint->SetMaxTorque(0.0f);
+        joint->SetMotorSpeed(movespeed);
+
+        // TODO: Find a way to "teleport" to where it needs to be!
+        //Josh: If it's open, it should already be positioned in the open state, no need to move it
+        /*if (openstate)
+        {
+            //joint->SetMotorSpeed(500);
+            joint->SetPose(distance);
+            //joint->SetMotorSpeed(movespeed);
+        }
+        else*/
+        //entity->SetMass(0);
+    }
+}
+
+void SwingingDoor::Start()
+{
+    auto entity = GetEntity();
+    storedmass = entity->GetMass();
+    if (storedmass == 0.0f) storedmass = 10.0f;
+    entity->SetMass(0);
+}
+
+void SwingingDoor::Update()
+{
+    auto entity = GetEntity();
+    if (entity->GetMass() > 0)
+    {
+        auto o = Abs(joint->GetOffset());
+        if (openstate)
+        {
+            if (o != 0.0f)
+            {
+                auto dis = Abs(o - distance);
+                if (dis == 0.0f) return;
+                if (dis < 0.01)
+                {
+                    if (!fullyopened)
+                    {
+                        FireOutputs("FullyOpened");
+                        joint->SetMaxTorque(0);
+                        entity->SetMass(0);
+                        fullyopened = true;
+                    }
+                }
+            }
+        }
+        else
+        {
+            if (o != 0.0f)
+            {
+                if (o < 0.01)
+                {
+                    if (!fullyclosed)
+                    {
+#ifdef _DEBUG
+                        Print("Fully Closed");
+#endif
+                        FireOutputs("FullyClosed");
+                        entity->SetMass(0);
+                        joint->SetMaxTorque(0);
+                        fullyclosed = true;
+                    }
+                }
+            }
+        }
+    }
+}
+
+void SwingingDoor::Open()
+{
+    if (openstate) return;
+    if (not GetEnabled()) return;
+    auto entity = GetEntity();
+    entity->SetMass(storedmass);
+    if (not joint) BuildJoint();
+    fullyopened = false;
+    fullyclosed = false;
+    openstate = true;
+    auto pos = entity->position;
+    //entity->SetPosition(pos + Vec3(1, 0, 0));// Triggers light refreshing early
+    //entity->SetPosition(pos);
+    joint->SetMaxTorque(maxforce);
+    joint->SetPose(distance);
+    //joint->SetPose(distance);
+    FireOutputs("Open");
+}
+
+void SwingingDoor::Close()
+{
+    if (not openstate) return;
+    if (not GetEnabled()) return;
+    auto entity = GetEntity();
+    entity->SetMass(storedmass);
+    if (not joint) BuildJoint();
+    fullyopened = false;
+    fullyclosed = false;
+    openstate = false;
+    //joint->SetPose(0);
+    auto pos = entity->position;
+    joint->SetMaxTorque(maxforce);
+    joint->SetPose(0);
+    //entity->SetPosition(pos + Vec3(1, 0, 0));// Triggers light refreshing early
+    //entity->SetPosition(pos);
+    FireOutputs("Close");
+}
+
+void SwingingDoor::ToggleDoor()
+{
+    if (GetEnabled())
+    {
+        if (not openstate)
+            Open();
+        else
+            Close();
+
+        FireOutputs("ToggleDoor");
+    }
+}
+
+void SwingingDoor::Use(shared_ptr<Entity> user)
+{
+    if (GetEnabled())
+    {
+        if (openstate)
+        {
+            Close();
+        }
+        else
+        {
+            Open();
+        }
+    }
+}
+
+bool SwingingDoor::Load(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const LoadFlags flags, shared_ptr<Object> extra)
+{
+    if (properties["distance"].is_number()) distance = properties["distance"];
+
+    if (properties["offset"].is_array() and properties["offset"].size() == 3)
+    {
+        offset.x = properties["offset"][0];
+        offset.y = properties["offset"][1];
+        offset.z = properties["offset"][2];
+    }
+
+    if (properties["pin"].is_array() and properties["pin"].size() == 3)
+    {
+        pin.x = properties["pin"][0];
+        pin.y = properties["pin"][1];
+        pin.z = properties["pin"][2];
+    }
+
+    if (properties["integervalue"].is_number()) distance = properties["distance"];
+    if (properties["movespeed"].is_number()) movespeed = properties["movespeed"];
+    if (properties["maxforce"].is_number()) maxforce = properties["maxforce"];
+
+    if (properties["startposition"].is_array() and properties["startposition"].size() == 3)
+    {
+        auto entity = GetEntity();
+        startposition.x = properties["startposition"][0];
+        startposition.y = properties["startposition"][1];
+        startposition.z = properties["startposition"][2];
+        //auto temp = entity->GetQuaternion(true);
+        BuildJoint();
+        //entity->SetRotation(temp, true);
+    }
+
+    if (properties["openstate"].is_boolean())
+    {
+        openstate = properties["openstate"];
+
+        if (joint)
+        {
+            if (openstate)
+            {
+                Open();
+            }
+            else
+            {
+                Close();
+            }
+        }
+    }
+  
+    return BaseComponent::Load(properties, binstream, scene, flags, extra);
+}
+
+bool SwingingDoor::Save(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const SaveFlags flags, shared_ptr<Object> extra)
+{
+    properties["distance"] = distance;
+
+    properties["offset"] = {};
+    properties["offset"][0] = offset.x;
+    properties["offset"][1] = offset.y;
+    properties["offset"][2] = offset.z;
+
+    properties["pin"] = {};
+    properties["pin"][0] = pin.x;
+    properties["pin"][1] = pin.y;
+    properties["pin"][2] = pin.z;
+
+    properties["distance"] = distance;
+    properties["movespeed"] = movespeed;
+    properties["maxforce"] = maxforce;
+    properties["openstate"] = openstate;
+
+    properties["startposition"] = {};
+    properties["startposition"][0] = startposition.x;
+    properties["startposition"][1] = startposition.y;
+    properties["startposition"][2] = startposition.z;
+
+    // The member "enabled" is located in the base component class.
+    return BaseComponent::Save(properties, binstream, scene, flags, extra);
+}
+
+std::any SwingingDoor::CallMethod(shared_ptr<Component> caller, const WString& name, const std::vector<std::any>& args)
+{
+    if (name == "Open")
+    {
+        Open();
+    }
+    else if (name == "Close")
+    {
+        Close();
+    }
+    else if (name == "ToggleDoor")
+    {
+        ToggleDoor();
+    }
+    return BaseComponent::CallMethod(caller, name, args);
+}
+
+//This method will work with simple components
+shared_ptr<Component> SwingingDoor::Copy()
+{
+    return std::make_shared<SwingingDoor>(*this);
+}
+```
+
+### C++ Component Template: Physics/SwingingDoor.h
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "../BaseComponent.h"
+
+using namespace Leadwerks;
+
+class SwingingDoor : public BaseComponent//Component
+{
+    shared_ptr<Joint> joint;
+    Vec3 startposition;
+    float storedmass = 0.0f;
+    bool fullyopened = false;
+    bool fullyclosed = false;
+	
+    void BuildJoint();
+public: 
+    Vec3 offset = Vec3(0, 0, 0);
+    Vec3 pin = Vec3(0, 1, 0);//"Rotation"
+    float maxforce = 60.0f;//"Max force"
+    float distance = 90.0f;
+    float movespeed = 60.0f;//"Speed"
+    bool openstate = false;
+	
+	/*
+	bool enabled = true;//"Enabled"
+	virtual void Enable();//inout
+	*/
+    
+    SwingingDoor();
+
+    virtual void Use(shared_ptr<Entity> user);
+    virtual void Start();
+    virtual void Update();
+    virtual void Open();//inout
+    virtual void Close();//inout
+    virtual void ToggleDoor();
+    virtual bool Load(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const LoadFlags flags, shared_ptr<Object> extra);
+    virtual bool Save(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const SaveFlags flags, shared_ptr<Object> extra);
+    virtual std::any CallMethod(shared_ptr<Component> caller, const WString& name, const std::vector<std::any>& args);
+    virtual std::shared_ptr<Component> Copy();
+};
+```
+
+### C++ Component Template: Player/CameraControls.cpp
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "CameraControls.h"
+
+using namespace Leadwerks;
+
+CameraControls::CameraControls()
+{
+	//name = "CameraControls";
+}
+
+void CameraControls::Start()
+{
+	auto entity = GetEntity();
+	Subscribe(EVENT_WORLDPAUSE, entity->GetWorld());
+}
+
+bool CameraControls::ProcessEvent(const Event& e)
+{
+	switch (e.id)
+	{
+	case EVENT_WORLDPAUSE:
+		freelookstarted = false;
+		break;
+	}
+	return true;
+}
+
+void CameraControls::Update()
+{
+	auto entity = GetEntity();
+	auto window = ActiveWindow();
+	if (window == NULL) return;
+	iVec2 center;
+	center.x = Round(window->ClientSize().x * 0.5f);
+	center.y = Round(window->ClientSize().y * 0.5f);
+
+	if (!freelookstarted)
+	{
+		freelookstarted = true;
+		freelookrotation = entity->GetRotation(true);
+		window->SetMousePosition(center.x, center.y);
+	}
+	auto newmousepos = window->GetMousePosition();
+	window->SetMousePosition(center.x, center.y);
+	float smoothfactor = 0.0f;
+	if (mousesmoothing > 0.0f) smoothfactor = 1.0f - 1.0f / (1.0f + mousesmoothing);
+	lookchange.x = lookchange.x * smoothfactor + (newmousepos.y - center.y) * 0.1f * mouselookspeed * (1.0f - smoothfactor);
+	lookchange.y = lookchange.y * smoothfactor + (newmousepos.x - center.x) * 0.1f * mouselookspeed * (1.0f - smoothfactor);
+	if (Abs(lookchange.x) < 0.001f) lookchange.x = 0.0f;
+	if (Abs(lookchange.y) < 0.001f) lookchange.y = 0.0f;
+	if (lookchange.x != 0.0f or lookchange.y != 0.0f)
+	{
+		freelookrotation.x += lookchange.x;
+		freelookrotation.y += lookchange.y;
+		entity->SetRotation(freelookrotation, true);
+	}
+	float speed = movespeed / 60.0f;
+	if (window->KeyDown(KEY_SHIFT))
+	{
+		speed *= 10.0f;
+	}
+	else if (window->KeyDown(KEY_CONTROL))
+	{
+		speed *= 0.25f;
+	}
+	if (window->KeyDown(KEY_E)) entity->Translate(0, speed, 0);
+	if (window->KeyDown(KEY_Q)) entity->Translate(0, -speed, 0);
+	if (window->KeyDown(KEY_D)) entity->Move(speed, 0, 0);
+	if (window->KeyDown(KEY_A)) entity->Move(-speed, 0, 0);
+	if (window->KeyDown(KEY_W)) entity->Move(0, 0, speed);
+	if (window->KeyDown(KEY_S)) entity->Move(0, 0, -speed);
+}
+
+//This method will work with simple components
+shared_ptr<Component> CameraControls::Copy()
+{
+	return std::make_shared<CameraControls>(*this);
+}
+
+bool CameraControls::Load(table& properties, shared_ptr<Stream> binstream, shared_ptr<Map> scene, const LoadFlags flags, shared_ptr<Object> extra)
+{
+    if (properties["mousesmoothing"].is_number()) mousesmoothing = properties["mousesmoothing"];
+    if (properties["mouselookspeed"].is_number()) mouselookspeed = properties["mouselookspeed"];
+    if (properties["movespeed"].is_number()) movespeed = properties["movespeed"];
+	return true;
+}
+	
+bool CameraControls::Save(table& properties, shared_ptr<Stream> binstream, shared_ptr<Map> scene, const SaveFlags flags, shared_ptr<Object> extra)
+{
+	properties["mousesmoothing"] = mousesmoothing;
+	properties["mouselookspeed"] = mouselookspeed;
+	properties["movespeed"] = movespeed;
+	return true;
+}
+```
+
+### C++ Component Template: Player/CameraControls.h
+```cpp
+#pragma once
+#include "Leadwerks.h"
+
+using namespace Leadwerks;
+
+class CameraControls : public Component//Component
+{
+    bool freelookstarted{ false };
+	Vec3 freelookrotation;
+	Vec2 lookchange;
+public:
+	float mousesmoothing = 1.0f;//"Nouse smoothing"
+	float mouselookspeed = 1.0f;//"Look speed"
+	float movespeed = 4.0f;//"Move speed"
+	
+	CameraControls();
+
+	virtual void Start();
+	virtual bool ProcessEvent(const Event& e);
+	virtual void Update();
+	virtual shared_ptr<Component> Copy();
+	virtual bool Load(table& properties, shared_ptr<Stream> binstream, shared_ptr<Map> scene, const LoadFlags flags, shared_ptr<Object> extra);
+	virtual bool Save(table& properties, shared_ptr<Stream> binstream, shared_ptr<Map> scene, const SaveFlags flags, shared_ptr<Object> extra);
+};
+```
+
+### C++ Component Template: Player/FPSPlayer.cpp
+```cpp
+#include "Leadwerks.h"
+#include "FPSPlayer.h"
+
+using namespace Leadwerks;
+
+FPSPlayer::FPSPlayer()
+{
+	//name = "FPSPlayer";
+}
+
+void FPSPlayer::Start()
+{
+	auto entity = GetEntity();
+
+	// Set the physics mode to PHYSICS_PLAYER, this will enable the character controller.
+	entity->SetPhysicsMode(PHYSICS_PLAYER);
+
+	// If the mass happens to be 0, force set the mass to a default value.
+	if (entity->GetMass() == 0.0f) entity->SetMass(78);
+
+	// Set the collision type to  COLLISION_PLAYER
+	entity->SetCollisionType(COLLISION_PLAYER);
+
+	// Disable shadows
+	entity->SetShadows(false);
+
+	// Never render this entity!
+	entity->SetRenderLayers(0);
+
+	entity->SetNavObstacle(false);
+
+	entity->RecordCollisions(true);
+
+	if (navmesh)
+	{
+	//	agent = CreateNavAgent(navmesh, 2, 1.8);
+	//	agent->SetPosition(entity->GetPosition(true));
+	}
+	
+	flashlightrotation = camera->GetQuaternion(true);
+
+	// Listen for window events we want to use
+	Subscribe(EVENT_KEYDOWN, NULL);
+	Subscribe(EVENT_KEYUP, NULL);
+	Subscribe(EVENT_WORLDPAUSE, entity->GetWorld());
+
+	for (int n = 0; n < sound_hit.size(); ++n)
+	{
+		sound_hit[n] = LoadSound("Sound/Impact/bodypunch" + String(n + 1) + ".wav");
+	}
+	sound_jump = LoadSound("Sound/Footsteps/Concrete/jump.wav");
+	sound_flashlight = LoadSound("Sound/Items/flashlightswitch.wav");
+	for (int n = 0; n < sound_step.size(); ++n)
+	{
+		sound_step[n] = LoadSound("Sound/Footsteps/Concrete/step" + String(n + 1)  + ".wav");
+	}
+
+	const float scale = 0.25f;
+	std::vector<Vec3> points;
+
+	// Add corners for a cube
+	points.push_back(Vec3(0.5, 0.5f, 0.5) * scale);
+	points.push_back(Vec3(-0.5, 0.5f, 0.5) * scale);
+	points.push_back(Vec3(0.5, -0.5f, 0.5) * scale);
+	points.push_back(Vec3(-0.5, -0.5f, 0.5) * scale);
+	points.push_back(Vec3(0.5, 0.5f, -0.5) * scale);
+	points.push_back(Vec3(-0.5, 0.5f, -0.5) * scale);
+	points.push_back(Vec3(0.5, -0.5f, -0.5) * scale);
+	points.push_back(Vec3(-0.5, -0.5f, -0.5) * scale);
+
+	// Add some points sticking out so the shape rolls a little bit
+	points.push_back(Vec3(0.0f, 0.0f, -0.667f) * scale);
+	points.push_back(Vec3(0.0f, 0.0f, 0.667f) * scale);
+	points.push_back(Vec3(0.0f, -0.667f, 0.0f) * scale);
+	points.push_back(Vec3(0.0f, 0.667f, 0.0f) * scale);
+	points.push_back(Vec3(-0.667f, 0.0f, 0.0f)* scale);
+	points.push_back(Vec3(0.667f, 0.0f, 0.0f) * scale);
+
+	deadbodycollider = CreateConvexHullCollider(points);
+
+	if (flashlighton)
+	{
+		auto temp = sound_flashlight;
+		sound_flashlight = nullptr;
+		ShowFlashlight();
+		sound_flashlight = temp;
+	}
+
+	Player::Start();
+}
+
+void FPSPlayer::Kill(shared_ptr<Entity> attacker)
+{
+	auto entity = GetEntity();
+	camera->SetParent(NULL);
+	camera->SetCollider(deadbodycollider);
+	camera->SetVelocity(entity->GetVelocity());
+	camera->SetMass(10);
+	camera->SetCollisionType(COLLISION_PROP);
+	camera->AddTorque(50, Random(-20, 20), Random(-20, 20));
+	if (weapon) weapon->DetachFromPlayer(As<Player>());
+	weapon = NULL;
+	entity->SetMass(0);
+	entity->SetCollisionType(COLLISION_NONE);
+	entity->SetCollider(NULL);
+	entity->SetPhysicsMode(PHYSICS_DISABLED);
+	if (flashlight) flashlight->SetHidden(true);
+}
+
+void FPSPlayer::ToggleFlashlight()
+{
+	if (flashlight == NULL or flashlight->GetHidden())
+	{
+		ShowFlashlight();
+	}
+	else
+	{
+		HideFlashlight();
+	}
+}
+
+void FPSPlayer::ShowFlashlight()
+{
+	if (sound_flashlight) sound_flashlight->Play();
+	if (flashlight == NULL or flashlight->GetHidden())
+	{
+		if (not flashlight)
+		{
+			auto entity = GetEntity();
+			auto world = entity->GetWorld();
+			flashlight = CreateSpotLight(world);
+			flashlight->SetConeAngles(20, 10);
+			flashlight->SetRange(0.01, 10);
+		}
+		flashlightrotation = camera->GetQuaternion(true);
+		flashlight->SetHidden(false);
+		UpdateFlashlight();
+		FireOutputs("ShowFlashlight");
+	}
+}
+
+void FPSPlayer::HideFlashlight()
+{
+	if (flashlight)
+	{
+		flashlight->SetHidden(true);
+		FireOutputs("HideFlashlight");
+	}
+}
+
+bool FPSPlayer::ProcessEvent(const Event& e)
+{
+	if (not GetEnabled()) return true;
+	if (GetHealth() <= 0) return true;
+
+	auto entity = GetEntity();
+	auto world = entity->GetWorld();
+	if (world->GetPaused()) return true;
+
+	switch (e.id)
+	{
+	case EVENT_WORLDPAUSE:
+		freelookstarted = false;
+		break;
+	case EVENT_KEYDOWN:
+		if (e.data == KEY_SPACE)
+		{
+			jumpkey = true;
+		}
+		else if (e.data == KEY_SHIFT)
+		{
+			//if (weapon and not weapon->PlayerCanRun()) return true;
+			//running = true;
+		}
+		else if (e.data == KEY_F)
+		{
+			ToggleFlashlight();
+		}
+		else if (e.data == KEY_E)
+		{
+			if (world)
+			{
+				auto pos = entity->GetPosition(true);
+				Aabb bounds = Aabb(pos - 2.0f, pos + 2.0f);
+				auto entities = world->GetEntitiesInArea(bounds.min, bounds.max);
+				for (auto e : entities)
+				{
+					if (e == entity) continue;
+					for (auto c : e->components)
+					{
+						auto base = c->As<BaseComponent>();
+						if (base and base->GetEnabled()) base->Use(entity);
+					}
+				}
+			}
+		}
+		break;
+	case EVENT_KEYUP:
+		if (e.data == KEY_SPACE)
+		{
+			jumpkey = false;
+		}
+		else if (e.data == KEY_SHIFT)
+		{
+			//running = false;
+		}
+		break;
+	}
+	return true;
+}
+
+static bool UnCrouchFilter(std::shared_ptr<Entity> entity, std::shared_ptr<Object> extra)
+{
+	if (entity == extra->As<Entity>())
+		return false;
+
+	if (entity->GetCollider() == NULL || entity->GetCollisionType() == COLLISION_NONE
+		|| entity->GetCollisionType() == COLLISION_TRIGGER) {
+		return false;
+	}
+
+	return true;
+}
+
+void FPSPlayer::Update()
+{
+	if (not GetEnabled()) return;
+	if (GetHealth() <= 0) return;
+
+	//Disable running if it is not allowed
+	if (running and weapon and weapon->PlayerCanRun() == false) running = false;
+	movement = 0.0f;
+
+	float jump = 0;
+	bool crouchkey = false;
+	static bool crouched = false;
+
+	auto entity = GetEntity();
+
+	auto world = entity->GetWorld();
+	
+	auto window = ActiveWindow();
+	if (window)
+	{
+		running = entity->GetCrouched() == false and window->KeyDown(KEY_SHIFT);
+
+		auto cx = Round((float)window->GetFramebuffer()->GetSize().x / 2);
+		auto cy = Round((float)window->GetFramebuffer()->GetSize().y / 2);
+		auto mpos = window->GetMousePosition();
+		window->SetMousePosition(cx, cy);
+		auto centerpos = window->GetMousePosition();
+
+		if (freelookstarted)
+		{
+			float looksmoothing = mousesmoothing; //0.5f;
+			float lookspeed = mouselookspeed / 10.0f;
+
+			float dx = mpos.x - centerpos.x;
+			float dy = mpos.y - centerpos.y;
+
+			if (looksmoothing > 0.0f)
+			{
+				mousedelta.x = CurveValue(dx, mousedelta.x, 1.0f + looksmoothing);
+				mousedelta.y = CurveValue(dy, mousedelta.y, 1.0f + looksmoothing);
+			}
+			else
+			{
+				mousedelta.x = dx;
+				mousedelta.y = dy;
+			}
+
+			freelookrotation.x = Clamp(freelookrotation.x + mousedelta.y * lookspeed, -90.0f, 90.0f);
+			freelookrotation.y += mousedelta.x * lookspeed;
+			camera->SetRotation(freelookrotation, true);
+			freelookmousepos = Vec3(mpos.x, mpos.y);
+		}
+		else
+		{
+			freelookstarted = true;
+			freelookrotation = camera->GetRotation(true);
+			freelookmousepos = Vec3(window->GetMousePosition().x, window->GetMousePosition().y);
+			window->SetCursor(CURSOR_NONE);
+		}
+		
+		// Camera shake when hit
+		float speed = 0.1f;
+		float diff = Vec4(camerashakerotation.x, camerashakerotation.y, camerashakerotation.z, camerashakerotation.w).Length();
+		camerashakerotation = camerashakerotation.Slerp(Quat(0,0,0,1), Min(1.0f, speed / diff));
+		smoothedcamerashakerotation = smoothedcamerashakerotation.Slerp(camerashakerotation, 0.5f);
+		camera->Turn(smoothedcamerashakerotation.ToEuler(), false);
+
+		// We use the base class' enabled bool to lock the movement.
+		if (GetEnabled())
+		{
+			float speed = movespeed;
+			crouchkey = window->KeyDown(KEY_C);
+			if (entity->GetAirborne())
+			{
+				speed *= 0.25f;
+			}
+			else
+			{
+				if (running)
+				{
+					speed *= 2.0f;
+				}
+				else if (crouched)
+				{
+					speed *= 0.5f;
+				}
+
+				if (jumpkey && !crouched)
+				{
+					jump = jumpforce;
+					if (sound_jump) sound_jump->Play();
+				}
+			}
+			if (window->KeyDown(KEY_D)) movement.x += speed;
+			if (window->KeyDown(KEY_A)) movement.x -= speed;
+			if (window->KeyDown(KEY_W)) movement.z += speed;
+			if (window->KeyDown(KEY_S)) movement.z -= speed;
+			if (movement.x != 0.0f and movement.z != 0.0f) movement *= 0.707f;
+			if (jump != 0.0f)
+			{
+				movement.x *= jumplunge;
+				if (movement.z > 0.0f) movement.z *= jumplunge;
+			}
+		}
+	}
+
+	entity->SetInput(camera->rotation.y, movement.z, movement.x, jump, crouchkey);
+
+	if (agent) agent->SetPosition(entity->GetPosition(true));
+
+	static float eye = eyeheight;
+	if (entity->GetCrouched())
+	{
+		if (not entity->GetAirborne()) eye = croucheyeheight;
+		crouched = true;
+	}
+	else
+	{
+		eye = eyeheight;
+		crouched = false;
+	}
+
+	float y = TransformPoint(currentcameraposition, nullptr, entity).y;
+	float h = eye;
+	if (not entity->GetAirborne() and (y < eye || eye != eyeheight)) h = Mix(y, eye, 0.25f);
+	currentcameraposition = TransformPoint(0, h, 0, entity, nullptr);
+	camera->SetPosition(currentcameraposition, true);
+
+	if (maxlean > 0.0f)
+	{
+		auto localpos = TransformPoint(camera->GetPosition(true), NULL, entity);
+		if (window->KeyDown(KEY_E)) lean -= leanspeed;
+		if (window->KeyDown(KEY_Q)) lean += leanspeed;
+		lean = Clamp(lean, -maxlean, maxlean);
+		if (lean != 0.0f)
+		{
+			camera->SetPosition(entity->GetPosition(true), true);
+			auto r = camera->GetRotation(true);
+			camera->SetRotation(0, r.y, 0, true);
+			camera->Turn(0, 0, lean);
+			camera->Move(localpos);
+			camera->Turn(r.x, 0, 0);
+		}
+		if (window->KeyDown(KEY_E) == false and window->KeyDown(KEY_Q) == false)
+		{
+			if (lean > 0.0f)
+			{
+				lean -= leanspeed;
+				lean = Max(lean, 0.0f);
+			}
+			else if (lean < 0.0f)
+			{
+				lean += leanspeed;
+				lean = Min(lean, 0.0f);
+			}
+		}
+	}
+
+	UpdateFlashlight();
+	UpdateFootsteps();
+
+	jumpkey = false;
+}
+
+std::any FPSPlayer::CallMethod(shared_ptr<Component> caller, const WString& name, const std::vector<std::any>& args)
+{
+	if (name == "ShowFlashlight")
+	{
+		ShowFlashlight();
+	}
+	else if (name == "HideFlashlight")
+	{
+		HideFlashlight();
+	}
+	return BaseComponent::CallMethod(caller, name, args);
+}
+
+void FPSPlayer::UpdateFootsteps()
+{
+	auto entity = GetEntity();
+	auto world = entity->GetWorld();
+	if (not world) return;
+	if (not entity->GetAirborne() and movement.Length() > 0.0f)
+	{
+		auto now = world->GetTime();
+		float speed = entity->GetVelocity().xz().Length();
+		int footsteptime = Clamp(500.0f * this->movespeed / speed, 250.0f, 1000.0f);
+		if (now - lastfootsteptime > footsteptime)
+		{
+			lastfootsteptime = now;
+			int index = Round(Random(0, sound_step.size() - 1));
+			if (sound_step[index]) sound_step[index]->Play();
+		}
+	}
+}
+
+void FPSPlayer::UpdateFlashlight()
+{
+	if (flashlight)
+	{
+		auto pos = camera->GetPosition(true);
+		pos += TransformNormal(0, -1, 0, camera, NULL) * 0.25f;
+		pos += TransformNormal(1, 0, 0, camera, NULL) * 0.25f;
+		flashlight->SetPosition(pos, true);
+		flashlightrotation = flashlightrotation.Slerp(camera->GetQuaternion(true), 0.2f);
+		flashlight->SetRotation(flashlightrotation, true);
+	}
+}
+
+void FPSPlayer::Damage(const int amount, shared_ptr<Entity> attacker)
+{
+	Player::Damage(amount, attacker);
+	if (GetHealth() <= 0) return;
+	{
+		float a = Random(360.0f);
+		camerashakerotation = Quat(Vec3(Cos(a) * 45.0f, Sin(a) * 45.0f, 0.0f));
+	}
+	int index = Round(Random(0, sound_hit.size() - 1));
+	if (sound_hit[index])
+	{
+		sound_hit[index]->Play();
+	}
+}
+
+void FPSPlayer::Collide(shared_ptr<Entity> collidedentity, const Vec3& position, const Vec3& normal, const float speed)
+{
+}
+
+//This method will work with simple components
+shared_ptr<Component> FPSPlayer::Copy()
+{
+	auto copy = std::make_shared<FPSPlayer>(*this);
+	auto entity = GetEntity();
+	if (entity)
+	{
+		auto world = entity->GetWorld();
+		if (world) copy->camera = CreateCamera(world);
+		copy->GetEntity()->extra = copy->camera;
+	}
+	return copy;
+}
+
+bool FPSPlayer::Load(table& properties, shared_ptr<Stream> binstream, shared_ptr<Map> scene, const LoadFlags flags, shared_ptr<Object> extra)
+{
+	auto entity = GetEntity();
+	auto world = entity->GetWorld();
+
+	if (camera == NULL and world != NULL)
+	{
+		camera = CreateCamera(world);
+		//camera->SetDebugPhysicsMode(true);
+		camera->name = entity->name + "Camera";
+		camera->Listen();
+
+		auto pos = entity->GetPosition(true);
+		camera->SetPosition(pos.x, pos.y + eyeheight, pos.z);
+		camera->SetRotation(0, entity->rotation.y, 0);
+		camera->SetFov(fov);
+
+		// Push the camera to the scene.
+		// This makes it so we don't have to worry about saving the camera's rotation.
+		//scene->entities.push_back(camera);
+
+		// Store the position into 
+		currentcameraposition = camera->GetPosition(true);
+
+		// Last, store the camera into this entity's extra member.
+		// It's gonna be a lot easier to grab from other components this way.
+		GetEntity()->extra = camera;
+
+		// If there's no camera, we have a problem!
+		Assert(camera, "FPSPlayer: Failed to create camera!");
+	}
+	
+	navmesh = NULL;
+	if (not scene->navmeshes.empty()) navmesh = scene->navmeshes[0];
+
+	// Reset the look everytime we reload.
+	freelookstarted = false;
+	if (camera) freelookrotation = camera->GetRotation(true);
+
+	// Load values.
+	if (properties["fov"].is_number()) fov = properties["fov"];
+	if (properties["eyeheight"].is_number()) eyeheight = properties["eyeheight"];
+	if (properties["croucheyeheight"].is_number()) croucheyeheight = properties["croucheyeheight"];
+	if (properties["mouselookspeed"].is_number()) mouselookspeed = properties["mouselookspeed"];
+    if (properties["mousesmoothing"].is_number()) mousesmoothing = properties["mousesmoothing"];
+    if (properties["mouselookspeed"].is_number()) mouselookspeed = properties["mouselookspeed"];
+    if (properties["movespeed"].is_number()) movespeed = properties["movespeed"];
+	if (properties["jumpforce"].is_number()) jumpforce = properties["jumpforce"];
+	if (properties["jumplunge"].is_number()) jumplunge = properties["jumplunge"];
+	if (properties["flashlighton"].is_boolean()) flashlighton = properties["flashlighton"];
+	weapons.clear();
+	weapons.resize(4);
+	for (int n = 0; n < weapons.size(); ++n)
+	{
+		if (properties["slot" + String(n)].is_string())
+		{
+			WString path = std::string(properties["slot" + String(n)]);
+			if (not path.empty())
+			{
+				weapons[n] = LoadPrefab(world, path);
+			}
+		}
+	}
+
+	if (properties["initialslot"].is_number())
+	{
+		initialslot = properties["initialslot"];
+		if (initialslot >= 0 and initialslot < weapons.size())
+		{
+			if (weapons[initialslot])
+			{
+				auto player = entity->GetComponent<FPSPlayer>();
+				if (player)
+				{
+					auto weapon = weapons[initialslot]->GetComponent<FPSWeapon>();
+					if (weapon) weapon->AttachToPlayer(player);
+				}
+			}
+		}
+	}
+	selectedslot = initialslot;
+
+	// The member "enabled" is located in the base component class.
+	return Player::Load(properties, binstream, scene, flags, extra);;
+}
+
+bool FPSPlayer::Save(table& properties, shared_ptr<Stream> binstream, shared_ptr<Map> scene, const SaveFlags flags, shared_ptr<Object> extra)
+{
+	// Store the values into the table.
+	properties["fov"] = fov;
+	properties["eyeheight"] = eyeheight;
+	properties["croucheyeheight"] = croucheyeheight;
+	properties["mousesmoothing"] = mousesmoothing;
+	properties["mouselookspeed"] = mouselookspeed;
+	properties["movespeed"] = movespeed;
+	properties["jumpforce"] = jumpforce;
+	properties["jumplunge"] = jumplunge;
+
+	// The member "enabled" is located in the base component class.
+	return Player::Save(properties, binstream, scene, flags, extra);
+}
+
+```
+
+### C++ Component Template: Player/FPSPlayer.h
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "../BaseComponent.h"
+#include "../Weapons/FPSWeapon.h"
+#include "Player.h"
+
+using namespace Leadwerks;
+
+class FPSWeapon;
+class PlayerInteraction;
+
+class FPSPlayer : public Player//Component
+{
+protected:
+	shared_ptr<Collider> deadbodycollider;
+	std::shared_ptr<Sound> sound_jump;
+	std::array<std::shared_ptr<Sound>, 4> sound_step;
+	std::array<std::shared_ptr<Sound>, 3> sound_hit;
+    bool freelookstarted{ false };
+	Vec3 freelookmousepos;
+	Vec3 freelookrotation;
+	Vec2 lookchange;
+	Vec2 mousedelta;
+	Vec3 currentcameraposition;
+	uint64_t lastfootsteptime = 0;
+	bool jumpkey = false;
+	bool running = false;
+	float lean = 0.0f;
+	float maxlean = 0.0f;// up to 10 is good
+	float leanspeed = 1.0f;
+	std::shared_ptr<NavMesh> navmesh;
+	std::shared_ptr<NavAgent> agent;
+	Quat camerashakerotation;
+	Quat smoothedcamerashakerotation;
+	std::shared_ptr<SpotLight> flashlight;
+	std::shared_ptr<Sound> sound_flashlight;
+	Quat flashlightrotation;
+	std::vector<shared_ptr<Entity> > weapons;
+	int selectedslot = 0;
+	Vec3 movement;
+	 
+public:
+	shared_ptr<Camera> camera;
+	shared_ptr<FPSWeapon> weapon;
+	
+	float fov = 70.0f;//FOV
+	float eyeheight = 1.65f;//"Eye height"
+	float croucheyeheight = 0.7f;//"Crouch height"
+	float mousesmoothing = 0.0f;//"Mouse smoothing"
+	float mouselookspeed = 1.0f;//"Look speed"
+	float movespeed = 4.0f;//"Move speed"
+	float jumpforce = 4.2f;//"Jump force"
+	float jumplunge = 1.2f;//"Jump lunge"
+	bool flashlighton = false;//"Flashlight on"
+	int initialslot = 0;//"Initial slot" ["Slot 1", "Slot 2", "Slot 3", "Slot 4"]
+	WString slot0;//"Slot 1" PREFAB
+	WString slot1;//"Slot 2" PREFAB
+	WString slot2;//"Slot 3" PREFAB
+	WString slot3;//"Slot 4" PREFAB
+
+	FPSPlayer();
+
+	virtual void Start();
+	virtual void Update();
+	virtual void UpdateFlashlight();
+	virtual void ShowFlashlight();
+	virtual void HideFlashlight();
+	virtual void ToggleFlashlight();
+	virtual void Kill(shared_ptr<Entity> attacker);
+	virtual bool ProcessEvent(const Event& e);
+	virtual void Collide(shared_ptr<Entity> collidedentity, const Vec3& position, const Vec3& normal, const float speed);
+	virtual bool Load(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const LoadFlags flags, shared_ptr<Object> extra);
+	virtual bool Save(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const SaveFlags flags, shared_ptr<Object> extra);
+	virtual void Damage(const int amount, shared_ptr<Entity> attacker);
+	virtual std::any CallMethod(shared_ptr<Component> caller, const WString& name, const std::vector<std::any>& args);
+	virtual void UpdateFootsteps();
+	virtual shared_ptr<Component> Copy();
+
+	friend class PlayerInteraction;
+};
+```
+
+### C++ Component Template: Player/Player.cpp
+```cpp
+#include "Leadwerks.h"
+#include "Player.h"
+
+using namespace Leadwerks;
+
+void Player::Start()
+{
+    players.push_back(As<Player>());
+}
+
+bool Player::Load(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const LoadFlags flags, std::shared_ptr<Object> extra)
+{
+    if (properties["health"].is_number()) health = properties["health"];
+    if (properties["team"].is_number()) team = properties["team"];
+    return BaseComponent::Load(properties, binstream, scene, flags, extra);
+}
+
+bool Player::Save(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const SaveFlags flags, std::shared_ptr<Object> extra)
+{
+    properties["health"] = health;
+    properties["team"] = team;
+    return BaseComponent::Save(properties, binstream, scene, flags, extra);
+}
+
+void Player::Damage(const int amount, shared_ptr<Entity> attacker)
+{
+    if (health <= 0) return;
+    health -= amount;
+    if (health <= 0)
+    {
+        auto entity = GetEntity();
+        for (auto c : entity->components)
+        {
+            auto base = c->As<BaseComponent>();
+            if (base) base->Kill(attacker);
+        }
+    }
+}
+
+int Player::GetTeam()
+{
+    return team;
+}
+
+int Player::GetHealth()
+{
+    return health;
+}
+```
+
+### C++ Component Template: Player/Player.h
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "../BaseComponent.h"
+
+using namespace Leadwerks;
+
+class HealthManager;
+class Player : public BaseComponent
+{
+protected:
+	inline static std::list<std::weak_ptr<Player> > players;
+	int health = 100;
+	int team = 0;
+public:
+
+	virtual int GetTeam();
+	virtual void Start();
+	virtual bool Load(table& properties, std::shared_ptr<Stream> binstream, std::shared_ptr<Scene> scene, const LoadFlags flags, std::shared_ptr<Object> extra);
+	virtual bool Save(table& properties, std::shared_ptr<Stream> binstream, std::shared_ptr<Scene> scene, const SaveFlags flags, std::shared_ptr<Object> extra);
+	virtual void Damage(const int amount, shared_ptr<Entity> attacker);
+	virtual int GetHealth();
+};
+```
+
+### C++ Component Template: Sound/AmbientNoise.cpp
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "AmbientNoise.h"
+
+using namespace Leadwerks;
+
+AmbientNoise::AmbientNoise()
+{ 
+    //name = "AmbientNoise";
+}
+
+void AmbientNoise::Start()
+{
+    if (sound_ and GetEnabled() and play)
+    {
+        // This will give us a small delay so the listener will be positioned before sounds start playing
+        timer = CreateTimer(1000);
+        Subscribe(EVENT_TIMERTICK, timer);
+    }
+}
+
+bool AmbientNoise::ProcessEvent(const Event& e)
+{
+    if (e.id == EVENT_TIMERTICK)
+    {
+        timer = NULL;
+        Play();
+    }
+    return false;
+}
+
+void AmbientNoise::Update()
+{
+    if (not GetEnabled()) return;
+    modulatedvolume = MoveTowards(modulatedvolume, targetvolume, 0.01f);
+    if (speaker)
+    {
+        if (modulatedvolume == 0.0f)
+        {
+            speaker = NULL;
+        }
+        else
+        {
+            speaker->SetVolume(volume * modulatedvolume);
+        }
+    }
+}
+
+void AmbientNoise::FadeIn()
+{
+    targetvolume = 1;
+}
+
+void AmbientNoise::FadeOut()
+{
+    targetvolume = 0;
+}
+
+std::any AmbientNoise::CallMethod(shared_ptr<Component> caller, const WString& name, const std::vector<std::any>& args)
+{
+    if (name == "Play")
+    {
+        Play();
+    }
+    else if (name == "Stop")
+    {
+        Stop();
+    }
+    else if (name == "FadeOut")
+    {
+        FadeOut();
+    }
+    else if (name == "EndLoop")
+    {
+        EndLoop();
+    }
+    return BaseComponent::CallMethod(caller, name, args);
+}
+
+void AmbientNoise::EndLoop()
+{
+    if (speaker) speaker->SetLooping(false);
+    speaker = NULL;
+}
+
+bool AmbientNoise::Load(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const LoadFlags flags, std::shared_ptr<Object> extra)
+{
+    //if (properties["play"].is_boolean()) startplaying = properties["play"];
+    if (properties["play"].is_boolean()) play = properties["play"];
+    if (properties["range"].is_number()) range = float(properties["range"]) / 100.0f;
+    if (properties["volume"].is_number()) volume = float(properties["volume"]) / 100.0f;
+    if (properties["pitch"].is_number()) pitch = float(properties["pitch"]) / 100.0f;
+    if (properties["loop"].is_boolean()) loopmode = properties["loop"];
+    if (properties["loopmode"].is_boolean()) loopmode = properties["loopmode"];
+    if (not properties["soundfile"].is_string() and properties["sound"].is_string()) properties["soundfile"] = properties["sound"];// This was renamed...
+    if (properties["soundfile"].is_string())
+    {
+        sound_ = LoadSound(std::string(properties["soundfile"]));
+    }
+    else
+    {
+        sound_ = NULL;
+    }
+    auto r = BaseComponent::Load(properties, binstream, scene, flags, extra);
+    return r;
+}
+
+void AmbientNoise::Stop()
+{
+    FadeOut();
+    //if (speaker and speaker->GetState() == SPEAKER_PLAYING) speaker->Stop();
+}
+
+void AmbientNoise::Play()
+{
+    if (not sound_) return;
+    if (not GetEnabled()) return;
+
+    targetvolume = 1.0f;
+    if (not speaker) modulatedvolume = 1.0f;
+
+    // If a looping sound is already being played, don't play it again
+    if (loopmode and speaker and speaker->GetState() == SPEAKER_PLAYING)
+    {
+        speaker->SetVolume(volume * modulatedvolume);
+        speaker->SetPitch(pitch);
+        speaker->SetRange(range);
+        return;
+    }
+
+    auto entity = GetEntity();
+    speaker = entity->EmitSound(sound_, range, volume, pitch, loopmode);
+    if (not loopmode) speaker = NULL;
+
+    FireOutputs("Play");
+}
+ 
+bool AmbientNoise::Save(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const SaveFlags flags, std::shared_ptr<Object> extra)
+{
+    properties["play"] = play;
+    properties["range"] = range * 100.0f;
+    properties["volume"] = volume * 100.0f;
+    properties["pitch"] = pitch * 100.0f;
+    properties["loopmode"] = loopmode;
+    if (sound_) properties["soundfile"] = std::string(sound_->path.ToUtf8String());
+    return true;
+}
+
+//This method will work with simple components
+shared_ptr<Component> AmbientNoise::Copy()
+{
+    return std::make_shared<AmbientNoise>(*this);
+}
+```
+
+### C++ Component Template: Sound/AmbientNoise.h
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "../BaseComponent.h"
+
+using namespace Leadwerks;
+
+class AmbientNoise : public BaseComponent//Component
+{
+public: 
+    std::shared_ptr<Speaker> speaker;
+    std::shared_ptr<Sound> sound_;
+    shared_ptr<Timer> timer;
+    float modulatedvolume = 1.0f;
+    float targetvolume = 1.0f;
+
+    String soundfile = "";//"Sound" SOUND
+    float pitch = 100.0f;//"Pitch"
+    float volume = 100.0;//"Volume"
+    float range = 1024.0f;//"Range"
+    bool loopmode = true;//"Loop"
+    bool play = true;//"Play"
+    
+    AmbientNoise();
+
+    virtual void Start();
+    virtual void Update();
+    virtual shared_ptr<Component> Copy();
+    virtual void Play();//inout
+    virtual void Stop();//inout
+    virtual void FadeOut();//inout
+    virtual void EndLoop();//inout
+    virtual void FadeIn();//inout
+    virtual bool ProcessEvent(const Event& e);
+	virtual bool Load(table& properties, std::shared_ptr<Stream> binstream, std::shared_ptr<Scene> scene, const LoadFlags flags, std::shared_ptr<Object> extra);
+    virtual bool Save(table& properties, std::shared_ptr<Stream> binstream, std::shared_ptr<Scene> scene, const SaveFlags flags, std::shared_ptr<Object> extra);
+    virtual std::any CallMethod(shared_ptr<Component> caller, const WString& name, const std::vector<std::any>& args);
+};
+
+```
+
+### C++ Component Template: Sound/ImpactNoise.cpp
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "ImpactNoise.h"
+
+using namespace Leadwerks;
+
+ImpactNoise::ImpactNoise()
+{ 
+    //name = "ImpactNoise";
+}
+
+void ImpactNoise::ApplyForce()
+{
+    if (force == 0.0f) return;
+    auto entity = GetEntity();
+    entity->AddForce(force);
+}
+
+void ImpactNoise::Collide(shared_ptr<Entity> collidedentity, const Vec3& position, const Vec3& normal, const float speed)
+{
+    if (speed < minspeed) return;
+    if (sounds.empty()) return;
+    auto entity = GetEntity();
+    auto world = entity->GetWorld();
+    auto now = world->GetTime();
+    if (now - lastplaytime < 200) return;
+    lastplaytime = now;
+    int index = Round(Random(sounds.size() - 1));
+    if (sounds[index]) entity->EmitSound(sounds[index]);
+}
+
+bool ImpactNoise::Load(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const LoadFlags flags, std::shared_ptr<Object> extra)
+{
+    auto temp = sounds;
+    sounds.clear();
+    if (properties["force"].is_array() and properties["force"].size() >= 3)
+    {
+        force.x = properties["force"][0];
+        force.y = properties["force"][1];
+        force.z = properties["force"][2];
+    }
+    for (int n = 0; n < MaxSounds; ++n)
+    {
+        std::string key = "sound" + String(n);
+        if (properties[key].is_string())
+        {
+            auto sound = LoadSound(std::string(properties[key]));
+            if (sound) sounds.push_back(sound);
+        }
+    }
+    if (properties["range"].is_number()) range = float(properties["range"]) / 100.0f;
+    return true;
+}
+
+bool ImpactNoise::Save(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const SaveFlags flags, std::shared_ptr<Object> extra)
+{
+    properties["range"] = range * 100.0f;
+    return true;
+}
+
+//This method will work with simple components
+shared_ptr<Component> ImpactNoise::Copy()
+{
+    return std::make_shared<ImpactNoise>(*this);
+}
+
+std::any ImpactNoise::CallMethod(shared_ptr<Component> sender, const WString& name, const std::vector<std::any>& arguments)
+{
+    if (name == "ApplyForce")
+    {
+        ApplyForce();
+        return false;
+    }
+    return BaseComponent::CallMethod(sender, name, arguments);
+}
+```
+
+### C++ Component Template: Sound/ImpactNoise.h
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "../BaseComponent.h"
+
+using namespace Leadwerks;
+
+class ImpactNoise : public BaseComponent//Component
+{
+public:
+    inline static uint64_t lastplaytime = 0;
+    std::vector<shared_ptr<Sound> > sounds;
+    const int MaxSounds = 3;
+    float minspeed = 2.0f;
+    float range = 10.0f;// "Range"
+    Vec3 force;// "Force"
+
+    ImpactNoise();
+
+    virtual void ApplyForce();//in
+    virtual void Collide(std::shared_ptr<Entity> collidedentity, const Vec3& position, const Vec3& normal, const float speed);
+	virtual bool Load(table& properties, std::shared_ptr<Stream> binstream, std::shared_ptr<Scene> scene, const LoadFlags flags, std::shared_ptr<Object> extra);
+    virtual bool Save(table& properties, std::shared_ptr<Stream> binstream, std::shared_ptr<Scene> scene, const SaveFlags flags, std::shared_ptr<Object> extra);
+    virtual std::shared_ptr<Component> Copy();
+    virtual std::any CallMethod(shared_ptr<Component> sender, const WString& name, const std::vector<std::any>& arguments);
+};
+```
+
+### C++ Component Template: Triggers/CollisionTrigger.cpp
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "CollisionTrigger.h"
+
+using namespace Leadwerks;
+
+CollisionTrigger::CollisionTrigger()
+{ 
+    //name = "CollisionTrigger";
+}
+
+void CollisionTrigger::Start()
+{
+    auto entity = GetEntity();
+    if (entity->GetCollisionType() == COLLISION_TRIGGER)
+    {
+        entity->SetRenderLayers(0);
+        entity->SetShadows(false);
+        entity->SetPickMode(PICK_NONE);
+    }
+}
+
+void CollisionTrigger::Collide(shared_ptr<Entity> collidedentity, const Vec3& position, const Vec3& normal, const float speed)
+{
+    if (not enabled) return;
+    FireOutputs("Collide"); 
+    if (once) Disable();
+}
+
+void CollisionTrigger::Disable()
+{
+    enabled = false;
+}
+
+void CollisionTrigger::Enable()
+{
+    enabled = true;
+}
+
+bool CollisionTrigger::Load(table& t, shared_ptr<Stream> binstream, shared_ptr<Map> scene, const LoadFlags flags, shared_ptr<Object> extra)
+{
+    auto entity = GetEntity();
+    if (t["once"].is_boolean()) once = t["once"];
+    if (t["enabled"].is_boolean()) enabled = t["enabled"];
+	return true;
+}
+
+bool CollisionTrigger::Save(table& t, shared_ptr<Stream> binstream, shared_ptr<Map> scene, const SaveFlags flags, shared_ptr<Object> extra)
+{
+    t["once"] = once;
+    t["enabled"] = enabled;
+    return true;
+}
+
+std::any CollisionTrigger::CallMethod(shared_ptr<Component> caller, const WString& name, const std::vector<std::any>& args)
+{
+    if (name == "Enable")
+    {
+        Enable();
+    }
+    else if (name == "Disable")
+    {
+        Disable();
+    }
+    return false;
+}
+
+//This method will work with simple components
+shared_ptr<Component> CollisionTrigger::Copy()
+{
+    return std::make_shared<CollisionTrigger>(*this);
+}
+```
+
+### C++ Component Template: Triggers/CollisionTrigger.h
+```cpp
+#pragma once
+#include "Leadwerks.h"
+
+using namespace Leadwerks;
+
+class CollisionTrigger : public Component//Component
+{
+public: 
+    bool once = false;//"Only once"
+    bool enabled = true;//"Enable"
+    
+    CollisionTrigger();
+
+    virtual void Start();
+    virtual void Disable();//inout
+    virtual void Enable();//inout
+    virtual void Collide(shared_ptr<Entity> collidedentity, const Vec3& position, const Vec3& normal, const float speed);//out
+    virtual bool Load(table& t, shared_ptr<Stream> binstream, shared_ptr<Map> scene, const LoadFlags flags, shared_ptr<Object> extra);
+    virtual bool Save(table& t, shared_ptr<Stream> binstream, shared_ptr<Map> scene, const SaveFlags flags, shared_ptr<Object> extra);
+    virtual std::any CallMethod(shared_ptr<Component> caller, const WString& name, const std::vector<std::any>& args);
+    virtual shared_ptr<Component> Copy();
+};
+```
+
+### C++ Component Template: Triggers/PushButton.cpp
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "PushButton.h"
+
+using namespace Leadwerks;
+
+PushButton::PushButton()
+{ 
+    //name = "PushButton";
+}
+
+void PushButton::Enable()
+{
+    enabled = true;
+}
+
+void PushButton::Disable()
+{
+    enabled = false;
+}
+
+bool PushButton::GetEnabled()
+{
+    return enabled;
+}
+
+std::any PushButton::CallMethod(shared_ptr<Component> caller, const WString& name, const std::vector<std::any>& args)
+{
+    if (name == "Enable")
+    {
+        Enable();
+    }
+    else if (name == "Disable")
+    {
+        Disable();
+    }
+    return true;
+}
+
+void PushButton::Use(shared_ptr<Entity> entity)
+{
+    if (GetEnabled())
+    {
+        FireOutputs("Use");
+        auto entity = GetEntity();
+        if (sound) entity->EmitSound(sound, soundrange / 100.0f, soundvolume / 100.0f);
+        entity->SetEmissionColor(0, 1, 0);
+    }
+}
+
+bool PushButton::Load(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const LoadFlags flags, std::shared_ptr<Object> extra)
+{
+    if (properties["soundfile"].is_string())
+    {
+        String path = properties["soundfile"];
+        if (not path.empty()) sound = LoadSound(path);
+    }
+    if (properties["once"].is_boolean()) once = properties["once"];
+    if (properties["soundrange"].is_number()) soundrange = properties["soundrange"];
+    if (properties["soundvolume"].is_number()) soundvolume = properties["soundvolume"];
+    if (properties["enabled"].is_boolean()) enabled = properties["enabled"];
+    return true;
+}
+
+bool PushButton::Save(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const SaveFlags flags, std::shared_ptr<Object> extra)
+{
+    properties["enabled"] = enabled;
+    return true;
+}
+
+//This method will work with simple components
+shared_ptr<Component> PushButton::Copy()
+{
+    return std::make_shared<PushButton>(*this);
+}
+```
+
+### C++ Component Template: Triggers/PushButton.h
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "../BaseComponent.h"
+
+using namespace Leadwerks;
+
+class PushButton : public BaseComponent//Component
+{
+public: 
+    bool enabled = true;//"Enable"
+    WString soundfile;//"Sound file" SOUND
+    float soundvolume = 100;//"Sound volume"
+    float soundrange = 1000;//"Sound range"
+    bool once = true;//"Use once"
+    shared_ptr<Sound> sound;
+
+    PushButton();
+
+    virtual void Enable();//inout
+    virtual void Disable();//inout
+    virtual bool GetEnabled();
+    virtual void Use(shared_ptr<Entity> entity);//out
+	virtual bool Load(table& properties, std::shared_ptr<Stream> binstream, std::shared_ptr<Scene> scene, const LoadFlags flags, std::shared_ptr<Object> extra);
+    virtual bool Save(table& properties, std::shared_ptr<Stream> binstream, std::shared_ptr<Scene> scene, const SaveFlags flags, std::shared_ptr<Object> extra);
+    virtual std::shared_ptr<Component> Copy();
+    virtual std::any CallMethod(shared_ptr<Component> caller, const WString& name, const std::vector<std::any>& args);
+};
+```
+
+### C++ Component Template: Weapons/Bullet.cpp
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "Bullet.h"
+#include "BulletMark.h"
+
+using namespace Leadwerks;
+
+Bullet::Bullet()
+{
+	//name = "Bullet";
+}
+
+void Bullet::Start()
+{
+	auto entity = GetEntity();
+	entity->SetNavObstacle(false);
+	entity->SetGravityMode(false);
+	entity->SetMass(0);
+	entity->SetCollisionType(COLLISION_NONE);
+	entity->SetPickMode(PICK_NONE);
+
+	auto world = entity->GetWorld();
+
+	decal = CreateDecal(world);
+	decal->SetMaterial(LoadMaterial("Materials/Decals/Bullet Holes/Concrete/bullethole_concrete.mat"));
+	decal->SetScale(0.08f);
+	decal->SetHidden(true);
+	decal->AddComponent<BulletMark>();
+
+	emitters[0] = CreateParticleEmitter(world, 10);
+	emitters[0]->SetEmissionQuantity(10);
+	emitters[0]->SetEmissionFrequency(800);
+	emitters[0]->SetParticleScale(0.2f, 1.0f);
+	emitters[0]->SetParticleColor(Vec4(1, 1, 1, 1), Vec4(1, 1, 1, 0));
+	emitters[0]->SetParticleRandomVelocity(0.5, 0.5, 0.5);
+	emitters[0]->SetLooping(false);
+	emitters[0]->SetMaterial(LoadMaterial("Materials/Particles/smoke.mat"));
+	emitters[0]->Pause();
+	emitters[0]->SetHidden(true);
+
+	for (int n = 0; n < 3; ++n)
+	{
+		sound_ricochet[n] = LoadSound("Sound/Ricochet/dirt" + String(n + 1) + ".wav");
+	}
+
+	// TODO - Ricochet debris particles
+	/*
+	emitters[1] = CreateParticleEmitter(world, 10);
+	emitters[1]->SetEmissionQuantity(10);
+	emitters[1]->SetEmissionFrequency(500);
+	emitters[1]->SetParticleTurbulence(0);
+	emitters[1]->SetParticleRadius(0.25, 0.25);
+	emitters[1]->SetParticleColor(Vec4(1, 1, 1, 1), Vec4(1, 1, 1, 0));
+	emitters[1]->SetParticleAcceleration(0, -9.8f, 0);
+	emitters[1]->SetParticleRandomVelocity(3, 3, 3);
+	emitters[1]->SetLooping(false);
+	emitters[1]->SetMaterial(LoadMaterial("Materials/Particles/bulletfragments.mat"));
+	emitters[1]->Pause();
+	emitters[1]->SetHidden(true);
+	*/
+}
+
+bool Bullet::Load(table& properties, shared_ptr<Stream> binstream, shared_ptr<Map> scene, const LoadFlags flags, shared_ptr<Object> extra)
+{
+	if (properties["damage"].is_number()) damage = properties["damage"];
+	if (properties["speed"].is_number()) speed = properties["speed"];
+	if (properties["radius"].is_number()) radius = properties["radius"];
+	impactsounds.clear();
+	for (int n = 0; n < 3; ++n)
+	{
+		std::string key = "impactsound" + String(n);
+		if (properties[key].is_string())
+		{
+			std::string impactsoundpath = std::string(properties[key]);
+			if (not impactsoundpath.empty())
+			{
+				auto sound = LoadSound(impactsoundpath);
+				if (sound) impactsounds.push_back(sound);
+			}
+		}
+	}
+	return true;
+}
+
+bool Bullet::Save(table& properties, shared_ptr<Stream> binstream, shared_ptr<Map> scene, const SaveFlags flags, shared_ptr<Object> extra)
+{
+	properties["speed"] = speed;
+	properties["radius"] = radius;
+	properties["damage"] = damage;
+	return true;
+}
+
+//This method will work with simple components
+shared_ptr<Component> Bullet::Copy()
+{
+	auto bullet = std::make_shared<Bullet>(*this);
+	bullet->impactsounds = impactsounds;
+	return bullet;
+}
+
+void Bullet::Update()
+{
+	auto entity = GetEntity();
+
+	/*if (hit and not expired)
+	{
+		if (decal and not decal->GetHidden(false))
+		{
+			impactprefabalpha -= 0.005f;
+			auto color = decal->GetColor();
+			color.a = Min(impactprefabalpha, 1.0f);
+			decal->SetColor(color);
+			if (impactprefabalpha <= 0.0f)
+			{
+				decal->SetHidden(true);
+				decal->SetParent(NULL);
+			}
+			else
+			{
+				expired = false;
+			}
+		}
+	}*/
+	if (expired or hit) return;
+
+	if (not GetEnabled()) return;
+	if (entity->GetHidden()) return;
+
+	auto world = entity->GetWorld();
+	if (not world) return;
+
+	auto pos = entity->GetPosition(true);
+	auto nextpos = pos + TransformNormal(0, 0, 1, entity, NULL) * speed / 60.0f;
+	
+	auto player = owner.lock();
+	auto pickinfo = world->Pick(pos, nextpos, 0.0f, true, PickFilter, player);
+	if (pickinfo.entity)
+	{
+		if (pickinfo.entity->GetMass() > 0.0f)
+		{
+			float force = 200.0;
+			pickinfo.entity->AddPointForce((nextpos - pos).Normalize() * force, pickinfo.position);
+		}
+
+		for (auto c : pickinfo.entity->components)
+		{
+			auto base = c->As<BaseComponent>();
+			if (base) base->Damage(damage, entity);
+		}
+
+		hit = true;
+		expired = true;
+		entity->SetPosition(pickinfo.position);
+		entity->SetHidden(true);
+		if (decal)
+		{
+			//Bullet hole decal
+			decal->SetPosition(pickinfo.position, true);
+			auto scale = decal->scale;
+			Vec3 modelscale = pickinfo.entity->GetScale(true);
+			scale /= ((modelscale.x + modelscale.y + modelscale.z) / 3.0f);
+			if (GetHmd()) scale *= 0.35f;// This needs to be much smaller in VR
+			//scale /= TransformVector(1, 0, 0, NULL, pickinfo.entity).Length();
+			decal->SetParent(pickinfo.entity);
+			decal->SetScale(scale);
+			decal->SetHidden(false);
+			decal->AlignToVector(pickinfo.normal);
+			decal->Turn(0.0f, 0.0f, Random(360.0f));
+
+			auto sound = sound_ricochet[Random(0, sound_ricochet.size() - 1)];
+			if (sound) decal->EmitSound(sound);
+
+			//Smoke particles
+			emitters[0]->SetPosition(pickinfo.position);
+			emitters[0]->SetParticleVelocity(pickinfo.normal);
+			if (GetHmd())
+			{
+				// Adjust appearance for VR
+				emitters[0]->SetParticleSize(0.02, 0.02);
+				emitters[0]->SetParticleScale(0.05, 0.2);
+				emitters[0]->SetParticleVelocity(pickinfo.normal * 2.0);
+				emitters[0]->SetEmissionFrequency(100);
+			}
+			emitters[0]->SetHidden(false);
+			emitters[0]->Play();
+			emitters[0]->SetParent(decal);
+			/*
+			emitters[1]->SetPosition(pickinfo.position);
+			emitters[1]->SetParticleVelocity(pickinfo.normal * 4.0f);
+			emitters[1]->SetHidden(false);
+			emitters[1]->Play();
+			*/
+		}
+		Disable();
+		if (not impactsounds.empty())
+		{
+			int index = Random(0, int(impactsounds.size() - 1));
+			entity->EmitSound(impactsounds[index]);
+		}
+	}
+	else
+	{
+		entity->SetPosition(nextpos);
+	}
+}
+
+```
+
+### C++ Component Template: Weapons/Bullet.h
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "Projectile.h"
+
+using namespace Leadwerks;
+
+class Bullet : public Projectile//Component
+{
+protected:
+    float impactprefabalpha = 4.0f;
+    std::vector<std::shared_ptr<Sound> > impactsounds;
+    std::array<std::shared_ptr<ParticleEmitter>, 2> emitters;
+    std::shared_ptr<Decal> decal;
+    std::array<shared_ptr<Sound>, 3> sound_ricochet;
+
+public:
+    float speed = 20;//"Speed"
+    float radius = 0;//"Radius"
+    int damage = 25;//"Damage"
+    int impacttimeout = 3000;
+    std::weak_ptr<Entity> owner;
+    int updatecount = 0;
+
+    Bullet();
+    
+    virtual void Start();
+    virtual shared_ptr<Component> Copy();
+    virtual bool Load(table& properties, shared_ptr<Stream> binstream, shared_ptr<Map> scene, const LoadFlags flags, shared_ptr<Object> extra);
+    virtual bool Save(table& properties, shared_ptr<Stream> binstream, shared_ptr<Map> scene, const SaveFlags flags, shared_ptr<Object> extra);
+    virtual void Update();
+};
+```
+
+### C++ Component Template: Weapons/BulletMark.cpp
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "BulletMark.h"
+
+using namespace Leadwerks;
+
+void BulletMark::Start()
+{
+    auto entity = GetEntity();
+    alpha = entity->color.a;
+}
+
+void BulletMark::Update()
+{
+    auto entity = GetEntity();
+    if (entity->GetHidden()) return;
+
+    auto world = entity->GetWorld();
+    life -= fadespeed * world->GetSpeed();
+    if (life <= 0.0f)
+    {
+        entity->SetParent(nullptr);
+        entity->SetHidden(true);
+        return;
+    }
+
+    if (life < 0.25f)
+    {
+        Vec4 c = entity->color.a;
+        c.a = alpha * 4.0 * life;
+        entity->SetColor(c);
+    }
+}
+
+//This method will work with simple components
+shared_ptr<Component> BulletMark::Copy()
+{
+    return std::make_shared<BulletMark>(*this);
+}
+```
+
+### C++ Component Template: Weapons/BulletMark.h
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "../BaseComponent.h"
+
+using namespace Leadwerks;
+
+class BulletMark : public BaseComponent//Component
+{
+public:
+	float alpha;
+	float life = 1.0f;
+	float fadespeed = 0.004f;
+
+	virtual void Start();
+	virtual void Update();
+	virtual std::shared_ptr<Component> Copy();
+};
+```
+
+### C++ Component Template: Weapons/FPSGun.cpp
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "../Player/Player.h"
+#include "../Player/FPSPlayer.h"
+#include "FPSGun.h"
+#include "Projectile.h"
+
+using namespace Leadwerks;
+
+void FPSGun::AnimationDone(const Leadwerks::WString name, shared_ptr<Leadwerks::Object> object)
+{
+	auto wpn = object->As<FPSGun>();
+	if (wpn)
+	{
+		//if (name == wpn->animations[ANIM_RELOAD])
+		{
+			wpn->reloading = false;
+		}
+	}
+}
+
+FPSGun::FPSGun()
+{
+	//name = "FPSGun";
+	viewmodelfov = 54.0f;
+	//viewmodelcam = NULL;
+	muzzle = NULL;
+	//drawonlayer = false;
+	//animations.fill("");
+	//animations[ANIM_IDLE] = "idle";
+	//animationmanger = NULL;
+	reloading = false;
+	automatic = false;
+}
+
+void FPSGun::DetachFromPlayer(std::shared_ptr<Component> playercomponent)
+{
+	FPSWeapon::DetachFromPlayer(playercomponent);
+	if (muzzlelight) muzzlelight->SetHidden(true);
+	if (muzzlesprite) muzzlesprite->SetHidden(true);
+}
+
+bool FPSGun::CanReload()
+{
+	if (ammo == 0) return false;
+	if (puttingaway or getting) return false;
+	if (reloading) return false;
+	if (loadedammo >= clipsize) return false;
+	if (GetFiring()) return false;
+	return true;
+}
+
+bool FPSGun::ProcessEvent(const Event& e)
+{
+	auto entity = GetEntity();
+	auto world = entity->GetWorld();
+	if (world->GetPaused()) return true;
+
+	if (not equipped) return true;
+	switch (e.id)
+	{
+	case EVENT_MOUSEDOWN:
+		if (e.data == MOUSE_LEFT)
+		{
+			if (CanFire())
+			{
+				if (loadedammo > 0)
+				{
+					Fire();
+				}
+				else
+				{
+					if (sound_empty) sound_empty->Play();
+				}
+			}
+		}
+		break;
+	case EVENT_KEYDOWN:
+		if (e.data == KEY_R)
+		{
+			if (reloading == false and not GetFiring())
+			{
+				//animationmanger->PlayAnimation(animations[ANIM_RELOAD]);
+				Reload();
+			}
+		}
+		break;
+	}
+	return true;
+}
+
+bool FPSGun::PlayerCanRun()
+{
+	if (puttingaway or getting or reloading) return false;
+	auto entity = GetEntity();
+	auto world = entity->GetWorld();
+	if (world and world->GetTime() < firetime) return false;
+	return true;
+}
+
+bool FPSGun::CanFire()
+{
+	if (puttingaway or getting or reloading) return false;
+	if (refirerate > 0)
+	{
+		auto entity = GetEntity();
+		auto world = entity->GetWorld();
+		if (world and world->GetTime() < firetime) return false;
+	}
+	return true;
+}
+
+void FPSGun::HideHook(shared_ptr<Skeleton> skeleton, shared_ptr<Object> extra)
+{
+	//Print("ReloadHook");
+	auto gun = std::dynamic_pointer_cast<FPSGun>(extra);
+	gun->puttingaway = false;
+	auto nextweapon = gun->nextweapon.lock();
+	if (nextweapon)
+	{
+		auto entity = gun->playerentity.lock();
+		auto player = entity->GetComponent<Player>();
+		gun->DetachFromPlayer(player);
+		nextweapon->AttachToPlayer(player);
+		gun->nextweapon.reset();
+	}
+}
+
+void FPSGun::ReloadHook(shared_ptr<Skeleton> skeleton, shared_ptr<Object> extra)
+{
+	//Print("ReloadHook");
+	auto gun = std::dynamic_pointer_cast<FPSGun>(extra);
+	gun->reloading = false;
+}
+
+void FPSGun::Start()
+{
+	//Make sure this only gets called once, since some other components may call it early
+	if (started) return;
+	started = true;
+
+	// Now find the model we'll be animating. It's possible that the model will be parented to a pivot.
+	auto entity = GetEntity();	
+	auto model = entity->As<Model>();
+	if (not model) RuntimeError("FPSGun component must be attached to a model");
+
+	muzzle = entity->FindChild("Muzzle", false);
+
+	entity->SetShadows(false);
+
+	int frame;
+	int seq = model->FindAnimation("reload");
+	if (seq != -1)
+	{
+		frame = model->CountAnimationFrames(seq);
+		model->skeleton->AddHook(seq, frame, ReloadHook, Self());
+	}
+
+	seq = model->FindAnimation("hide");
+	if (seq != -1)
+	{
+		frame = model->CountAnimationFrames(seq);
+		model->skeleton->AddHook(seq, frame, HideHook, Self());
+	}
+
+	seq = model->FindAnimation("get");
+	if (seq != -1)
+	{
+		frame = model->CountAnimationFrames(seq);
+		model->skeleton->AddHook(seq, frame, GetHook, Self());
+	}
+
+	entity->SetHidden(true);
+
+	auto world = entity->GetWorld();
+	/*if (muzzle and world)
+	{
+		for (int n = 0; n < emitters.size(); ++n)
+		{
+			emitters[n] = CreateParticleEmitter(world, 6);
+			emitters[n]->SetEmissionQuantity(6);
+			emitters[n]->SetEmissionFrequency(800);
+			emitters[n]->SetParticleRadius(0.2, 0.2);
+			emitters[n]->SetParticleColor(Vec4(1, 1, 1, 1), Vec4(1, 1, 1, 0));
+			emitters[n]->SetParticleRandomVelocity(0.15, 0.15, 0);
+			emitters[n]->SetLooping(false);
+			emitters[n]->SetMaterial(LoadMaterial("Materials/Effects/smoke.mat"));
+			emitters[n]->Pause();
+			emitters[n]->SetParent(muzzle, false);
+		}
+	}*/
+
+	//Listen for events we will use
+	Subscribe(EVENT_MOUSEDOWN, NULL);
+	Subscribe(EVENT_KEYDOWN, NULL);
+
+	muzzlesprite = CreateSprite(world, muzzlespriteradius, muzzlespriteradius);
+	//muzzlesprite->SetHandle(-muzzlespriteradius * 0.5f, -muzzlespriteradius * 0.5f);
+	muzzlesprite->SetViewMode(SPRITEVIEW_DEFAULT);
+	muzzlesprite->SetMaterial(LoadMaterial("Materials/Effects/muzzleflash.mat"));
+	muzzlesprite->SetParent(muzzle);
+	muzzlesprite->SetPosition(0, 0, 0);
+	muzzlesprite->SetHidden(true);
+
+	FPSWeapon::Start();
+}
+
+bool FPSGun::GetFiring()
+{
+	auto entity = GetEntity();
+	auto world = entity->GetWorld();
+	if (world and world->GetTime() < firetime) return true;
+	return false;
+}
+
+void FPSGun::Update()
+{
+	UpdateBullets();
+
+	if (not equipped) return;
+	auto player = playerentity.lock();
+
+	static bool moving = false;
+	//static bool reloading = false;
+
+	auto entity = GetEntity();
+	auto model = entity->As<Model>();
+
+	//Let's do this before movement...
+	auto window = ActiveWindow();
+	if (window)
+	{
+		if (loadedammo > 0 and automatic == true and window->MouseDown(MOUSE_LEFT) == true and CanFire())
+		{
+			Fire();
+		}
+	}
+
+	if (reloading == false and GetFiring() == false and getting == false and puttingaway == false)
+	{		
+		if (player and player->GetAirborne())
+		{
+			model->Animate("idle");
+		}
+		else
+		{
+			auto velo = playerentity.lock()->GetVelocity().xz().Length();
+			if (velo > 5.0f)
+			{
+				if (!playerentity.lock()->GetAirborne())
+				{
+					model->Animate("run");
+					moving = true;
+				}
+			}
+			else if (velo > 0.1)
+			{
+				model->Animate("walk");
+				moving = false;
+			}
+			else
+			{
+				model->Animate("idle");
+			}
+		}
+	}
+
+	//Update muzzle flash
+	UpdateMuzzleLight();
+	if (muzzlelight)
+	{
+		auto world = entity->GetWorld();
+		if (world->GetTime() > lastfiretime + muzzleflashduration)
+		{ 
+			muzzlelight->SetHidden(true);
+			if (muzzlesprite) muzzlesprite->SetHidden(true);
+		}
+	}	
+}
+
+void FPSGun::UpdateBullets()
+{
+	if (bullets.empty()) return;
+	auto it = bullets.begin();
+	while (it != bullets.end())
+	{
+	loop:
+		auto entity = *it;
+		for (auto c : entity->components)
+		{
+			auto projectile = c->As<Projectile>();
+			if (projectile and projectile->GetExpired())
+			{
+				it = bullets.erase(it);
+				if (it == bullets.end()) return;
+				goto loop;
+			}
+		}
+		++it;
+	}
+}
+ 
+//This method will work with simple components
+shared_ptr<Component> FPSGun::Copy()
+{
+	return std::make_shared<FPSGun>(*this);
+}
+
+bool FPSGun::Load(table& properties, shared_ptr<Stream> binstream, shared_ptr<Map> scene, const LoadFlags flags, shared_ptr<Object> extra)
+{
+	auto entity = GetEntity();
+
+	if (properties["emptysound"].is_string())
+	{
+		sound_empty = LoadSound(std::string(properties["emptysound"]));
+	}
+	if (properties["reloadsound"].is_string()) sound_reload = LoadSound(std::string(properties["reloadsound"]));
+	if (properties["firesound"].is_string()) sound_shoot = LoadSound(std::string(properties["firesound"]));
+
+	if (properties["muzzleflashsize"].is_number()) muzzlespriteradius = properties["muzzleflashsize"];
+	if (properties["inaccuracy"].is_number()) inaccuracy = properties["inaccuracy"];
+
+	//if (properties["anim_idle"].is_string()) animations[ANIM_IDLE] = properties["anim_idle"];
+	//if (properties["anim_fire"].is_string()) animations[ANIM_FIRE] = properties["anim_fire"];
+	//if (properties["anim_reload"].is_string()) animations[ANIM_RELOAD] = properties["anim_reload"];
+	//if (properties["anim_walk"].is_string()) animations[ANIM_WALK] = properties["anim_walk"];
+
+	//if (properties["viewoffset"].is_array() and properties["viewoffset"].size() == 3)
+//	{
+	//	viewoffset[0] = properties["viewoffset"][0]; viewoffset[1] = properties["viewoffset"][1]; viewoffset[2] = properties["viewoffset"][2];
+	//}
+
+	if (properties["projectile"].is_string())
+	{
+		projectile = LoadPrefab(entity->GetWorld(), std::string(properties["projectile"]));
+		if (projectile) projectile->SetHidden(true);
+	}
+	else
+	{
+		projectile = NULL;
+	}
+
+	auto world = entity->GetWorld();
+
+
+	if (properties["automatic"].is_boolean()) automatic = properties["automatic"];
+
+	if (properties["viewmodelfov"].is_number()) viewmodelfov = properties["viewmodelfov"];
+	//if (properties["drawonlayer"].is_boolean()) drawonlayer = properties["drawonlayer"];
+
+	//if (properties["index"].is_integer()) index = properties["index"];
+	if (properties["automatic"].is_boolean()) automatic = properties["automatic"];
+
+	return FPSWeapon::Load(properties, binstream, scene, flags, extra);
+}
+
+bool FPSGun::Save(table& properties, shared_ptr<Stream> binstream, shared_ptr<Map> scene, const SaveFlags flags, shared_ptr<Object> extra)
+{
+	properties["automatic"] = automatic;
+	//properties["viewoffset"] = {};
+	//properties["viewoffset"][0] = viewoffset.x; properties["viewoffset"][1] = viewoffset.y; properties["viewoffset"][2] = viewoffset.z;
+
+	//properties["anim_idle"] = animations[ANIM_IDLE];
+	//properties["anim_fire"] = animations[ANIM_FIRE];
+	//properties["anim_reload"] = animations[ANIM_RELOAD];
+	//properties["anim_walk"] = animations[ANIM_WALK];
+	properties["inaccuracy"] = inaccuracy;
+	properties["viewmodelfov"] = viewmodelfov;
+	//properties["drawonlayer"] = drawonlayer;
+
+	//properties["index"] = index;
+	if (projectile)
+	{
+		auto prefab = projectile->GetPrefab();
+		if (prefab) properties["projectile"] = prefab->path.ToUtf8String();
+	}
+	for (auto bullet : bullets)
+	{
+		if (bullet->GetHidden(false)) continue;
+		if (not properties["bullets"].is_array()) properties["bullets"] = {};
+		table t = {};
+		//if (not bullet->Save(t, binstream, scene, flags, extra)) return false;
+		properties["bullets"].push_back(t);
+	}
+	
+	//if (not Gun::Save(properties, binstream, scene, flags, extra)) return false;
+	return FPSWeapon::Save(properties, binstream, scene, flags, extra);
+}
+
+void FPSGun::Fire()
+{
+	--loadedammo;
+	running = false;
+	auto entity = GetEntity();
+	if (not entity) return;
+	auto model = entity->As<Model>();
+	if (model) model->Animate("shoot", 1.0f, 0, ANIMATION_ONCE);
+	auto world = entity->GetWorld();
+	if (world)
+	{
+		lastfiretime = world->GetTime();
+		firetime = lastfiretime + refirerate;
+	}
+
+	//Sprite
+	if (muzzle)
+	{
+		muzzlesprite->SetRotation(0, 0, 0);
+		muzzlesprite->Turn(0, 0, Random(360.0f));
+		muzzlesprite->SetHidden(false);
+	}
+
+	if (not muzzlelight)
+	{
+		muzzlelight = CreatePointLight(world);
+		muzzlelight->SetColor(1 * 2.0f, 0.9 * 2.0f, 0.6f * 2.0f);
+		muzzlelight->SetShadows(false);
+	}
+	
+	muzzlelight->SetHidden(false);
+	if (sound_shoot)
+	{
+		//sound_shoot->Play();
+		if (muzzle)
+		{
+			muzzle->EmitSound(sound_shoot);
+		}
+		else
+		{
+			entity->EmitSound(sound_shoot);
+		}		
+	}
+
+	UpdateMuzzleLight();
+
+	if (muzzle and projectile)
+	{
+		auto world = muzzle->GetWorld();
+		auto bullet = projectile->Instantiate(world);
+		bullet->SetHidden(false);
+		bullet->SetColor(0, 1, 0, 1);
+		bullet->SetPosition(muzzle->GetPosition(true), true);
+		bullet->SetRotation(muzzle->GetRotation(true), true);
+		bullet->Turn(0, 0, Random(360.0f));
+		bullet->Turn(Random(-inaccuracy, inaccuracy), 0, 0);
+		for (auto c : bullet->components)
+		{
+			auto projectile = c->As<Projectile>();
+			if (projectile) projectile->owner = playerentity;
+		}
+		bullets.push_back(bullet);
+	}
+
+	/*emittercycle = (emittercycle + 1) % emitters.size();
+	if (emitters[emittercycle])
+	{
+		emitters[emittercycle]->Reset();
+		emitters[emittercycle]->Play();
+		auto v = entity->GetVelocity();
+		v = TransformNormal(v, NULL, entity) * v.Length();
+		emitters[emittercycle]->SetParticleVelocity(v,false);
+	}*/
+}
+
+void FPSGun::UpdateMuzzleLight()
+{
+	if (muzzlelight)
+	{
+		auto entity = GetEntity();		
+		auto pp = playerentity.lock();
+		auto player = pp->GetComponent<FPSPlayer>();
+		auto pos = player->camera->GetPosition(true) + TransformNormal(0, -0.1, 1, player->camera, NULL) * 0.5f;
+		muzzlelight->SetPosition(pos);
+	}
+}
+
+bool FPSGun::GetReloading()
+{
+	return reloading;
+}
+
+void FPSGun::Reload()
+{
+	if (loadedammo >= clipsize) return;
+	loadedammo += Min(ammo, clipsize - loadedammo);
+	ammo = Max(0, ammo - clipsize);
+	reloading = true;
+	auto entity = GetEntity();
+	auto world = entity->GetWorld();
+	if (world)
+	{
+		reloadtime = world->GetTime() + reloadspeed;
+	}
+	auto model = entity->As<Model>();
+	model->Animate("reload", 1.0f, 250, ANIMATION_ONCE);
+	if (sound_reload)
+	{
+		//sound_reload->Play();
+		if (muzzle)
+		{
+			muzzle->EmitSound(sound_reload);
+		}
+		else
+		{
+			entity->EmitSound(sound_reload);
+		}
+	}
+}
+
+
+```
+
+### C++ Component Template: Weapons/FPSGun.h
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "FPSWeapon.h"
+
+using namespace Leadwerks;
+
+class FPSGun : public FPSWeapon//Component
+{
+    shared_ptr<Entity> projectile;
+    std::list<shared_ptr<Entity> > bullets;
+    shared_ptr<Entity> muzzle;
+    shared_ptr<Light> muzzlelight;
+    int muzzleflashduration = Ceil(16.66667f * 2.0f);// stay onscreen for two frames
+    //shared_ptr<Camera> viewmodelcam;
+    bool reloading = false;
+    //std::shared_ptr<AnimationManager> animationmanger;
+    bool started = false;
+    std::shared_ptr<Sound> sound_empty;
+    //Vec3 viewoffset;
+    bool running = false;
+    bool holstered = true;
+    shared_ptr<Sprite> muzzlesprite;
+    float muzzlespriteradius = 0.05f;
+    shared_ptr<Sound> sound_reload, sound_shoot;
+    uint64_t lastfiretime = 0;
+    uint64_t reloadtime = 0;
+    //std::array<std::shared_ptr<ParticleEmitter>, 3> emitters;
+    //int emittercycle = 0;    
+    int loadedammo = 30;
+public:
+
+    float inaccuracy = 2.0f;//"Inaccuracy"
+    bool automatic = false;//"Auto"
+    int reloadspeed = 2000;//"Reload speed"
+    int ammo = 2000;//"Ammo"
+    int clipsize = 30;//"Clip size"
+
+    //int index = 0;
+    int current_animaton;
+
+    FPSGun();
+
+    virtual void DetachFromPlayer(std::shared_ptr<Component> playercomponent);
+    virtual bool GetFiring();
+    virtual void UpdateMuzzleLight();
+    virtual bool CanFire();
+    virtual bool CanReload();
+    virtual void Start();
+    virtual void Update();
+    virtual std::shared_ptr<Component> Copy();
+    virtual bool Load(table& properties, shared_ptr<Stream> binstream, shared_ptr<Map> scene, const LoadFlags flags, shared_ptr<Object> extra);
+    virtual bool Save(table& properties, shared_ptr<Stream> binstream, shared_ptr<Map> scene, const SaveFlags flags, shared_ptr<Object> extra);
+    virtual bool ProcessEvent(const Event& e);
+    virtual bool PlayerCanRun();
+    virtual void Fire();
+    virtual void Reload();
+    virtual void UpdateBullets();
+    virtual bool GetReloading();
+
+    static void AnimationDone(const Leadwerks::WString name, shared_ptr<Leadwerks::Object> object);
+    static void ReloadHook(shared_ptr<Skeleton> skeleton, shared_ptr<Object> extra);
+    static void HideHook(shared_ptr<Skeleton> skeleton, shared_ptr<Object> extra);
+
+    //virtual void Holster();
+    //virtual void UnHolster();
+};
+```
+
+### C++ Component Template: Weapons/FPSWeapon.cpp
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "FPSWeapon.h"
+
+using namespace Leadwerks;
+
+void FPSWeapon::Start()
+{
+	auto entity = GetEntity();
+	auto model = entity->As<Model>();
+
+	// Right now, skip decals. Maybe we want exclusive decals on the gun in the future?
+	entity->SetDecalLayers(DecalLayers(0), true);
+	entity->SetMass(0);
+	entity->SetCollider(NULL);
+	entity->SetPickMode(PICK_NONE);
+	entity->SetNavObstacle(false);
+	entity->SetCollisionType(COLLISION_NONE);
+
+	// This ensures the weapon is ready to be drawn
+	if (model) model->Animate("get", 1.0f, 0, ANIMATION_STOP, 0);
+}
+
+void FPSWeapon::GetHook(shared_ptr<Skeleton> skeleton, shared_ptr<Object> extra)
+{
+	//Print("ReloadHook");
+	auto gun = std::dynamic_pointer_cast<FPSWeapon>(extra);
+	gun->getting = false;
+}
+
+bool FPSWeapon::Load(table& properties, shared_ptr<Stream> binstream, shared_ptr<Map> scene, const LoadFlags flags, shared_ptr<Object> extra)
+{
+	if (properties["refirerate"].is_integer()) refirerate = float(properties["refirerate"]);
+	return true;
+}
+
+bool FPSWeapon::Save(table& properties, shared_ptr<Stream> binstream, shared_ptr<Map> scene, const SaveFlags flags, shared_ptr<Object> extra)
+{
+	properties["refirerate"] = refirerate;
+	return true;
+}
+
+void FPSWeapon::DetachFromPlayer(std::shared_ptr<Component> playercomponent)
+{
+	auto entity = GetEntity();
+	auto model = entity->As<Model>();
+	model->StopAnimation();
+	entity->SetHidden(true);
+	entity->SetParent(NULL, false);
+	equipped = false;
+}
+
+void FPSWeapon::PutAway()
+{
+	puttingaway = true;
+	auto entity = GetEntity();
+	if (not entity) return;
+	auto model = entity->As<Model>();
+	if (model) model->Animate("hide", 2.0, 250, ANIMATION_ONCE);
+}
+
+void FPSWeapon::GetOut()
+{
+	getting = true;
+	auto entity = GetEntity();
+	if (not entity) return;
+	auto model = entity->As<Model>();
+	if (model)
+	{
+		model->StopAnimation();
+		model->Animate("get", 1.0f, 0, ANIMATION_STOP, 0);
+		model->Animate("get", 2.0f, 0, ANIMATION_ONCE, 0);
+	}
+}
+
+void FPSWeapon::AttachToPlayer(std::shared_ptr<Component> playercomponent)
+{
+	// Set up the camera for the viewmodel.
+	Start();
+
+	auto entity = GetEntity();
+	auto world = entity->GetWorld();
+
+	auto player = playercomponent->As<FPSPlayer>();
+	if (player)
+	{
+		auto playercam = player->camera;
+		if (playercam)
+		{
+			/*if (drawonlayer)
+			{
+				viewmodelcam = CreateCamera(world);
+				viewmodelcam->SetClearColor(0, 0, 0, 0);
+				viewmodelcam->SetClearMode(CLEAR_DEPTH);
+				viewmodelcam->SetMatrix(playercam->GetMatrix(true), true);
+				viewmodelcam->SetFov(viewmodelfov);
+				viewmodelcam->SetRange(0.001f, playercam->GetRange().y);
+				viewmodelcam->SetOrder(RENDERLAYER_VIEWMODEL);
+				viewmodelcam->SetRenderLayers(RENDERLAYER_VIEWMODEL);
+				viewmodelcam->SetParent(playercam, false);
+
+				entity->SetParent(viewmodelcam);
+
+				entity->SetRenderLayers(RENDERLAYER_VIEWMODEL);
+			}
+			else
+			{*/
+				//playercam->SetRange(0.001f, playercam->GetRange().y);
+				entity->SetParent(playercam, false);
+			//}
+		}
+		//if (player->weapon) player->weapon->As<FPSWeapon>()->DetachFromPlayer(player);
+
+		entity->SetHidden(false);
+		player->weapon = As<FPSWeapon>();
+		equipped = true;
+		//entity->SetPosition(viewoffset);
+		playerentity = player->GetEntity();
+
+		auto model = entity->As<Model>();		
+		if (model)
+		{
+			GetOut();
+		}
+	}
+}
+
+bool FPSWeapon::PlayerCanRun()
+{
+	return true;
+}
+
+```
+
+### C++ Component Template: Weapons/FPSWeapon.h
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "../Player/FPSPlayer.h"
+
+using namespace Leadwerks;
+
+class FPSWeapon : public Component
+{
+protected:
+
+    bool getting = false;
+    bool puttingaway = false;
+public:
+    bool equipped = false;
+    int refirerate = 100;
+    uint64_t firetime = 0;
+    std::weak_ptr<Entity> playerentity;
+    std::weak_ptr<FPSWeapon> nextweapon;
+    uint64_t lastfiretime = 0;
+    float viewmodelfov;
+
+    //virtual void Fire() = 0;
+    //virtual void Reload() = 0;
+
+    virtual bool PlayerCanRun();
+    virtual void Start();
+    virtual void PutAway();
+    virtual void GetOut();
+    virtual bool Load(table& properties, shared_ptr<Stream> binstream, shared_ptr<Map> scene, const LoadFlags flags, shared_ptr<Object> extra);
+    virtual bool Save(table& properties, shared_ptr<Stream> binstream, shared_ptr<Map> scene, const SaveFlags flags, shared_ptr<Object> extra);
+    virtual void AttachToPlayer(std::shared_ptr<Component> player);
+    virtual void DetachFromPlayer(std::shared_ptr<Component> player);
+    static void GetHook(shared_ptr<Skeleton> skeleton, shared_ptr<Object> extra);
+};
+```
+
+### C++ Component Template: Weapons/LaserPointer.cpp
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "LaserPointer.h"
+
+using namespace Leadwerks;
+
+void LaserPointer::Start()
+{
+    auto entity = GetEntity();
+    auto world = entity->GetWorld();
+
+    sprite = CreateSprite(world, 1, 1);
+    sprite->SetColor(0, 1, 0);
+    sprite->SetViewMode(SPRITEVIEW_ZROTATION);
+    sprite->SetHidden(true);
+    sprite->SetParent(entity, false);
+
+    decal = CreateDecal(world);
+    decal->SetMaterial(LoadMaterial("Materials/Effects/laser.mat"));
+    decal->SetColor(0, 1, 0);
+    decal->SetEmissionColor(0, 1, 0);
+    decal->SetHidden(true);
+    decal->SetScale(0.025f);
+    decal->SetParent(entity, false);
+
+    VRTool::Start();
+}
+
+void LaserPointer::Unequip()
+{
+    sprite->SetHidden(true);
+    decal->SetHidden(true);
+    VRTool::Unequip();
+}
+
+void LaserPointer::Animate(shared_ptr<VRPlayer> player)
+{
+    if (equipped == -1) return;
+
+    auto hmd = GetHmd();
+    if (hmd)
+    {
+        if (hmd->controllers[equipped]->ButtonHit(VRBUTTON_PRIMARY))
+        {
+            enabled = not enabled;
+        }
+    }
+
+    //if (not enabled)
+    {
+    //    sprite->SetHidden(true);
+     //   return;
+    }
+
+    sprite->SetHidden(false);
+
+    auto entity = GetEntity();
+    auto world = entity->GetWorld();
+
+    Vec3 p0 = entity->GetPosition(true);
+    Vec3 p1 = TransformPoint(0, 0, 100, entity, nullptr);
+
+    auto temp = entity->GetPickMode();
+    entity->SetPickMode(PICK_NONE);
+    auto pickinfo = world->Pick(p0, p1, 0, true);
+    entity->SetPickMode(temp);
+
+    if (pickinfo.entity) p1 = pickinfo.position;
+    Vec3 delta = p1 - p0;
+    sprite->AlignToVector(delta, 2);
+    sprite->SetPosition((p0 + p1) * 0.5f, true);
+    sprite->SetScale(0.0005f, delta.Length(), 1.0f);
+    sprite->Sync();
+
+    if (pickinfo.entity)
+    {
+        decal->SetPosition(p1, true);
+        decal->SetHidden(false);
+    }
+    else
+    {
+        decal->SetHidden(true);
+    }
+}
+
+//This method will work with simple components
+shared_ptr<Component> LaserPointer::Copy()
+{
+    return std::make_shared<LaserPointer>(*this);
+}
+```
+
+### C++ Component Template: Weapons/LaserPointer.h
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "../BaseComponent.h"
+#include "VRTool.h"
+
+using namespace Leadwerks;
+
+class VRTool;
+
+class LaserPointer : public VRTool//Component
+{
+public: 
+    bool enabled = true;
+    shared_ptr<Sprite> sprite;
+    shared_ptr<Decal> decal;
+
+    virtual void Start();
+    virtual void Animate(std::shared_ptr<VRPlayer> player);
+    virtual void Unequip();
+    virtual std::shared_ptr<Component> Copy();
+};
+```
+
+### C++ Component Template: Weapons/Projectile.cpp
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "Projectile.h"
+
+using namespace Leadwerks;
+
+bool Projectile::PickFilter(shared_ptr<Entity> entity, shared_ptr<Object> extra)
+{
+	return entity != extra;
+}
+
+bool Projectile::GetExpired()
+{
+	return expired;
+}
+
+```
+
+### C++ Component Template: Weapons/Projectile.h
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "../BaseComponent.h"
+
+using namespace Leadwerks;
+
+class Projectile : public BaseComponent
+{
+protected:
+    bool hit = false;
+    bool expired = false;
+    static bool PickFilter(shared_ptr<Entity> entity, shared_ptr<Object> extra);
+public:
+    std::weak_ptr<Entity> owner;
+    virtual bool GetExpired();
+};
+```
+
+### C++ Component Template: Weapons/VRGun.cpp
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "VRGun.h"
+#include "Bullet.h"
+
+using namespace Leadwerks;
+
+void VRGun::Start()
+{
+    auto entity = GetEntity();
+    auto world = entity->GetWorld();
+    
+    muzzlelight = CreatePointLight(world);
+    muzzlelight->SetShadows(false);
+    muzzlelight->SetColor(1.0, 0.9, 0.4);
+    muzzlelight->SetHidden(true);
+    muzzlelight->SetRange(3);
+
+    sound_fire[0] = LoadSound("Sound/Weapons/Pistol/shoot1.wav");
+    sound_fire[1] = LoadSound("Sound/Weapons/Pistol/shoot2.wav");
+    sound_fire[2] = LoadSound("Sound/Weapons/Pistol/shoot3.wav");
+    sound_fire[3] = LoadSound("Sound/Weapons/Pistol/shoot4.wav");
+    
+    muzzle = entity->FindChild("muzzle", false);
+    if (muzzle) muzzle->SetHidden(true);
+
+    bulletbase = CreatePivot(world);
+    bulletbase->AddComponent<Bullet>();
+    bulletbase->SetHidden(true);
+
+    VRTool::Start();
+}
+
+void VRGun::Collide(shared_ptr<Entity> collidedentity, const Vec3& position, const Vec3& normal, const float speed)
+{
+    if (speed > 1.0 and equipped == -1)
+    {
+        // Make gun fire accidentally if dropped...
+    }
+}
+
+void VRGun::Update()
+{
+    UpdateBullets();
+}
+
+void VRGun::Fire()
+{
+
+}
+
+void VRGun::Equip(const int hand)
+{
+    firing = true;// This prevents accidentally firing when picking up, which happens a lot
+    VRTool::Equip(hand);
+}
+
+void VRGun::Unequip()
+{
+    firing = false;
+    VRTool::Unequip();
+}
+
+void VRGun::Animate(shared_ptr<VRPlayer> player)
+{
+    if (equipped == -1) return;
+    auto entity = GetEntity();
+    auto world = entity->GetWorld();
+
+    if (not muzzlelight->GetHidden())
+    {
+        auto c = muzzlelight->color;
+        c *= 0.9f * world->GetSpeed();
+        if (c.r < 0.001f and c.g < 0.001f and c.b <= 0.001f) muzzlelight->SetHidden(true);
+        muzzlelight->SetColor(c);
+    }
+
+    float trigger = player->hmd->controllers[equipped]->GetAxis(VRAXIS_TRIGGER).x;
+    if (firing)
+    {
+        if (trigger < 0.25f) firing = false;
+    }
+    else if (trigger > 0.5f)
+    {
+        firing = true;
+        if (muzzle)
+        {
+            muzzlelight->SetPosition(muzzle->GetPosition(true));
+        }
+        else
+        {
+            muzzlelight->SetPosition(entity->GetPosition(true));
+        }
+        muzzlelight->SetHidden(false);
+        muzzlelight->SetColor(Vec4(1, 0.7, 0.4, 0.5) * 2.0f);
+        auto sound = sound_fire[Random(0, 3)];
+        if (sound) entity->EmitSound(sound);
+        player->hmd->controllers[equipped]->Rumble(50, 1.0f, 200.0f);
+        kickback = 1.0f;
+        if (muzzle)
+        {
+            auto bullet = bulletbase->Instantiate(world);
+            bullet->SetHidden(false);
+            bullet->SetPosition(muzzle->GetPosition(true));
+            bullet->SetRotation(muzzle->GetQuaternion(true));
+            bullets.push_back(bullet);
+        }
+    }
+
+    // Display gun kickback when firing
+    Mat4 m;
+    Mat4 rmat;
+    rmat.MakeRotation(-kickback * 15.0f, 0, 0);
+
+    m = player->hands[equipped].defaultorientation * rmat;
+    player->hands[equipped].model->SetAttachmentMatrix(m);
+    if (player->hands[equipped].grabbedentity)
+    {
+        auto gm = player->hands[equipped].defaultorientation.Inverse() * player->hands[equipped].grabattachorientation;
+        gm = m * gm;
+        player->hands[equipped].grabbedentity->SetAttachmentMatrix(gm);
+    }
+
+    if (kickback > 0.0f) kickback *= 1.0f - 0.5f * world->GetSpeed();
+}
+
+void VRGun::UpdateBullets()
+{
+    if (bullets.empty()) return;
+    auto it = bullets.begin();
+    while (it != bullets.end())
+    {
+        loop:
+        auto entity = *it;
+        for (auto c : entity->components)
+        {
+            auto projectile = c->As<Projectile>();
+            if (projectile and projectile->GetExpired())
+            {
+                it = bullets.erase(it);
+                if (it == bullets.end()) return;
+                goto loop;
+            }
+        }
+        ++it;
+    }
+}
+
+bool VRGun::Load(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const LoadFlags flags, std::shared_ptr<Object> extra)
+{
+    /*if (properties["integervalue"].is_number()) integervalue = properties["integervalue"];
+    if (properties["floatvalue"].is_number()) floatvalue = properties["floatvalue"];
+    if (properties["booleanvalue"].is_boolean()) booleanvalue = properties["booleanvalue"];
+    if (properties["entityvalue"].is_string())
+    {
+        entityvalue = scene->GetEntity(std::string(properties["entityvalue"]));
+    }*/
+    return BaseComponent::Load(properties, binstream, scene, flags, extra);
+}
+
+bool VRGun::Save(table& properties, shared_ptr<Stream> binstream, shared_ptr<Scene> scene, const SaveFlags flags, std::shared_ptr<Object> extra)
+{
+    /*properties["integervalue"] = integervalue;
+    properties["floatvalue"] = floatvalue;
+    properties["booleanvalue"] = booleanvalue;
+    if (entityvalue) properties["entityvalue"] = std::string(entityvalue->GetUuid());*/
+    return BaseComponent::Save(properties, binstream, scene, flags, extra);
+}
+
+//This method will work with simple components
+shared_ptr<Component> VRGun::Copy()
+{
+    return std::make_shared<VRGun>(*this);
+}
+```
+
+### C++ Component Template: Weapons/VRGun.h
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "../BaseComponent.h"
+#include "VRTool.h"
+#include "../Player/VRPlayer.h"
+
+using namespace Leadwerks;
+
+class VRGun : public VRTool//Component
+{
+    bool firing = false;
+    float kickback = 0.0f;
+    shared_ptr<Entity> muzzle;
+    std::vector<shared_ptr<Entity> > bullets;
+    shared_ptr<Entity> bulletbase;
+    std::array<shared_ptr<Sound>, 4> sound_fire;
+    shared_ptr<Light> muzzlelight;
+public:
+
+    virtual void Fire();
+    virtual void Animate(std::shared_ptr<VRPlayer> player);
+    virtual void Equip(const int hand);
+    virtual void Unequip();
+    virtual void UpdateBullets();
+
+    virtual void Start();
+    virtual void Update();
+    virtual void Collide(shared_ptr<Entity> collidedentity, const Vec3& position, const Vec3& normal, const float speed);
+    virtual bool Load(table& properties, std::shared_ptr<Stream> binstream, std::shared_ptr<Scene> scene, const LoadFlags flags, std::shared_ptr<Object> extra);
+    virtual bool Save(table& properties, std::shared_ptr<Stream> binstream, std::shared_ptr<Scene> scene, const SaveFlags flags, std::shared_ptr<Object> extra);
+    virtual std::shared_ptr<Component> Copy();
+};
+```
+
+### C++ Component Template: Weapons/VRTool.cpp
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "VRTool.h"
+
+using namespace Leadwerks;
+
+void VRTool::Animate(shared_ptr<VRPlayer> player) {}
+
+void VRTool::Start()
+{
+    auto entity = GetEntity();
+
+    if (entity->GetMass() == 0.0f) entity->SetMass(1);
+
+    attachmentpoints[0] = entity->FindChild("attach_left", false);
+    attachmentpoints[1] = entity->FindChild("attach_right", false);
+    for (int n = 0; n < 2; ++n)
+    {
+        if (attachmentpoints[n])
+        {
+            attachmentpoints[n]->SetHidden(true);
+            attachorientation[n] = entity->matrix.Inverse() * attachmentpoints[n]->matrix;
+        }
+    }
+}
+
+void VRTool::Equip(const int hand)
+{
+	equipped = hand;
+}
+
+void VRTool::Unequip()
+{
+	equipped = -1;
+}
+
+
+```
+
+### C++ Component Template: Weapons/VRTool.h
+```cpp
+#pragma once
+#include "Leadwerks.h"
+#include "../Player/VRPlayer.h"
+#include "../BaseComponent.h"
+
+using namespace Leadwerks;
+
+class VRPlayer;
+
+class VRTool : public BaseComponent
+{
+protected:
+
+public:
+    int equipped = -1;
+    std::array<Mat4, 2> attachorientation;
+    std::array<shared_ptr<Entity>, 2> attachmentpoints;
+
+    virtual void Start();
+    virtual void Equip(const int hand);
+    virtual void Unequip();
+    virtual void Animate(shared_ptr<VRPlayer> player);
+};
+```
 
 ## Lua Programming Reference
 
@@ -12929,7 +17575,7 @@ Downloaded files are stored in a local cache. You do not need to implement an ad
 ## Example
 
 ```lua
-src = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/Leadwerks_logo.png"
+src = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/ultraengine_logo.png"
 dst = GetPath(PATH_DOCUMENTS) .. "/temp.png"
 
 print("Downloading...")
@@ -13491,7 +18137,7 @@ Returns true if the file exists and was executed, otherwise false is returned.
 ## Example
 
 ```lua
-RunFile("https://www.Leadwerks.com")
+RunFile("https://www.ultraengine.com")
 ```
 
 
@@ -20985,7 +25631,7 @@ while true do
             Notify("Recent file 3")
         elseif ev.source == menu_helpcontents then
             -- Open a web page for help contents
-            RunFile("https://www.Leadwerks.com/learn")
+            RunFile("https://www.ultraengine.com/learn")
         end
     elseif ev.id == EVENT_WINDOWCLOSE then
         -- Handle window close event, and return if it's the main window
@@ -44872,7 +49518,7 @@ using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
-	WString src = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/Leadwerks_logo.png";
+	WString src = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/ultraengine_logo.png";
 	WString dst = GetPath(PATH_DOCUMENTS) + "/temp.png";
 
 	Print("Downloading...");
@@ -45508,7 +50154,7 @@ using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
-	RunFile("https://www.Leadwerks.com");
+	RunFile("https://www.ultraengine.com");
 	return 0;
 }
 
@@ -54040,7 +58686,7 @@ int main(int argc, const char* argv[])
             }
             else if (ev.source == menu_helpcontents)
             {
-                RunFile("https://www.Leadwerks.com/learn");
+                RunFile("https://www.ultraengine.com/learn");
             }
             break;
         case EVENT_WINDOWCLOSE:
