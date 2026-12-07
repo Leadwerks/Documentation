@@ -38013,7 +38013,7 @@ If successful true is returned, otherwise false is returned.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -38106,7 +38106,7 @@ Returns true if saving is supported for this object type, and if the object was 
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -38174,7 +38174,7 @@ Returns the length of the sound file, in seconds.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -38221,7 +38221,7 @@ Returns a new speaker object that can be used to control the sound.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -38297,7 +38297,7 @@ Returns a new speaker.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -38529,7 +38529,7 @@ The following audio filter constants are available to use.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -38723,7 +38723,7 @@ HRTF is disabled by default.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -39370,7 +39370,7 @@ Returns the new face.
 This example creates a box brush from scratch.
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -39492,7 +39492,7 @@ Returns the new vertex index.
 This example creates a box brush from scratch.
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -39603,7 +39603,7 @@ This method calculates face planes, checked for flipped faces, updates texture m
 This example creates a box brush from scratch.
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -39743,7 +39743,7 @@ Returns a new brush entity.
 This example creates a box brush from scratch.
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -39864,7 +39864,7 @@ Use the left and right key to move the blue brush. When the two objects intersec
 ![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/brush_intersectsbrush.jpg)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -40007,7 +40007,7 @@ This example will create a brush and cut it into two pieces.
 ![](https://github.com/Leadwerks/Documentation/raw/master/Images/brush_slice.jpg)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -40190,7 +40190,7 @@ Any camera in the sequence can use post-processing effects, but only the first c
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -40383,7 +40383,7 @@ If a filter callback is provided it will be called for each entity that is evalu
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -40469,7 +40469,7 @@ Because rendering in Leadwerks is asynchronous, the camera is not immediately re
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -40605,7 +40605,7 @@ Cameras are always drawn in the order they are created.
 This example uses two camera to draw the far and near scene, with small gap between their ranges to show the effect.
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Components/Player/CameraControls.hpp"
 
 using namespace Leadwerks;
@@ -40888,7 +40888,7 @@ You may want some cameras to only render once in a while, or when something chan
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -40980,7 +40980,7 @@ This method enables or disables the transparency refraction setting for the came
 ![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/refraction.jpg)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -41082,7 +41082,7 @@ This method sets a camera to render to a texture buffer.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -41204,7 +41204,7 @@ A polygonsize value of 4 is suitable for high quality tessellation. If it is zer
 ![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/tessellation.jpg)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -41456,7 +41456,7 @@ Returns a new light.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -41523,7 +41523,7 @@ Returns a new light.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -41590,7 +41590,7 @@ Returns a new light.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -41656,7 +41656,7 @@ Returns a new light.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -41779,7 +41779,7 @@ This method sets a spot light's inner and outer cone angles.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -41973,7 +41973,7 @@ Returns the index of the new level of detail.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -42092,7 +42092,7 @@ This example loads and displays an animated model.
 ![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/model_animate.jpg)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -42195,7 +42195,7 @@ Returns a new model.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -42402,7 +42402,7 @@ Leadwerks natively supports glTF, OBJ, and Leadwerks MDL files. MDL files with D
 ![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/loadplugin.jpg)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "ComponentSystem.h"
 
 using namespace Leadwerks;
@@ -42486,7 +42486,7 @@ Returns true if the model is successfully saved, otherwise false is returned.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -42528,7 +42528,7 @@ For example, if basefactor is 10 then Lod 1 will be shown at a distance of 10 me
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -42621,7 +42621,7 @@ This method can be used to efficiently animate large crowds of characters. For e
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -42742,7 +42742,7 @@ Returns a new particle emitter.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -43133,7 +43133,7 @@ Returns a new probe entity.
 ![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/probe.jpg)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "ComponentSystem.h"
 
 using namespace Leadwerks;
@@ -43245,7 +43245,7 @@ This method sets the probe volume edge fade. This can be used to make specified 
 ![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/probe.jpg)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "ComponentSystem.h"
 
 using namespace Leadwerks;
@@ -43382,7 +43382,7 @@ Returns a new sprite object.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -43446,7 +43446,7 @@ If the texture is successfully loaded a new sprite is returned, otherwise NULL i
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -43576,7 +43576,7 @@ This function creates a new terrain entity.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "ComponentSystem.h"
 
 using namespace Leadwerks;
@@ -43900,7 +43900,7 @@ This example applies a material to a terrain based on the slope at each point.
 ![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/Terrain_GetSlope.jpg)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Components/Player/CameraControls.hpp"
 
 using namespace Leadwerks;
@@ -44026,7 +44026,7 @@ Returns true if the heightmap is successfully loaded, otherwise false is returne
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -44202,7 +44202,7 @@ This example lets you paint a material onto the terrain.
 ![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/terrain_setmaterial.jpg)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Components/Player/CameraControls.hpp"
 
 using namespace Leadwerks;
@@ -44323,7 +44323,7 @@ This example lets you cut holes in the terrain.
 ![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/terrain_settilehidden.jpg)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Components/Player/CameraControls.hpp"
 
 using namespace Leadwerks;
@@ -44428,7 +44428,7 @@ Returns a new component if successful, otherwise NULL is returned.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Components/Mover.hpp"
 
 using namespace Leadwerks;
@@ -44559,7 +44559,7 @@ This method adds a physical force to the object, measured in Newtons.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -44629,7 +44629,7 @@ This method applies a force, measured in Newtons, to an entity at a specified po
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -44720,7 +44720,7 @@ This method adds physical torque to the entity, measured in Newton metres.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -44792,7 +44792,7 @@ This method will align one axis of an entity along a specified vector in global 
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -44880,7 +44880,7 @@ This example will load an animated model and add some headgear to keep him warm.
 ![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/entity_attach.jpg)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -45059,7 +45059,7 @@ This method can be used to find a single child or multiple children. An asterisk
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -45123,7 +45123,7 @@ Returns false if the player is standing on the ground, otherwise true is returne
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -45360,7 +45360,7 @@ Returns true if the player input has set the crouch state to true or if the play
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -45870,7 +45870,7 @@ This method sets the entity collision recording mode. Entity collisions will not
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -46028,7 +46028,7 @@ The table below shows the default collision responses the engine defines for eac
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -46130,7 +46130,7 @@ This method sets a damping factor to model resistance.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -46209,7 +46209,7 @@ This method sets the elasticity or "bounciness" of the entity.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -46321,7 +46321,7 @@ The Box2D physics engine only uses kinematic friction.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -46461,7 +46461,7 @@ You can use the [Entity::GetAirborne](Entity_GetAirborne.md) method to check if 
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -46600,7 +46600,7 @@ This method sets the entity mass for physics interactivity.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -46819,7 +46819,7 @@ The default render layers value is 1.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
@@ -47059,7 +47059,7 @@ Note that if physics are enabled it may introduce additional interpolation if th
 In this example the box on the top will use rendering interpolation, while the box on the bottom will continously call Sync() to prevent interpolation.
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Components/Motion/Mover.hpp"
 
 using namespace Leadwerks;
@@ -47234,7 +47234,7 @@ Once the FileSystemWatcher object is created, it will monitor the directory to d
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -47341,7 +47341,7 @@ If the package was loaded with a plugin that does not support writing then false
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -47388,7 +47388,7 @@ Returns a new package if successful, otherwise NULL is returned.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -47715,7 +47715,7 @@ Returns a new BufferStream object.
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -47777,7 +47777,7 @@ It is not necessary to call this method, as a stream will automatically close wh
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -47835,7 +47835,7 @@ Returns true if the file position is equal to the stream size minus one, otherwi
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -47885,7 +47885,7 @@ This method writes all queued data to the stream. You generally do not need to c
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -47943,7 +47943,7 @@ Returns the stream position in bytes.
 
 ## Example
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -48003,7 +48003,7 @@ Returns the stream size in bytes.
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -48073,7 +48073,7 @@ Returns the number of bytes that were read from the stream.
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -48130,7 +48130,7 @@ Returns a byte read from the stream.
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -48185,7 +48185,7 @@ Returns a double float value read from the stream.
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -48240,7 +48240,7 @@ Returns a float value read from the stream.
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -48295,7 +48295,7 @@ Returns an integer value read from the stream.
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -48353,7 +48353,7 @@ Returns a line of text from the stream.
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -48393,7 +48393,7 @@ Returns an unsigned short value read from the stream.
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -48449,7 +48449,7 @@ This method reads a string from the stream at the current position. The string w
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -48491,7 +48491,7 @@ Returns a line of wide text from the stream.
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -48531,7 +48531,7 @@ Returns a wide string value read from the file.
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -48572,7 +48572,7 @@ This method sets the stream position for reading or writing.
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -48639,7 +48639,7 @@ Returns the number of bytes that were written to the stream.
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -48697,7 +48697,7 @@ This method writes a single byte value to the stream at the current position.
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -48753,7 +48753,7 @@ This method writes a double float value to the stream at the current position.
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -48809,7 +48809,7 @@ This method writes a float value to the stream at the current position.
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -48865,7 +48865,7 @@ This method writes an integer value to the stream at the current position.
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -48921,7 +48921,7 @@ This method writes a line of text to the stream at the current position.
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -48962,7 +48962,7 @@ This method writes an unsigned short value to the stream at the current position
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -49020,7 +49020,7 @@ This method writes a string to the stream at the current position.
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -49063,7 +49063,7 @@ This method writes a line of wide text to the stream at the current position.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -49104,7 +49104,7 @@ This method writes a wide string to the stream at the current position.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -49145,7 +49145,7 @@ Returns the starting folder the application is launched in.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -49174,7 +49174,7 @@ Returns the path of the launched executable.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -49229,7 +49229,7 @@ Returns the file path with corrected capitalization.
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -49273,7 +49273,7 @@ Returns true if the directory was successfully changed, otherwise false is retur
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -49327,7 +49327,7 @@ This function creates a new file on the user's hard drive. The new file will ini
 
 ## Example
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -49361,7 +49361,7 @@ Returns the current folder location.
 
 ## Example
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -49398,7 +49398,7 @@ If any files or subfolders exist within the specified folder, it will not be del
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -49457,7 +49457,7 @@ It is not possible to restore deleted files. Use this feature with caution.
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -49512,7 +49512,7 @@ Downloaded files are stored in a local cache. You do not need to implement an ad
 
 ## Example
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -49556,7 +49556,7 @@ Returns the folder part of the specified path.
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -49595,7 +49595,7 @@ Returns the extension part of the specified path.
 
 ## Example
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -49650,7 +49650,7 @@ Returns true of the file exists and is hidden, otherwise false is returned.
 
 ## Example
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -49718,7 +49718,7 @@ Returns the file time, in units of 100 nanosecond intervals that have elapsed si
 
 ## Example
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -49768,7 +49768,7 @@ Returns 1 if the specified path is a file, 2 if it is a folder, or 0 if it does 
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -49817,7 +49817,7 @@ Returns a string containing a file path.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -49865,7 +49865,7 @@ Returns an array of file names found within the directory. The array will be emp
  ## Example
 
 ```c++
- #include "pch.h"
+ #include "Leadwerks.h"
  
 using namespace Leadwerks;
  
@@ -49932,7 +49932,7 @@ Returns true if the directory was opened successfully, otherwise false is return
 
 ## Example ##
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -49964,7 +49964,7 @@ Returns an open stream for read and write operations if the file was successfull
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -50025,7 +50025,7 @@ Returns a new [Stream](Stream.md) object If the file was successfully read, othe
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -50071,7 +50071,7 @@ Returns the corrected file path.
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -50100,7 +50100,7 @@ This function changes the name of an existing file.
 Returns true if the file was successfully renamed, otherwise false is returned.
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -50148,7 +50148,7 @@ Returns true if the file exists and was executed, otherwise false is returned.
 
 ## Example ##
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -50209,7 +50209,7 @@ Returns the file path with the folder and extension removed.
 
 ## Example
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -50245,7 +50245,7 @@ Returns the file path with the folder removed.
 
 ## Example
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -50281,7 +50281,7 @@ Returns the file path with the extension removed.
 
 ## Example
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -50321,7 +50321,7 @@ Returns an open stream for write operations if the file was successfully created
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -50642,7 +50642,7 @@ This example will load and display an animated model, but we will add code to tu
 ![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/bone_setrotation.jpg)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -50721,7 +50721,7 @@ This example will load and display an animated model, but we will add code to gi
 ![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/bone_setscale.jpg)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -50803,7 +50803,7 @@ This example will load and display an animated model, but we will add code to tu
 ![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/bone_setrotation.jpg)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -50895,7 +50895,7 @@ Returns the usable area of the screen.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -50944,7 +50944,7 @@ Returns an array of all displays currently in use, with the primary display in t
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -50983,7 +50983,7 @@ Returns the display's position on the bounding virtual display.
 
 ## Example ##
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -51025,7 +51025,7 @@ Returns the scaling factor of this display.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -51068,7 +51068,7 @@ Returns the display's size, in screen pixels.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -51142,7 +51142,7 @@ Returns the index of the new indice.
 This example creates a box brush from scratch.
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -51437,7 +51437,7 @@ Returns the font's line height. For most fonts, this will be the distance betwee
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -51503,7 +51503,7 @@ Returns the width the text will be when rendered.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -51571,7 +51571,7 @@ Returns the loaded font, or NULL of the font could not be loaded.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -51649,7 +51649,7 @@ This method will cause the contents of the framebuffer to be copied to a [Pixmap
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -51734,7 +51734,7 @@ A framebuffer cannot be created on a window that uses the WINDOW_RESIZABLE windo
 ## Example
   
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -51786,7 +51786,7 @@ Returns an array of captured frames and clears the stored items.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -52066,7 +52066,7 @@ This method sets the maximum vertex displacement distance.
 ![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/tessellation.jpg)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -52170,7 +52170,7 @@ Metallic materials use reflections for their color. Therefore you should call [W
 ![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/material_setroughness.jpg)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -52247,7 +52247,7 @@ This method sets the roughness of a material. A material with low roughness will
 ![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/material_setroughness.jpg)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -52341,7 +52341,7 @@ Tessellation will only be used if the camera has it enabled with [Camera::SetTes
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -52438,7 +52438,7 @@ This method sets the transparency mode of the material.
 ![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/refraction.jpg)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -52918,7 +52918,7 @@ Vertex colors are not compatible with skinned meshes.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -53557,7 +53557,7 @@ Returns a new texture buffer object.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -54187,7 +54187,7 @@ This method makes the window gain the keyboard focus and brings it to the top of
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -54236,7 +54236,7 @@ Returns the focused window, or NULL if no application window has the focus.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -54302,7 +54302,7 @@ Returns the window client size.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -54368,7 +54368,7 @@ This method uses a global state to detect when the window has been closed. If tw
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -54430,7 +54430,7 @@ This function is used to create a new window.
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -54467,7 +54467,7 @@ This method resets the key button states.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -54524,7 +54524,7 @@ This method resets the mouse button states, the mouse wheel position, and the ra
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -54602,7 +54602,7 @@ Returns the system window handle. The return type depends on the platform the pr
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -54671,7 +54671,7 @@ Returns the mouse screen position in the x and y components of the vector, and t
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -54731,7 +54731,7 @@ Returns the window position.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -54791,7 +54791,7 @@ Returns the window size.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -54968,7 +54968,7 @@ Any of the following key codes can be used in this command.
 //
 //-------------------------------------------------------------------------------------------------
 
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -55142,7 +55142,7 @@ Any of the following key codes can be used in this command.
 //
 //-------------------------------------------------------------------------------------------------
 
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -55205,7 +55205,7 @@ Returns true if the specified mouse button is currently pressed, otherwise false
 //
 //-------------------------------------------------------------------------------------------------
 
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -55276,7 +55276,7 @@ This method uses a global state to track whether any MOUSEDOWN events have occur
 //
 //-------------------------------------------------------------------------------------------------
 
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -55329,7 +55329,7 @@ The window should be created with the WINDOW_RESIZABLE style flag included.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -55378,7 +55378,7 @@ This method returns true is the window is maximized.
 Returns true if the window is maximized, otherwise false is returned.
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -55441,7 +55441,7 @@ This method minimizes the window to the desktop taskbar.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -55502,7 +55502,7 @@ This method restores a window that is minimized or maximized to its previous pos
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -55604,7 +55604,7 @@ This method hides a window.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -55687,7 +55687,7 @@ This method moves the mouse pointer to the specified window coordinate.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -55750,7 +55750,7 @@ This method sets the window's position and size.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -55818,7 +55818,7 @@ Returns the transformed coordinate relative to the destination window.
 //
 //-------------------------------------------------------------------------------------------------
 
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -55967,7 +55967,7 @@ If any event listener callback triggered by this event returns false, no further
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -56051,7 +56051,7 @@ If the callback function returns false no more callbacks will be executed and no
 The first example shows another way to quit the program when the window is closed:
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -56084,7 +56084,7 @@ int main(int argc, const char* argv[])
 The example below demonstrates how an event listener can be used for custom resizing behavior:
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -56155,7 +56155,7 @@ Returns true of the event queue has any events waiting, otherwise false is retur
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -56215,7 +56215,7 @@ Use [PeekEvent](PeekEvent.md) to check if any events are available before callin
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -56288,7 +56288,7 @@ Returns the loaded icon object if successful, otherwise NULL is returned.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -56347,7 +56347,7 @@ Returns a pixmap at the specified scale.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -56442,7 +56442,7 @@ Several examples are shown below to demonstrate different types of programs you 
 The first example shows how to create an interface directly on a window for an event-based desktop application.
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -56883,7 +56883,7 @@ Color schemes are stored in JSON format and define an RGB color for various widg
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -56960,7 +56960,7 @@ When an interface is created directly on a window it will automatically receive 
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -57066,7 +57066,7 @@ If you make all widget positions and sizes a multiple of 4, all coordinates will
 // 
 //---------------------------------------------------------------------------------------------------
 
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -57224,7 +57224,7 @@ If the pixmap format does not support blitting, then false is returned.
 ![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/pixmap_blit.png)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -57271,7 +57271,7 @@ Returns a pixmap with the new pixel format if successful, otherwise NULL is retu
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -57367,7 +57367,7 @@ Returns a new pixmap object.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -57447,7 +57447,7 @@ This method writes each pixel of the pixmap with the specified color.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -57521,7 +57521,7 @@ Returns the loaded pixmap, or NULL if no pixmap was loaded.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -57582,7 +57582,7 @@ This method will not work with compressed pixel formats.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -57655,7 +57655,7 @@ If successful a new pixmap is returned, otherwise nil is returned. Pixmaps that 
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -57750,7 +57750,7 @@ This method will not work with compressed pixel formats.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -57829,7 +57829,7 @@ Returns a new timer object.
 ## Example ##
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -58152,7 +58152,7 @@ Returns the index of the new widget item.
 
 ## Example ##
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -58214,7 +58214,7 @@ Returns a new treeview node if called by a treeview widget, otherwise NULL is re
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -58274,7 +58274,7 @@ This method clears all widget items and redraws the widget.
 ## Example ##
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -58336,7 +58336,7 @@ Returns the widget client size. This is the area inside the widget with all bord
 
 ## Example ##
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -58400,7 +58400,7 @@ Returns a new button object.
 ![](https://github.com/Leadwerks/Documentation/raw/master/Images/CreateButton.png)
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -58479,7 +58479,7 @@ The combobox widget displays a drop-down box the user can select an item from. T
 ![](https://github.com/Leadwerks/Documentation/raw/master/Images/CreateComboBox.png)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -58544,7 +58544,7 @@ The label widget displays a read-only block of text.
 ![](https://github.com/Leadwerks/Documentation/raw/master/Images/CreateLabel.png)
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -58598,7 +58598,7 @@ Returns a new widget, or NULL if the interface was not created on a window.
 ![](https://github.com/Leadwerks/Documentation/raw/master/Images/CreateMenu.png)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -58721,7 +58721,7 @@ The listbox widget displays a vertical list of items. The widget emits a WIDGETA
 ![](https://github.com/Leadwerks/Documentation/raw/master/Images/CreateListBox.png)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -58795,7 +58795,7 @@ Returns a new panel widget.
 ![](https://github.com/Leadwerks/Documentation/raw/master/Images/CreatePanel.png)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -58858,7 +58858,7 @@ Returns a new progress bar widget.
 ![](https://github.com/Leadwerks/Documentation/raw/master/Images/CreateProgressBar.png)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -58931,7 +58931,7 @@ Returns a new slider widget.
 ![](https://github.com/Leadwerks/Documentation/raw/master/Images/CreateSlider.png)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -58993,7 +58993,7 @@ The tabber widget is a tabbed panel that allows the user to select different "pa
 ![](https://github.com/Leadwerks/Documentation/raw/master/Images/CreateTabber.png)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -59087,7 +59087,7 @@ The TEXTFIELD_DEFAULT style flag is equal to TEXTFIELD_LOSEFOCUSACTIONEVENT + TE
 ![](https://github.com/Leadwerks/Documentation/raw/master/Images/CreateTextField.png)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -59161,7 +59161,7 @@ When the TEXTAREA_WORDWRAP style is used whitespace characters may be optimized 
 ![](https://github.com/Leadwerks/Documentation/raw/master/Images/CreateTextArea.png)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -59237,7 +59237,7 @@ The SORT style can be used to automatically sort treeview nodes alphabetically.
 ![](https://github.com/Leadwerks/Documentation/raw/master/Images/CreateTreeView.png)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -59347,7 +59347,7 @@ The following methods can be overridden to control custom widget behavior:
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -59584,7 +59584,7 @@ Returns the widget item text at the specified index.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -59691,7 +59691,7 @@ Returns the widget position.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -59752,7 +59752,7 @@ Returns the selected widget item index, or -1 if no item is selected.
 
 ## Example ##
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -59813,7 +59813,7 @@ Returns the selected treeview node, or NULL if none is selected.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -59902,7 +59902,7 @@ Returns the widget size.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -59962,7 +59962,7 @@ Returns the widget state. This may be WIDGETSTATE_SELECTED, WIDGETSTATE_UNSELECT
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -60024,7 +60024,7 @@ Returns the widget text.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -60082,7 +60082,7 @@ Returns the currently set widget value.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -60361,7 +60361,7 @@ In most cases a widget will be automatically drawn when needed, but this method 
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -60449,7 +60449,7 @@ This method removes the item at the specified index.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -60509,7 +60509,7 @@ For use with listbox and combobox widgets, this method selects a widget item.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -60570,7 +60570,7 @@ This method sets the selection state of a tree view node.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -60684,7 +60684,7 @@ This method sets a widget's color value.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -60737,7 +60737,7 @@ This method sets the font weight to make text bold or normal.
 
 ## Example
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -60804,7 +60804,7 @@ This method sets the font scale to make text relatively larger or smaller. The f
 
 ## Example ##
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -60885,7 +60885,7 @@ This method adds an icon to the widget.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -60959,7 +60959,7 @@ This method sets a widget item's text and redraws the widget.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -61026,7 +61026,7 @@ This method controls the way a widget behaves when its parent is resized or when
 //  
 //----------------------------------------------------------------------------------------------------------
 
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -61107,7 +61107,7 @@ The parent widget may be NULL if you are deleting the widget.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -61167,7 +61167,7 @@ This method sets a widget pixmap. It is preferable to use the [Widget::SetIcon](
 | alignment | may be set to PIXMAP_CENTER, PIXMAP_CONTAIN, PIXMAP_COVER, or PIXMAP_STRETCH |
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -61220,7 +61220,7 @@ This method sets the progress complete to display, for a progress bar widget.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -61291,7 +61291,7 @@ If this method is used with a slider widget that uses the SCROLLBAR slider style
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -61363,7 +61363,7 @@ This method sets the widget position and height.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -61420,7 +61420,7 @@ This method sets the widget state. The widget state may be WIDGETSTATE_SELECTED,
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -61472,7 +61472,7 @@ This method sets the widget text.
 ## Example
 
 ```c+++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -61539,7 +61539,7 @@ This method works by creating a "virtual" pixmap that stores no pixel data, and 
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -61618,7 +61618,7 @@ This method sets the value of a slider widget.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -62166,7 +62166,7 @@ Returns the length of the vector.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -62197,7 +62197,7 @@ Returns the normalized vector. If the magnitude of this vector is zero, a vector
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -62256,7 +62256,7 @@ Returns the distance between this point and the specified position.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -62297,7 +62297,7 @@ Returns the dot product of this vector and the specified vector.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -62345,7 +62345,7 @@ Returns the inverse vector.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -62378,7 +62378,7 @@ Returns the length of the vector.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -62409,7 +62409,7 @@ Returns the normalized vector. If the magnitude of this vector is zero, a vector
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -62449,7 +62449,7 @@ The cross product calculates a vector that is perpindicular to both input vector
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -62487,7 +62487,7 @@ Returns the reflected vector.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -62563,7 +62563,7 @@ Returns the absolute value.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -62597,7 +62597,7 @@ Returns the arc cosine.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -62635,7 +62635,7 @@ Returns the alpha component of the color.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -62675,7 +62675,7 @@ Returns the arc sine.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -62720,7 +62720,7 @@ Returns the arc tangent, or the angle given by the vector XY.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -62758,7 +62758,7 @@ Returns the blue component of the color.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -62794,7 +62794,7 @@ Returns the upper integer value.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -62833,7 +62833,7 @@ The closest value to the input value that is between the specified minimum and m
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -62867,7 +62867,7 @@ Returns the cosine of the specified angle.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -62905,7 +62905,7 @@ Returns a string containing the hexadecimal number.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -62942,7 +62942,7 @@ Returns the angle, converted to degrees.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -62975,7 +62975,7 @@ Returns the smallest angle between the two angles, in degrees.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -63009,7 +63009,7 @@ Returns the lower integer value.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -63040,7 +63040,7 @@ Returns the green component of the color.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -63079,7 +63079,7 @@ Returns a string containing the hexadecimal number.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -63113,7 +63113,7 @@ Returns the highest of the two specified values.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -63148,7 +63148,7 @@ Returns the lowest of the two specified values.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -63189,7 +63189,7 @@ Returns the result of the linear interpolation.
 
 ## Example
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -63249,7 +63249,7 @@ Returns the result of the modulus operation.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -63285,7 +63285,7 @@ Returns the angle, converted to radians.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -63323,7 +63323,7 @@ Returns a psuedorandom number.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -63356,7 +63356,7 @@ Returns the red component of the color.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -63398,7 +63398,7 @@ Returns an RGBA color packed into a single integer. The individual color channel
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -63434,7 +63434,7 @@ Returns the nearest integer value.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -63458,7 +63458,7 @@ This functions sets the seed for psuedorandom number calculation.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -63497,7 +63497,7 @@ Returns the sine of the specified angle.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -63768,7 +63768,7 @@ When a buffer is first created its contents are random. This method sets each by
 
 ## Example ##
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -63806,7 +63806,7 @@ A runtime error will occur if the source or destination range lies outside of th
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -63852,7 +63852,7 @@ If the memory is allocated successfully a new buffer object is returned, otherwi
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -63900,7 +63900,7 @@ Caution should be exercised when using this command. The buffer cannot be resize
 
 ## Example ##
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -63940,7 +63940,7 @@ The pointer this method returns may become invalid if the buffer is resized. To 
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -63985,7 +63985,7 @@ Returns the size of the allocated memory block, in bytes.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -64027,7 +64027,7 @@ Returns the loaded buffer if successful, otherwise NULL is returned.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -64081,7 +64081,7 @@ A runtime error will occur if the read range lies outside of the buffer extents.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -64129,7 +64129,7 @@ A runtime error will occur if the read range lies outside of the buffer extents.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -64180,7 +64180,7 @@ A runtime error will occur if the read range lies outside of the buffer extents.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -64227,7 +64227,7 @@ A runtime error will occur if the read range lies outside of the buffer extents.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -64273,7 +64273,7 @@ A runtime error will occur if the read range lies outside of the buffer extents.
 
 ## Example
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -64324,7 +64324,7 @@ A runtime error will occur if the read range lies outside of the buffer extents.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -64363,7 +64363,7 @@ A runtime error will occur if the read range lies outside of the buffer extents.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -64398,7 +64398,7 @@ A runtime error will occur if the destination range lies outside of the buffer e
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -64443,7 +64443,7 @@ A runtime error will occur if the destination range lies outside of the buffer e
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -64487,7 +64487,7 @@ A runtime error will occur if the destination range lies outside of the buffer e
 
 ## Example
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -64532,7 +64532,7 @@ A runtime error will occur if the destination range lies outside of the buffer e
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -64576,7 +64576,7 @@ A runtime error will occur if the destination range lies outside of the buffer e
 
 ## Example
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -64621,7 +64621,7 @@ The buffer must have enough space to store the string plus an extra NULL charact
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -64657,7 +64657,7 @@ The buffer must have enough space to store the string plus an extra NULL short v
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -64691,7 +64691,7 @@ Returns true if the memory block is successfully resized, otherwise false is ret
 
 ## Example
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -64731,7 +64731,7 @@ Returns true if the file is saved successfully, otherwise false is returned.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -64825,7 +64825,7 @@ if the [Resize](Buffer_Resize.md) method is called on a StreamBuffer object, no 
 // 
 //---------------------------------------------------------------------------------------------------
 
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -64886,7 +64886,7 @@ Returns a new Mutex object.
 // 
 //-----------------------------------------------------------------------------------------------
 
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -64957,7 +64957,7 @@ Use of mutexes locks should be minimized, as they can slow down multithreaded co
 // 
 //-----------------------------------------------------------------------------------------------
 
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -65028,7 +65028,7 @@ Use of mutexes locks should be minimized, as they can slow down multithreaded co
 // 
 //-----------------------------------------------------------------------------------------------
 
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -65111,7 +65111,7 @@ Returns a new semaphore object.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -65171,7 +65171,7 @@ This method sets the semaphore to the signaled state and releases any threads th
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -65231,7 +65231,7 @@ This method waits until the semaphore is signaled by another thread. If the sema
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -65333,7 +65333,7 @@ Returns a new thread object.
 // 
 //-----------------------------------------------------------------------------------------------
 
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -65400,7 +65400,7 @@ If the thread is finished the thread result is returned, otherwise NULL is retur
 
 ## Example ##
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -65512,7 +65512,7 @@ Returns the maximum number of threads that can run at once.
 ## Example ##
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -65553,7 +65553,7 @@ This method pauses the calling thread until the specified thread is finished run
 // 
 //-----------------------------------------------------------------------------------------------
 
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -65665,7 +65665,7 @@ This example shows one of the simplest possible networked programs. The order of
 7. The client receives notification it has been disconnected, and the program ends
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -65864,7 +65864,7 @@ This example shows one of the simplest possible networked programs. The order of
 7. The client receives notification it has been disconnected, and the program ends
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -66018,7 +66018,7 @@ This can be good to use if you are not sure if the object is non-null.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -66056,7 +66056,7 @@ You can cast to a derived type using the [Object::As](Object_As.md) method.
 ## Example ##
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -66136,7 +66136,7 @@ If you want to create differently sized characters with accurate navigation, you
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -66230,7 +66230,7 @@ Returns true if a path was plotted to the destination, otherwise false is return
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -66375,7 +66375,7 @@ This method will cancel movement to a destination, if it is active, and the agen
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -66485,7 +66485,7 @@ You do not need to call this method, as the navigation mesh will be updated in t
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -66592,7 +66592,7 @@ Returns a new Navmesh object.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -66691,7 +66691,7 @@ Returns a variable-sized array containing the plotted path points. If a path cou
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -66792,7 +66792,7 @@ Returns a valid position on the navigation mesh.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -66895,7 +66895,7 @@ This method can be used to move a navigation mesh.
 In this example the entire scene is shifted 100 meters to the right.
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -66991,7 +66991,7 @@ This method can be used to rotate a navigation mesh. You can make characters tha
 This example tilts the scene and the navigation mesh by 45 degrees. Note that the navigation agent is aligned to the navmesh rotation.
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -67121,7 +67121,7 @@ Returns a new collider object.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -67207,7 +67207,7 @@ Returns a new collider object.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -67280,7 +67280,7 @@ This function creates a complex collision shape that is made up of multiple sub-
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -67420,7 +67420,7 @@ Returns a new collider object.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -67508,7 +67508,7 @@ Returns a new collider object.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -67584,7 +67584,7 @@ This function creates a convex hull that encapsulates all vertices of the input 
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -67661,7 +67661,7 @@ An entity that uses a mesh collider will remain stationary and will not react to
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -67750,7 +67750,7 @@ Returns a new collider object.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -67870,7 +67870,7 @@ Returns a new joint.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -67947,7 +67947,7 @@ Returns a new joint object.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -68028,7 +68028,7 @@ To control the entity rotation, you must call [Joint::SetMaxTorque](Joint_SetMax
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -68105,7 +68105,7 @@ Returns a new joint.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -68185,7 +68185,7 @@ Returns a new joint object.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -68267,7 +68267,7 @@ Returns the current angle of a hinge joint in degrees, or position of a slider j
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -68347,7 +68347,7 @@ This methods sets the friction of a hinge or slider joint.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -68425,7 +68425,7 @@ For ball and socket joints, if the minimum limit is set to zero and the maximum 
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -68501,7 +68501,7 @@ This method sets the maximum force a motorized slider or kinematic joint can app
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -68572,7 +68572,7 @@ This method sets the maximum torque a motorized hinge or kinematic joint can app
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -68658,7 +68658,7 @@ This method will have no effect on hinge joints until [Joint::SetMaxForce](Joint
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -68740,7 +68740,7 @@ Calling this method with zero for the spring parameter will disable spring behav
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -68855,7 +68855,7 @@ To avoid forcefully terminating a running process call the [Process::Wait](Proce
 ## Example ##
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -68932,7 +68932,7 @@ If the program was launched a new process is returned, otherwise NULL is returne
 ## Example ##
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -68967,7 +68967,7 @@ Returns the process status. This may be PROCESS_RUNNING or PROCESS_FINISHED. The
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -69016,7 +69016,7 @@ This method will close the handle to the finished process. You do not need to ca
 ## Example ##
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -69130,7 +69130,7 @@ Returns the first position in the string where the search term is found, or -1 i
 
 ## Example ##
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -69157,7 +69157,7 @@ Returns the number of characters in the string.
 
 ## Example ##
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -69188,7 +69188,7 @@ Returns the leftmost characters of the string. If the count parameter is equal t
 
 ## Example ##
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -69214,7 +69214,7 @@ Returns the string, converted to lowercase.
 
 ## Example ##
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -69247,7 +69247,7 @@ Returns a string extracted from the specified position and length.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -69280,7 +69280,7 @@ Returns the string with all instances of the search term replaced with the repla
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -69311,7 +69311,7 @@ Returns the rightmost characters of the string. If the count parameter is equal 
 
 ## Example ##
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -69349,7 +69349,7 @@ If the delimiter is not found in the string, the entire string will be returned.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -69436,7 +69436,7 @@ Returns the string with whitespace characters removed from the beginning and end
 ## Example ##
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -69463,7 +69463,7 @@ Returns the string, converted to uppercase.
 ## Example ##
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -69513,7 +69513,7 @@ Returns the encrypted string.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -69584,7 +69584,7 @@ Returns the first position in the string where the search term is found, or -1 i
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -69616,7 +69616,7 @@ Returns the leftmost characters of the string. If the count parameter is equal t
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -69644,7 +69644,7 @@ Returns the number of characters in the string.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -69671,7 +69671,7 @@ Returns the string, converted to lowercase.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -69704,7 +69704,7 @@ Returns a string extracted from the specified position and length.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -69737,7 +69737,7 @@ Returns the string with all instances of the search term replaced with the repla
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -69768,7 +69768,7 @@ Returns the rightmost characters of the string. If the count parameter is equal 
 
 ## Example
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -69805,7 +69805,7 @@ If the delimiter is not found in the string, the entire string will be returned.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -69889,7 +69889,7 @@ Returns a narrow string.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -69945,7 +69945,7 @@ Returns a narrow string with UTF-8 encoding.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -70000,7 +70000,7 @@ Returns the string with whitespace characters removed from the beginning and end
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -70029,7 +70029,7 @@ Returns the string, converted to uppercase.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -70064,7 +70064,7 @@ Returns the encrypted string.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -70385,7 +70385,7 @@ L->new_usertype<Vampire>
 You should also define the SOL_BASE_CLASSES macro in your header file. Note that the class namespaces must be explicitly defined:
 
 ```c++
-SOL_BASE_CLASSES(Vampire, Monster, Leadwerks::Object);
+SOL_BASE_CLASSES(Vampire, Monster, Object);
 ```
 
 Note that this macro must be placed *outside* of any namespace.
@@ -70471,7 +70471,7 @@ Class properties can be handled in the same manner:
 Here is a simple test that demonstrates wide strings in Lua with concatenation:
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -70526,7 +70526,7 @@ This command executes a Lua function call.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -70615,7 +70615,7 @@ Returns true if the string was successfully executed, otherwise false is returne
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -70637,7 +70637,7 @@ int main()
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -70697,7 +70697,7 @@ This is an advanced feature. See the Lua and sol documentation for more informat
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -70757,7 +70757,7 @@ If you don't periodically call this function, your application will not detect n
 This shows a typical setup for the C++ side of a Lua program.
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -70816,7 +70816,7 @@ A build of the luac compiler is included in the "Tools" folder of the Leadwerks 
 This shows a typical setup for the C++ side of a Lua program.
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -70880,7 +70880,7 @@ int main(int argc, const char* argv[])
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -71031,7 +71031,7 @@ Since GetStat() can return -1 if the value is not successfully retrieved, it is 
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 
 using namespace Leadwerks;
@@ -71082,7 +71082,7 @@ See the [Steamworks documentation](https://partner.steamgames.com/doc/features/a
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 
 using namespace Leadwerks;
@@ -71130,7 +71130,7 @@ See the [Steamworks documentation](https://partner.steamgames.com/doc/features/a
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 
 using namespace Leadwerks;
@@ -71184,7 +71184,7 @@ Returns true of the packet was successfully sent. (This does not necessarily mea
 String data will be converted to UTF-8 before sending.
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 #include "ComponentSystem.h"
 
@@ -71414,7 +71414,7 @@ See the [Steamworks documentation](https://partner.steamgames.com/doc/features/m
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 
 using namespace Leadwerks;
@@ -71494,7 +71494,7 @@ This functions retrieves the app ID for this game.
 Returns the game's Steam app ID.
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 
 using namespace Leadwerks;
@@ -71537,7 +71537,7 @@ This functions retrieves the build ID for this game.
 Returns the game's Steam build ID.
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 
 using namespace Leadwerks;
@@ -71586,7 +71586,7 @@ Returns the ID of the leaderboard if successful, otherwise zero is returned.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 
 using namespace Leadwerks;
@@ -71654,7 +71654,7 @@ See the [Steamworks documentation](https://partner.steamgames.com/doc/features/l
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 
 using namespace Leadwerks;
@@ -71710,7 +71710,7 @@ Returns an array of lobbies that match the specified properties.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 
 using namespace Leadwerks;
@@ -71775,7 +71775,7 @@ Returns the maximum number of players allowed in the lobby.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 
 using namespace Leadwerks;
@@ -71827,7 +71827,7 @@ This function gets the members in the specified lobby.
 Returns an array of user IDs if the user is in the same lobby, otherwise an array of zeros will be returned.
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 
 using namespace Leadwerks;
@@ -71883,7 +71883,7 @@ Returns the user ID of the lobby's owner if the user is in the lobby, otherwise 
 If the owner of a lobby leaves, ownership will be transfered to another user and a LOBBYDATACHANGED event will be emitted.
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 
 using namespace Leadwerks;
@@ -71928,7 +71928,7 @@ This function gets a lobby property value for a given key.
 
 ## Example
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 
 using namespace Leadwerks;
@@ -72007,7 +72007,7 @@ The data buffer for each packet should be evaluated immediately, as this buffer 
 This example demonstrates lobbies, voice chat, and simple player movement.
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 #include "ComponentSystem.h"
 
@@ -72228,7 +72228,7 @@ Returns the statistic value, or -1 if the value cannot be retrieved.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 
 using namespace Leadwerks;
@@ -72277,7 +72277,7 @@ Returns a pixmap with the user's profile picture.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 #include "ComponentSystem.h"
 
@@ -72322,7 +72322,7 @@ This function gets the user's Steam profile ID.
 Returns the user ID.
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 
 using namespace Leadwerks;
@@ -72393,7 +72393,7 @@ Returns the user's display name.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 
 using namespace Leadwerks;
@@ -72435,7 +72435,7 @@ This function initializes the Steamworks API. It should be called at the start o
 Returns true if Steamworks is successfully initialized, otherwise false is returned.
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 
 using namespace Leadwerks;
@@ -72501,7 +72501,7 @@ Returns true if the lobby is successfully joined, otherwise false is returned.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 
 using namespace Leadwerks;
@@ -72651,7 +72651,7 @@ When voice recording is active, your program should provide a visual cue showing
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 
 using namespace Leadwerks;
@@ -72792,7 +72792,7 @@ Returns true of the packet was successfully sent. (This does not necessarily mea
 This example demonstrates lobbies, voice chat, and simple player movement.
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 #include "ComponentSystem.h"
 
@@ -73024,7 +73024,7 @@ Returns true if the score is successfully set, otherwise false is returned.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 
 using namespace Leadwerks;
@@ -73102,7 +73102,7 @@ Users do not have to be in the lobby to retrieve properties set with this comman
 When a lobby property changes an LOBBYDATACHANGED event will be emitted for all users.
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 
 using namespace Leadwerks;
@@ -73168,7 +73168,7 @@ Returns true if the user statistic is successfully stored, otherwise false is re
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 
 using namespace Leadwerks;
@@ -73209,7 +73209,7 @@ This function should be called when a Steam app exits.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 
 using namespace Leadwerks;
@@ -73262,7 +73262,7 @@ See the [Steamworks documentation](https://partner.steamgames.com/doc/features/a
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 
 using namespace Leadwerks;
@@ -73329,7 +73329,7 @@ This function should be called once per frame when a Steam app is running.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 #include "Steamworks/Steamworks.h"
 
 using namespace Leadwerks;
@@ -73402,7 +73402,7 @@ On the Windows operating system the command output will be piped to a file store
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -73447,7 +73447,7 @@ If the user pressed the OK button 1 is returned. If the user presses the cancel 
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -73501,7 +73501,7 @@ Returns the current system time, in milliseconds.
 ## Example
 
 ```c+
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -73548,7 +73548,7 @@ This functions displays a message box.
 ![](https://github.com/Leadwerks/Documentation/raw/master/Images/Notify.png)
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -73584,7 +73584,7 @@ If the user pressed the Yes button 1 is returned. If the user presses the cancel
 ![](https://github.com/Leadwerks/Documentation/raw/master/Images/Proceed.png)
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -73618,7 +73618,7 @@ This function prints a line of text to the program output.
 ## Example
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -73643,7 +73643,7 @@ This function displays a file dialog and lets the user select a folder.
 ![](https://github.com/Leadwerks/Documentation/raw/master/Images/RequestDir.png)
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -73705,7 +73705,7 @@ Windows Bitmap (*.bmp):bmp;JPEG Image (*.jpg, *.jprg):jpg,jpeg
 ![](https://github.com/Leadwerks/Documentation/raw/master/Images/RequestFile.png)
 
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -73732,7 +73732,7 @@ This function generates a critical error and exits the program.
 
 ## Example
 ```c++
-#include "pch.h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -73772,7 +73772,7 @@ This function should not be used to regulate time-sensitive processes. The accur
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -75383,7 +75383,7 @@ Returns a new world object.
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -75554,7 +75554,7 @@ If a filter callback is provided it will be called for each entity that is evalu
 ![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/World_Pick.gif)
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -75663,7 +75663,7 @@ This method is used to enable or disable statistics recording. Statistics record
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -75888,7 +75888,7 @@ You can access a collection of ready-to-use environment maps in the [downloads m
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
@@ -76019,7 +76019,7 @@ For greater precision, you can split physics updating up into multiple sub-steps
 ## Example
 
 ```c++
-#include "h"
+#include "Leadwerks.h"
 
 using namespace Leadwerks;
 
