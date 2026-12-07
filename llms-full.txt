@@ -9,7 +9,7 @@ When generating or refactoring code for Leadwerks 5, strictly follow these archi
 1. **Standalone Examples vs. Entity Logic**: The code examples in the Programming Reference are written as standalone `main.lua` or `main.cpp` files (initializing windows, worlds, and main loops) to demonstrate isolated API calls. **However, users asking for gameplay logic almost always want an Entity Component (C++) or Entity Script (Lua)** rather than a standalone `main` loop. Do not include `CreateWindow`, `CreateWorld`, or `while window:Closed()` loops unless the user explicitly asks for a standalone application setup.
 2. **Lua Entity Scripts (Single Script Model)**: In Lua, an entity uses a **single attached script**. Custom properties, state variables, and methods are added directly as fields on the `self` (entity) table (e.g., `self.speed = 5.0` or `function Script:Update()`). Do not attempt to attach multiple script files to one entity in Lua.
 3. **C++ Entity Components (Multi-Component Model)**: In C++, entities use a modular **Component system** where **multiple components can be attached to a single entity** (`entity->AddComponent<MyComponent>()`). Each component inherits from `Component` and overrides virtual lifecycle methods (`Start()`, `Update()`, `Collision()`, etc.).
-4. **Namespace & Naming**: Never use `UltraEngine` namespaces or prefixes. In C++, use `using namespace Leadwerks;`.
+4. **Namespace & Naming**: Never use `Leadwerks` namespaces or prefixes. In C++, use `using namespace Leadwerks;`.
 
 
 ## Reference Lua Entity Scripts
@@ -2921,7 +2921,7 @@ local displays = GetDisplays();
 local window = CreateWindow("Leadwerks", 0, 0, 800, 600, displays[1], WINDOW_TITLEBAR | WINDOW_CENTER);
 
 -- Load sound
-local sound = LoadSound("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Sound/notification.wav")
+local sound = LoadSound("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Sound/notification.wav")
 sound:Play()
 
 while window:Closed() == false and window:KeyDown(KEY_ESCAPE) == false do
@@ -2987,7 +2987,7 @@ local displays = GetDisplays()
 
 local window = CreateWindow("Leadwerks", 0, 0, 800, 600, displays[1], WINDOW_TITLEBAR | WINDOW_CENTER)
 
-local sound = LoadSound("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Sound/notification.wav")
+local sound = LoadSound("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Sound/notification.wav")
 
 local speaker = CreateSpeaker(sound)
 
@@ -3232,7 +3232,7 @@ local box = CreateBox(world)
 box:SetColor(0, 0, 1)
 
 --Sound
-local sound = LoadSound("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Sound/notification.wav")
+local sound = LoadSound("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Sound/notification.wav")
 local speaker = CreateSpeaker(sound)
 speaker:SetLooping(true)
 speaker:SetPosition(box:GetPosition(true))
@@ -3454,7 +3454,7 @@ local box = CreateBox(world)
 box:SetColor(0, 0, 1)
 
 --Sound
-local sound = LoadSound("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Sound/notification.wav")
+local sound = LoadSound("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Sound/notification.wav")
 local speaker = CreateSpeaker(sound)
 speaker:SetLooping(true)
 speaker:SetPosition(box:GetPosition(true))
@@ -4107,7 +4107,7 @@ Returns true if the two brushes overlap, otherwise false is returned.
 
 Use the left and right key to move the blue brush. When the two objects intersect, it will turn red.
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/brush_intersectsbrush.jpg)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/brush_intersectsbrush.jpg)
 
 ```lua
 #include "lua"
@@ -4226,7 +4226,7 @@ Boolean addition and subtraction can be performed by slicing multiple planes, di
 
 This example will create a brush and cut it into two pieces.
 
-![Example](https://github.com/UltraEngine/Documentation/raw/master/Images/brush_slice.jpg)
+![Example](https://github.com/Leadwerks/Documentation/raw/master/Images/brush_slice.jpg)
 
 ```lua
 --Get displays
@@ -5182,7 +5182,7 @@ This method enables or disables the transparency refraction setting for the came
 
 ## Example
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/refraction.jpg)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/refraction.jpg)
 
 ```lua
 -- Get the displays
@@ -5199,7 +5199,7 @@ local world = CreateWorld()
 world:SetAmbientLight(0.05)
 
 -- Set environment maps
-local remotepath = "https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets"
+local remotepath = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets"
 local specmap = LoadTexture(remotepath .. "/Materials/Environment/Storm/specular.dds")
 local diffmap = LoadTexture(remotepath .. "/Materials/Environment/Storm/diffuse.dds")
 world:SetEnvironmentMap(specmap, ENVIRONMENTMAP_BACKGROUND)
@@ -5387,11 +5387,11 @@ A polygonsize value of 4 is suitable for high quality tessellation. If it is zer
 
 ## Example
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/tessellation.jpg)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/tessellation.jpg)
 
 ```lua
 -- Define the remote path
-local remotepath = "https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets"
+local remotepath = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets"
 
 -- Get the primary display
 local displays = GetDisplays()
@@ -6299,7 +6299,7 @@ This method causes an animation sequence to play.
 
 This example loads and displays an animated model.
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/model_animate.jpg)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/model_animate.jpg)
 
 ```lua
 --Get the displays
@@ -6332,7 +6332,7 @@ ground:SetColor(0, 1, 0)
 ground:SetPosition(0, -0.5, 0)
 
 -- Load a model
-local model = LoadModel(world, "https://github.com/UltraEngine/Documentation/raw/master/Assets/Models/Characters/Fox.glb")
+local model = LoadModel(world, "https://github.com/Leadwerks/Documentation/raw/master/Assets/Models/Characters/Fox.glb")
 model:SetScale(0.05)
 model:SetRotation(0, -90, 0)
 model:Animate(1)
@@ -6606,7 +6606,7 @@ Leadwerks natively supports glTF, OBJ, and Leadwerks MDL files. MDL files with D
 
 ## Example
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/loadplugin.jpg)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/loadplugin.jpg)
 
 ```lua
 --Get the displays
@@ -6834,7 +6834,7 @@ light:SetRotation(45, 35, 0)
 light:SetRange(-10, 10)
 
 --Load a model
-local model = LoadModel(world, "https://github.com/UltraEngine/Documentation/raw/master/Assets/Models/Characters/Fox.glb")
+local model = LoadModel(world, "https://github.com/Leadwerks/Documentation/raw/master/Assets/Models/Characters/Fox.glb")
 model:SetScale(0.05)
 model:SetPosition(-1.5, 0, 0)
 model:Animate(1)
@@ -6939,7 +6939,7 @@ camera:SetClearColor(0.125)
 
 -- Create a particle emitter with 50 particles
 local emitter = CreateParticleEmitter(world, 50)
-emitter:SetMaterial(LoadMaterial("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Particles/default.mat"))
+emitter:SetMaterial(LoadMaterial("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Particles/default.mat"))
 
 -- Main loop
 while not window:Closed() and not window:KeyDown(KEY_ESCAPE) do
@@ -7290,10 +7290,10 @@ Returns a new probe entity.
 
 ## Example
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/probe.jpg)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/probe.jpg)
 
 ```lua
-local remotePath = "https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets"
+local remotePath = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets"
 
 -- Get the displays
 local displays = GetDisplays()
@@ -7392,10 +7392,10 @@ This method sets the probe volume edge fade. This can be used to make specified 
 
 ## Example
 
-![Probe Example](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/probe.jpg)
+![Probe Example](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/probe.jpg)
 
 ```lua
-local remotePath = "https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets"
+local remotePath = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets"
 
 -- Get the displays
 local displays = GetDisplays()
@@ -7595,7 +7595,7 @@ local camera = CreateCamera(world, PROJECTION_ORTHOGRAPHIC)
 camera:SetClearColor(0.125)
 
 -- Create sprite
-local sprite = LoadSprite(world, "https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Sprites/nightraider.dds")
+local sprite = LoadSprite(world, "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Sprites/nightraider.dds")
 sprite:SetPosition(-sprite.size.x * 0.5, -sprite.size.y * 0.5, 0)
 sprite.mesh.material:SetAlphaMask(true)
 
@@ -7725,13 +7725,13 @@ light:SetColor(2)
 
 -- Create terrain
 local terrain = CreateTerrain(world, 512)
-terrain:LoadHeightmap("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Terrain/512.r16")
+terrain:LoadHeightmap("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Terrain/512.r16")
 terrain:SetScale(1, 100, 1)
 
 -- Create base material
 local ground = CreateMaterial()
-local diffusemap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/river_small_rocks_diff_4k.dds")
-local normalmap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/river_small_rocks_nor_gl_4k.dds")
+local diffusemap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/river_small_rocks_diff_4k.dds")
+local normalmap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/river_small_rocks_nor_gl_4k.dds")
 ground:SetTexture(diffusemap, TEXTURE_BASE)
 ground:SetTexture(normalmap, TEXTURE_NORMAL)
 local groundlayer = terrain:AddLayer(ground)
@@ -7739,9 +7739,9 @@ terrain:Fill(groundlayer)
 
 -- Create paint material
 local rocks = CreateMaterial()
-diffusemap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k.dds")
-normalmap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k_dot3.dds")
-local dispmap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k_disp.dds")
+diffusemap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k.dds")
+normalmap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k_dot3.dds")
+local dispmap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k_disp.dds")
 rocks:SetTexture(diffusemap, TEXTURE_BASE)
 rocks:SetTexture(normalmap, TEXTURE_NORMAL)
 rocks:SetTexture(dispmap, TEXTURE_DISPLACEMENT)
@@ -8040,13 +8040,13 @@ light:SetColor(2)
 
 -- Create terrain
 local terrain = CreateTerrain(world, 512)
-terrain:LoadHeightmap("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Terrain/512.r16")
+terrain:LoadHeightmap("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Terrain/512.r16")
 terrain:SetScale(1, 100, 1)
 
 -- Create base material
 local ground = CreateMaterial()
-local diffusemap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/river_small_rocks_diff_4k.dds")
-local normalmap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/river_small_rocks_nor_gl_4k.dds")
+local diffusemap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/river_small_rocks_diff_4k.dds")
+local normalmap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/river_small_rocks_nor_gl_4k.dds")
 ground:SetTexture(diffusemap, TEXTURE_BASE)
 ground:SetTexture(normalmap, TEXTURE_NORMAL)
 local groundlayer = terrain:AddLayer(ground)
@@ -8054,9 +8054,9 @@ terrain:Fill(groundlayer)
 
 -- Create paint material
 local rocks = CreateMaterial()
-diffusemap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k.dds")
-normalmap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k_dot3.dds")
-local dispmap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k_disp.dds")
+diffusemap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k.dds")
+normalmap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k_dot3.dds")
+local dispmap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k_disp.dds")
 rocks:SetTexture(diffusemap, TEXTURE_BASE)
 rocks:SetTexture(normalmap, TEXTURE_NORMAL)
 rocks:SetTexture(dispmap, TEXTURE_DISPLACEMENT)
@@ -8154,7 +8154,7 @@ light:SetRotation(45, 45, 0)
 
 -- Create terrain
 local terrain = CreateTerrain(world, 1024)
-terrain:LoadHeightmap("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Terrain/1024.r16")
+terrain:LoadHeightmap("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Terrain/1024.r16")
 terrain:SetScale(1, 300, 1)
 terrain:SetPosition(0, -100, 0)
 
@@ -8323,13 +8323,13 @@ light:SetColor(2)
 
 -- Create terrain
 local terrain = CreateTerrain(world, 512, 512)
-terrain:LoadHeightmap("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Terrain/512.r16")
+terrain:LoadHeightmap("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Terrain/512.r16")
 terrain:SetScale(1, 100, 1)
 
 -- Create base material
 local ground = CreateMaterial()
-local diffusemap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/river_small_rocks_diff_4k.dds")
-local normalmap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/river_small_rocks_nor_gl_4k.dds")
+local diffusemap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/river_small_rocks_diff_4k.dds")
+local normalmap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/river_small_rocks_nor_gl_4k.dds")
 ground:SetTexture(diffusemap, TEXTURE_DIFFUSE)
 ground:SetTexture(normalmap, TEXTURE_NORMAL)
 local baselayer = terrain:AddLayer(ground)
@@ -8338,9 +8338,9 @@ terrain:SetLayerScale(baselayer, 4)
 
 -- Create paint material
 local rocks = CreateMaterial()
-diffusemap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k.dds")
-normalmap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k_dot3.dds")
-local dispmap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k_disp.dds")
+diffusemap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k.dds")
+normalmap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k_dot3.dds")
+local dispmap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k_disp.dds")
 rocks:SetTexture(diffusemap, TEXTURE_BASE)
 rocks:SetTexture(normalmap, TEXTURE_NORMAL)
 rocks:SetTexture(dispmap, TEXTURE_DISPLACEMENT)
@@ -8403,10 +8403,10 @@ This method is used to show or hide a single terrain tile.
 
 This example lets you cut holes in the terrain.
 
-![Terrain SetTileHidden](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/terrain_settilehidden.jpg)
+![Terrain SetTileHidden](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/terrain_settilehidden.jpg)
 
 ```lua
-local remotepath = "https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets"
+local remotepath = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets"
 
 --Get the display list
 local displays = GetDisplays()
@@ -8815,7 +8815,7 @@ A bone's scale will be disregarded in the entity placement.
 
 This example will load an animated model and add some headgear to keep him warm.
 
-![Example image](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/entity_attach.jpg)
+![Example image](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/entity_attach.jpg)
 
 ```lua
 -- Create a window
@@ -8841,7 +8841,7 @@ light:SetRange(-10, 10)
 
 -- Model by PixelMannen
 -- https://opengameart.org/content/fox-and-shiba
-local model = LoadModel(world, "https://github.com/UltraEngine/Documentation/raw/master/Assets/Models/Characters/Fox.glb")
+local model = LoadModel(world, "https://github.com/Leadwerks/Documentation/raw/master/Assets/Models/Characters/Fox.glb")
 model:SetScale(0.05)
 model:Animate(1)
 model:SetRotation(0, -90, 0)
@@ -8852,7 +8852,7 @@ local rotation = Vec3(0)
 
 -- Model by alissvetlana
 -- https://sketchfab.com/3d-models/hat-a7f54e87bea94730b4a1827ec1f770df
-local hat = LoadModel(world, "https://github.com/UltraEngine/Documentation/raw/master/Assets/Models/Characters/hat.glb")
+local hat = LoadModel(world, "https://github.com/Leadwerks/Documentation/raw/master/Assets/Models/Characters/hat.glb")
 hat:SetScale(0.025)
 hat:SetPosition(-0.3, 0.4, 0)
 hat:Attach(model, head)
@@ -9111,7 +9111,7 @@ camera:SetPosition(0, 1.6, 0)
 camera:SetPosition(player.position + Vec3(0, 1.7, 0))
 
 -- Create the scene
-local remotepath = "https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/"
+local remotepath = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/"
 local scene = LoadMap(world, remotepath .. "Maps/playertest.ultra")
 local mtl = CreateMaterial()
 mtl:SetColor(0.5,0.5,0.5)
@@ -9318,7 +9318,7 @@ camera:SetPosition(0, 1.6, 0)
 camera:SetPosition(player.position + Vec3(0, 1.7, 0))
 
 -- Create the scene
-local remotepath = "https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/"
+local remotepath = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/"
 local scene = LoadMap(world, remotepath .. "Maps/playertest.ultra")
 world:SetAmbientLight(0.42, 0.42, 0.5)
 
@@ -10337,7 +10337,7 @@ camera:SetPosition(0, 1.6, 0)
 camera:SetPosition(player.position + Vec3(0, 1.7, 0))
 
 -- Create the scene
-local remotepath = "https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/"
+local remotepath = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/"
 local scene = LoadMap(world, remotepath .. "Maps/playertest.ultra")
 world:SetAmbientLight(0.42, 0.42, 0.5)
 
@@ -10743,7 +10743,7 @@ This method makes the entity static. A static entity cannot move and can be much
 
 This example shows how a scene can be optimized to make non-moving objects static, resulting in a lower shadow polygon count. In large scenes with many lights this can result in a large reduction of rendered polygons and faster performance.
 
-![Staticize Example](https://github.com/UltraEngine/Documentation/raw/master/Images/API_Entity_MakeStatic.gif)
+![Staticize Example](https://github.com/Leadwerks/Documentation/raw/master/Images/API_Entity_MakeStatic.gif)
 
 ```lua
 -- Get information about available displays
@@ -10767,16 +10767,16 @@ camera:SetPosition(0, 2, 0)
 camera:Move(0, 0, -5)
 
 -- Load a 3D model of a tunnel
-local tunnel = LoadModel(world, "https://github.com/UltraEngine/Documentation/raw/master/Assets/Models/Underground/tunnel_t.glb")
+local tunnel = LoadModel(world, "https://github.com/Leadwerks/Documentation/raw/master/Assets/Models/Underground/tunnel_t.glb")
 tunnel:SetRotation(0, 180, 0)
 tunnel:Staticize()
 
 -- Load a 3D model of a cage
-local cage = LoadModel(world, "https://github.com/UltraEngine/Documentation/raw/master/Assets/Models/Underground/fancage.glb")
+local cage = LoadModel(world, "https://github.com/Leadwerks/Documentation/raw/master/Assets/Models/Underground/fancage.glb")
 cage:Staticize()
 
 -- Load a 3D model of fan blades and add a rotating motion component
-local fan = LoadModel(world, "https://github.com/UltraEngine/Documentation/raw/master/Assets/Models/Underground/fanblades.glb")
+local fan = LoadModel(world, "https://github.com/Leadwerks/Documentation/raw/master/Assets/Models/Underground/fanblades.glb")
 fan:SetPosition(0, 2, 0)
 require "Components/Motion/Mover"
 local mover = fan:AddComponent(Mover)
@@ -11089,7 +11089,7 @@ local window = CreateWindow("Leadwerks", 0, 0, 1280, 720, display, WINDOW_TITLEB
 -- Download the texture file
 local path = GetPath(PATH_DOCUMENTS) .. "/Temp"
 CreateDir(path)
-CopyFile("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/dirt01.jpg", path .. "/dirt01.jpg")
+CopyFile("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/dirt01.jpg", path .. "/dirt01.jpg")
 OpenDir(path .. "/dirt01.jpg")
 
 -- Create FileSystemWatcher to detect changes to files
@@ -12929,7 +12929,7 @@ Downloaded files are stored in a local cache. You do not need to implement an ad
 ## Example
 
 ```lua
-src = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/ultraengine_logo.png"
+src = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/Leadwerks_logo.png"
 dst = GetPath(PATH_DOCUMENTS) .. "/temp.png"
 
 print("Downloading...")
@@ -13491,7 +13491,7 @@ Returns true if the file exists and was executed, otherwise false is returned.
 ## Example
 
 ```lua
-RunFile("https://www.ultraengine.com")
+RunFile("https://www.Leadwerks.com")
 ```
 
 
@@ -14183,7 +14183,7 @@ To combine programmatic movement with animation, this method should be called af
 
 This example will load and display an animated model, but we will add code to turn the character's head back and forth as they walk.
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/bone_setrotation.jpg)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/bone_setrotation.jpg)
 
 ```lua
 -- Get the displays
@@ -14251,7 +14251,7 @@ To combine programmatic movement with animation, this method should be called af
 
 This example will load and display an animated model, but we will add code to give the character a supersized noggin.
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/bone_setscale.jpg)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/bone_setscale.jpg)
 
 ```lua
 -- Get the displays
@@ -14279,7 +14279,7 @@ light:SetRange(-10, 10)
 
 -- Model by PixelMannen
 -- https://opengameart.org/content/fox-and-shiba
-local model = LoadModel(world, "https://github.com/UltraEngine/Documentation/raw/master/Assets/Models/Characters/Fox.glb")
+local model = LoadModel(world, "https://github.com/Leadwerks/Documentation/raw/master/Assets/Models/Characters/Fox.glb")
 model:SetScale(0.05)
 model:Animate(1)
 model:SetRotation(0, -90, 0)
@@ -14325,7 +14325,7 @@ To combine programmatic movement with animation, this method should be called af
 
 This example will load and display an animated model, but we will add code to turn the character's head back and forth as they walk.
 
-![bone_setrotation.jpg](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/bone_setrotation.jpg)
+![bone_setrotation.jpg](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/bone_setrotation.jpg)
 
 ```lua
 --Get the displays
@@ -14353,7 +14353,7 @@ light:SetRange(-10, 10)
 
 --Model by PixelMannen
 --https://opengameart.org/content/fox-and-shiba
-local model = LoadModel(world, "https://github.com/UltraEngine/Documentation/raw/master/Assets/Models/Characters/Fox.glb")
+local model = LoadModel(world, "https://github.com/Leadwerks/Documentation/raw/master/Assets/Models/Characters/Fox.glb")
 model:SetScale(0.05)
 model:Animate(1)
 model:SetRotation(0, -90, 0)
@@ -15505,7 +15505,7 @@ camera:Move(0,0,-1)
 local model = CreateBox(world)
 
 --Load material
-local mtl = LoadMaterial("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/brickwall01.mtl")
+local mtl = LoadMaterial("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/brickwall01.mtl")
 if mtl ~= nil then model:SetMaterial(mtl) end
 
 --Main loop
@@ -15549,10 +15549,10 @@ This function sets the maximum vertex displacement distance.
 
 ## Example
 
-![tessellation.jpg](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/tessellation.jpg)
+![tessellation.jpg](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/tessellation.jpg)
 
 ```lua
-local remotepath = "https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets"
+local remotepath = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets"
 
 --Get the primary display
 local displays = GetDisplays()
@@ -15644,7 +15644,7 @@ Metallic materials use reflections for their color. Therefore you should call [W
 
 ## Example
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/material_setroughness.jpg)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/material_setroughness.jpg)
 
 ```lua
 --Get the displays
@@ -15665,8 +15665,8 @@ camera:SetClearColor(0.125)
 camera:SetPosition(0, 0, -10)
 camera:SetFOV(50)
 
-local specmap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Environment/Storm/specular.dds")
-local diffmap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Environment/Storm/diffuse.dds")
+local specmap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Environment/Storm/specular.dds")
+local diffmap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Environment/Storm/diffuse.dds")
 
 world:SetEnvironmentMap(specmap, ENVIRONMENTMAP_SPECULAR)
 world:SetEnvironmentMap(diffmap, ENVIRONMENTMAP_DIFFUSE)
@@ -15710,7 +15710,7 @@ This method sets the roughness of a material. A material with low roughness will
 
 ## Example
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/material_setroughness.jpg)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/material_setroughness.jpg)
 
 ```lua
 --Get the displays
@@ -15731,8 +15731,8 @@ camera:SetClearColor(0.125)
 camera:SetPosition(0, 0, -10)
 camera:SetFOV(50)
 
-local specmap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Environment/Storm/specular.dds")
-local diffmap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Environment/Storm/diffuse.dds")
+local specmap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Environment/Storm/specular.dds")
+local diffmap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Environment/Storm/diffuse.dds")
 
 world:SetEnvironmentMap(specmap, ENVIRONMENTMAP_SPECULAR)
 world:SetEnvironmentMap(diffmap, ENVIRONMENTMAP_DIFFUSE)
@@ -15798,7 +15798,7 @@ Tessellation will only be used if the camera has it enabled with [Camera::SetTes
 ## Example
 
 ```lua
-remotepath = "https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets"
+remotepath = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets"
 
 -- Get the primary display
 local displays = GetDisplays()
@@ -15883,7 +15883,7 @@ This method sets the transparency mode of the material.
 
 ## Example
 
-![refraction.jpg](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/refraction.jpg)
+![refraction.jpg](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/refraction.jpg)
 
 ```lua
 --Get the displays
@@ -15901,7 +15901,7 @@ local world = CreateWorld()
 world:SetAmbientLight(0.05)
 
 --Set environment maps
-local remotepath = "https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets";
+local remotepath = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets";
 local specmap = LoadTexture(remotepath .. "/Materials/Environment/Storm/specular.dds")
 local diffmap = LoadTexture(remotepath .. "/Materials/Environment/Storm/diffuse.dds")
 world:SetEnvironmentMap(specmap, ENVIRONMENTMAP_BACKGROUND)
@@ -17276,7 +17276,7 @@ Rectangle tiles will be orientated around their top-left corner by default.
 
 For text files, the text alignment flags can be used to control the orientation of the text around the tile handle. The default orientation is top-left.
 
-![](https://github.com/UltraEngine/Documentation/blob/master/Images/textalignment.png?raw=true)
+![](https://github.com/Leadwerks/Documentation/blob/master/Images/textalignment.png?raw=true)
 
 ## Returns
 
@@ -19277,7 +19277,7 @@ local window = CreateWindow("Leadwerks", 0, 0, 800, 800, displays[1])
 local ui = CreateInterface(window)
 
 --Create a pixmap
-local icon = LoadIcon("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Logos/23.svg")
+local icon = LoadIcon("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Logos/23.svg")
 
 --Show the icon
 ui.background:SetIcon(icon)
@@ -19867,11 +19867,11 @@ If the pixmap format does not support blitting, then false is returned.
 
 ## Example
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/pixmap_blit.png)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/pixmap_blit.png)
 
 ```lua
 -- Load pixmap
-local pixmap = LoadPixmap("https://github.com/UltraEngine/Documentation/raw/master/Assets/Materials/Brick/brickwall01.dds")
+local pixmap = LoadPixmap("https://github.com/Leadwerks/Documentation/raw/master/Assets/Materials/Brick/brickwall01.dds")
 
 -- Convert to RGBA format if needed
 if pixmap.format ~= TEXTURE_RGBA then
@@ -19972,7 +19972,7 @@ If the pixmap uses BC6H or BC7 compression then false is returned.
 
 ```lua
 --Load image
-local pixmap = LoadPixmap("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/scifiwall.jpg")
+local pixmap = LoadPixmap("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/scifiwall.jpg")
 
 --Convert to RGBA if not already
 if pixmap.format ~= TEXTURE_RGBA then
@@ -20152,7 +20152,7 @@ local window = CreateWindow("Leadwerks", 0, 0, 800, 600, displays[1], WINDOW_CEN
 local ui = CreateInterface(window)
 
 --Create a pixmap
-local pixmap = LoadPixmap("https://github.com/UltraEngine/Documentation/raw/master/Assets/Materials/Ground/dirt01.dds")
+local pixmap = LoadPixmap("https://github.com/Leadwerks/Documentation/raw/master/Assets/Materials/Ground/dirt01.dds")
 
 --Resize the pixmap
 pixmap = pixmap:Resize(128, 128)
@@ -20202,7 +20202,7 @@ local window = CreateWindow("Leadwerks", 0, 0, 800, 600, displays[1], WINDOW_TIT
 local ui = CreateInterface(window)
 
 -- Load a pixmap
-local pixmap = LoadPixmap("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/dirt01.dds")
+local pixmap = LoadPixmap("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/dirt01.dds")
 pixmap = pixmap:Convert(TEXTURE_RGBA)
 
 -- Write pixel data using the ReadPixel method
@@ -20260,7 +20260,7 @@ local window = CreateWindow("Leadwerks", 0, 0, 800, 600, displays[1], WINDOW_CEN
 local ui = CreateInterface(window)
 
 --Create a pixmap
-local pixmap = LoadPixmap("https://github.com/UltraEngine/Documentation/raw/master/Assets/Materials/Ground/dirt01.dds")
+local pixmap = LoadPixmap("https://github.com/Leadwerks/Documentation/raw/master/Assets/Materials/Ground/dirt01.dds")
 
 --Resize the pixmap
 pixmap = pixmap:Resize(128, 128)
@@ -20341,7 +20341,7 @@ local window = CreateWindow("Leadwerks", 0, 0, 800, 600, displays[1], WINDOW_TIT
 local ui = CreateInterface(window)
 
 -- Load a pixmap
-local pixmap = LoadPixmap("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/dirt01.dds")
+local pixmap = LoadPixmap("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/dirt01.dds")
 pixmap = pixmap:Convert(TEXTURE_RGBA)
 
 -- Write pixel data using the ReadPixel method
@@ -20985,7 +20985,7 @@ while true do
             Notify("Recent file 3")
         elseif ev.source == menu_helpcontents then
             -- Open a web page for help contents
-            RunFile("https://www.ultraengine.com/learn")
+            RunFile("https://www.Leadwerks.com/learn")
         end
     elseif ev.id == EVENT_WINDOWCLOSE then
         -- Handle window close event, and return if it's the main window
@@ -22010,7 +22010,7 @@ local ui = CreateInterface(window)
 
 -- Load an asset
 local path = GetPath(PATH_DOCUMENTS) .. "/temp.dds"
-if not CopyFile("https://github.com/UltraEngine/Documentation/raw/master/Assets/Materials/Ground/dirt01.dds", path) then
+if not CopyFile("https://github.com/Leadwerks/Documentation/raw/master/Assets/Materials/Ground/dirt01.dds", path) then
     RuntimeError("Failed to download pixmap.")
 end
 
@@ -22664,7 +22664,7 @@ local window = CreateWindow("Leadwerks", 0, 0, 800, 600, displays[1])
 local ui = CreateInterface(window)
 
 -- Create a pixmap
-local pixmap = LoadPixmap("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/dirt01.dds")
+local pixmap = LoadPixmap("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/dirt01.dds")
 
 -- Show the pixmap
 ui.background:SetPixmap(pixmap)
@@ -22980,7 +22980,7 @@ camera:SetPosition(framebuffer.size.x * 0.5, framebuffer.size.y * 0.5, 0)
 local panel = CreatePanel(ui.background.size.x * 0.5 - 256, ui.background.size.y * 0.5 - 256, 512, 512, ui.background)
 
 -- Load and assign a texture to the panel
-local tex = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/river_small_rocks_diff_4k.dds")
+local tex = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/river_small_rocks_diff_4k.dds")
 panel:SetTexture(tex)
 
 while true do
@@ -25380,7 +25380,7 @@ if the [Resize](Buffer_Resize.md) method is called on a StreamBuffer object, no 
 ---------------------------------------------------------------------------------------------------
 
 -- Load heightmap data
-local stream = ReadFile("https://github.com/UltraEngine/Documentation/raw/master/Assets/Terrain/1024.r16")
+local stream = ReadFile("https://github.com/Leadwerks/Documentation/raw/master/Assets/Terrain/1024.r16")
 local streambuffer = CreateStreamBuffer(stream, 0, stream:GetSize())
 local pixmap = CreatePixmap(1024, 1024, TEXTURE_R16, streambuffer)
 
@@ -25711,7 +25711,7 @@ This example shows one of the simplest possible networked programs. The order of
 
 ```lua
 -- Import the required libraries
-local UltraEngine = require("UltraEngine")
+local Leadwerks = require("Leadwerks")
 
 -- Define the port and message ID
 local port = 8888
@@ -26900,7 +26900,7 @@ ground:SetPosition(0, -0.5, 0)
 ground:SetColor(0, 1, 0)
 
 --Load model
-local model = LoadModel(world, "https://github.com/UltraEngine/Documentation/raw/master/Assets/Models/Containers/crate01.glb")
+local model = LoadModel(world, "https://github.com/Leadwerks/Documentation/raw/master/Assets/Models/Containers/crate01.glb")
 model:SetPosition(0, 5, 0)
 model:SetRotation(0, 0, 15)
 model:SetMass(1)
@@ -27364,7 +27364,7 @@ light:SetColor(2)
 light:SetRotation(45, 35, 0)
 
 --Load model
-local model = LoadModel(world, "https://github.com/UltraEngine/Documentation/raw/master/Assets/Models/Structures/wooden%20bridge.glb")
+local model = LoadModel(world, "https://github.com/Leadwerks/Documentation/raw/master/Assets/Models/Structures/wooden%20bridge.glb")
 model:SetRotation(0, 90, 0)
 
 --Create collision
@@ -28032,7 +28032,7 @@ For ball and socket joints, if the minimum limit is set to zero and the maximum 
 ### Example
 
 ```lua
-require "UltraEngine"
+require "Leadwerks"
 
 --Get the displays
 local displays = GetDisplays()
@@ -29128,7 +29128,7 @@ If the delimiter is not found in the string, the entire string will be returned.
 ## Example
 
 ```lua
-local UltraEngine = require("UltraEngine")
+local Leadwerks = require("Leadwerks")
 
 local s = WString("dog,cat,raccoon,fox,crow,snake,rabbit,deer")
 local sarr = s:Split(",")
@@ -32857,7 +32857,7 @@ end
 
 ## Example
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/World_Pick.gif)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/World_Pick.gif)
 
 ```lua
 -- Get the displays
@@ -33184,7 +33184,7 @@ camera:SetClearColor(0.125)
 camera:SetPosition(0, 0, -2)
 
 -- Set environment maps
-local remotepath = "https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets"
+local remotepath = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets"
 local specmap = LoadTexture(remotepath .. "/Materials/Environment/Storm/specular.dds")
 local diffmap = LoadTexture(remotepath .. "/Materials/Environment/Storm/diffuse.dds")
 world:SetEnvironmentMap(specmap, ENVIRONMENTMAP_BACKGROUND)
@@ -33326,7 +33326,7 @@ This is the base class for all media classes.
 | --- | --- | --- |
 | path | const [WString](WString.md)& path | read-only string containing the path to the file the asset was loaded from |
 | packagepath | const [WString](WString.md)& path | read-only string containing the path to the package the asset was loaded from |
-| properties | [table](https://github.com/UltraEngine/tableplusplus) | user-defined properties |
+| properties | [table](https://github.com/Leadwerks/tableplusplus) | user-defined properties |
 | [GetPackage](Asset_GetPackage.md) | Method | returns the package the asset was loaded from, if it has not been deleted |
 | [Reload](Asset_Reload.md) | Method | reloads an asset from the file it was originally loaded from |
 | [Save](Asset_Save.md) | Method | saves an asset to a file |
@@ -33369,7 +33369,7 @@ If successful true is returned, otherwise false is returned.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -33462,7 +33462,7 @@ Returns true if saving is supported for this object type, and if the object was 
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -33530,7 +33530,7 @@ Returns the length of the sound file, in seconds.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -33577,7 +33577,7 @@ Returns a new speaker object that can be used to control the sound.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -33653,7 +33653,7 @@ Returns a new speaker.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -33664,7 +33664,7 @@ int main(int argc, const char* argv[])
     auto window = CreateWindow("Leadwerks", 0, 0, 800, 600, displays[0], WINDOW_TITLEBAR | WINDOW_CENTER);
 
     //Load sound
-    auto sound = LoadSound("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Sound/notification.wav");
+    auto sound = LoadSound("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Sound/notification.wav");
 
     auto speaker = CreateSpeaker(sound);
 
@@ -33885,7 +33885,7 @@ The following audio filter constants are available to use.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -33918,7 +33918,7 @@ int main(int argc, const char* argv[])
     box->SetColor(0, 0, 1);
 
     //Sound
-    auto sound = LoadSound("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Sound/notification.wav");
+    auto sound = LoadSound("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Sound/notification.wav");
     auto speaker = CreateSpeaker(sound);
     speaker->SetLooping(true);
     speaker->SetPosition(box->GetPosition(true));
@@ -34079,7 +34079,7 @@ HRTF is disabled by default.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -34113,7 +34113,7 @@ int main(int argc, const char* argv[])
     box->SetColor(0, 0, 1);
 
     //Sound
-    auto sound = LoadSound("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Sound/notification.wav");
+    auto sound = LoadSound("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Sound/notification.wav");
     auto speaker = CreateSpeaker(sound);
     speaker->SetLooping(true);
     speaker->SetPosition(box->GetPosition(true));
@@ -34244,7 +34244,7 @@ WString pathvalue;//"Path value" SOUND
 ```
 Each property entry represents an editable value that will be displayed in the component properties when it is attached to an entity. The default value of the property determines what type of interface element will be used to control the value.
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/component_properties.png)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/component_properties.png)
 
 ## Loading Member Values
 
@@ -34320,7 +34320,7 @@ The requirements for both input and output functions must also be fulfilled, as 
 
 This will allow you to control which component methods can be connected in the flowgraph editor, so the level design can set up interesting game interactions for each map:
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/component_outputs.png)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/component_outputs.png)
 
 
 
@@ -34573,7 +34573,7 @@ This class serves as the foundation for all 3D objects in a world. It provides a
 | omega | [xVec3](xVec3.md) | read-only angular velocity |
 | parent | [Entity](Entity.md) | entity parent |
 | position | [xVec3](xVec3.md) | read-only position |
-| properties | [table](https://github.com/UltraEngine/tableplusplus) | user-defined properties |
+| properties | [table](https://github.com/Leadwerks/tableplusplus) | user-defined properties |
 | quaternion | [xQuat](xQuat.md) | read-only rotation |
 | rotation | [xVec3](xVec3.md) | read-only Euler rotation |
 | scale | [xVec3](xVec3.md) | read-only scale |
@@ -34726,7 +34726,7 @@ This example creates a box brush from scratch.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -34848,7 +34848,7 @@ This example creates a box brush from scratch.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -34959,7 +34959,7 @@ This example creates a box brush from scratch.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -35099,7 +35099,7 @@ This example creates a box brush from scratch.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -35215,12 +35215,12 @@ Returns true of the two brushes overlap, otherwise false is returned.
 
 Use the left and right key to move the blue brush. When the two objects intersects, it will turn red.
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/brush_intersectsbrush.jpg)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/brush_intersectsbrush.jpg)
 
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -35358,12 +35358,12 @@ Boolean addition and subtraction can be performed by slicing multiple planes, di
 
 This example will create a brush and cut it into two pieces.
 
-![](https://github.com/UltraEngine/Documentation/raw/master/Images/brush_slice.jpg)
+![](https://github.com/Leadwerks/Documentation/raw/master/Images/brush_slice.jpg)
 
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -35546,7 +35546,7 @@ Any camera in the sequence can use post-processing effects, but only the first c
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -35739,7 +35739,7 @@ If a filter callback is provided it will be called for each entity that is evalu
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 bool PickFilter(std::shared_ptr<Entity> entity, std::shared_ptr<Object> extra)
 {
@@ -35825,7 +35825,7 @@ Because rendering in Leadwerks is asynchronous, the camera is not immediately re
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -35962,7 +35962,7 @@ This example uses two camera to draw the far and near scene, with small gap betw
 #include "h"
 #include "Components/Player/CameraControls.hpp"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -36244,7 +36244,7 @@ You may want some cameras to only render once in a while, or when something chan
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -36331,14 +36331,14 @@ This method enables or disables the transparency refraction setting for the came
 
 ## Example
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/refraction.jpg)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/refraction.jpg)
 
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
-const WString remotepath = "https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets";
+const WString remotepath = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets";
 
 int main(int argc, const char* argv[])
 {
@@ -36438,7 +36438,7 @@ This method sets a camera to render to a texture buffer.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -36555,14 +36555,14 @@ A polygonsize value of 4 is suitable for high quality tessellation. If it is zer
 
 ## Example
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/tessellation.jpg)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/tessellation.jpg)
 
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
-const WString remotepath = "https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets";
+const WString remotepath = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets";
 
 int main(int argc, const char* argv[])
 {
@@ -36812,7 +36812,7 @@ Returns a new light.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -36879,7 +36879,7 @@ Returns a new light.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -36946,7 +36946,7 @@ Returns a new light.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -37012,7 +37012,7 @@ Returns a new light.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -37135,7 +37135,7 @@ This method sets a spot light's inner and outer cone angles.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -37329,7 +37329,7 @@ Returns the index of the new level of detail.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -37443,12 +37443,12 @@ This method causes an animation sequence to play.
 
 This example loads and displays an animated model.
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/model_animate.jpg)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/model_animate.jpg)
 
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -37482,7 +37482,7 @@ int main(int argc, const char* argv[])
     ground->SetPosition(0, -0.5, 0);
 
     //Load a model
-    auto model = LoadModel(world, "https://github.com/UltraEngine/Documentation/raw/master/Assets/Models/Characters/Fox.glb");
+    auto model = LoadModel(world, "https://github.com/Leadwerks/Documentation/raw/master/Assets/Models/Characters/Fox.glb");
     model->SetScale(0.05);
     model->SetRotation(0, -90, 0);
     model->Animate(1);
@@ -37551,7 +37551,7 @@ Returns a new model.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -37753,13 +37753,13 @@ Leadwerks natively supports glTF, OBJ, and Leadwerks MDL files. MDL files with D
 
 ## Example
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/loadplugin.jpg)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/loadplugin.jpg)
 
 ```c++
 #include "h"
 #include "ComponentSystem.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -37778,7 +37778,7 @@ int main(int argc, const char* argv[])
 
     //Load model
     //Cyber Samurai by Khoa Minh: https://sketchfab.com/3d-models/cyber-samurai-26ccafaddb2745ceb56ae5cfc65bfed5
-    auto model = LoadModel(world, "https://github.com/UltraEngine/Documentation/raw/master/Assets/Models/Characters/cyber_samurai.glb");
+    auto model = LoadModel(world, "https://github.com/Leadwerks/Documentation/raw/master/Assets/Models/Characters/cyber_samurai.glb");
     model->Turn(0, 180, 0, true);
 
     //Environment maps
@@ -37842,7 +37842,7 @@ Returns true if the model is successfully saved, otherwise false is returned.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -37884,7 +37884,7 @@ For example, if basefactor is 10 then Lod 1 will be shown at a distance of 10 me
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -37977,7 +37977,7 @@ This method can be used to efficiently animate large crowds of characters. For e
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -38007,7 +38007,7 @@ int main(int argc, const char* argv[])
     light->SetRange(-10, 10);
 
     //Load a model
-    auto model = LoadModel(world, "https://github.com/UltraEngine/Documentation/raw/master/Assets/Models/Characters/Fox.glb");
+    auto model = LoadModel(world, "https://github.com/Leadwerks/Documentation/raw/master/Assets/Models/Characters/Fox.glb");
     model->SetScale(0.05);
     model->SetPosition(-1.5, 0, 0);
     model->Animate(1);
@@ -38098,7 +38098,7 @@ Returns a new particle emitter.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -38121,7 +38121,7 @@ int main(int argc, const char* argv[])
 
     //Create a particle emitter with 50 particles
     auto emitter = CreateParticleEmitter(world, 50);
-    emitter->SetMaterial(LoadMaterial("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Particles/default.mat"));
+    emitter->SetMaterial(LoadMaterial("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Particles/default.mat"));
 
     //Main loop
     while (window->Closed() == false and window->KeyDown(KEY_ESCAPE) == false)
@@ -38484,15 +38484,15 @@ Returns a new probe entity.
 
 ## Example
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/probe.jpg)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/probe.jpg)
 
 ```c++
 #include "h"
 #include "ComponentSystem.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
-const WString remotepath = "https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets";
+const WString remotepath = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets";
 
 int main(int argc, const char* argv[])
 {
@@ -38596,15 +38596,15 @@ This method sets the probe volume edge fade. This can be used to make specified 
 
 ## Example
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/probe.jpg)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/probe.jpg)
 
 ```c++
 #include "h"
 #include "ComponentSystem.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
-const WString remotepath = "https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets";
+const WString remotepath = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets";
 
 int main(int argc, const char* argv[])
 {
@@ -38738,7 +38738,7 @@ Returns a new sprite object.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -38802,7 +38802,7 @@ If the texture is successfully loaded a new sprite is returned, otherwise NULL i
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -38823,7 +38823,7 @@ int main(int argc, const char* argv[])
     camera->SetClearColor(0.125);
 
     //Create sprite
-    auto sprite = LoadSprite(world, "https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Sprites/nightraider.dds");
+    auto sprite = LoadSprite(world, "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Sprites/nightraider.dds");
     sprite->SetPosition(-sprite->size.x * 0.5f, -sprite->size.y * 0.5f);
     sprite->mesh->material->SetAlphaMask(true);
 
@@ -38933,7 +38933,7 @@ This function creates a new terrain entity.
 #include "h"
 #include "ComponentSystem.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -38964,22 +38964,22 @@ int main(int argc, const char* argv[])
 
     //Create terrain
     auto terrain = CreateTerrain(world, 512, 512);
-    terrain->LoadHeightmap("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Terrain/512.r16");
+    terrain->LoadHeightmap("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Terrain/512.r16");
     terrain->SetScale(1, 100, 1);
 
     //Create base material
     auto ground = CreateMaterial();
-    auto diffusemap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/river_small_rocks_diff_2k.dds");
-    auto normalmap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/river_small_rocks_nor_gl_2k.dds");
+    auto diffusemap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/river_small_rocks_diff_2k.dds");
+    auto normalmap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/river_small_rocks_nor_gl_2k.dds");
     ground->SetTexture(diffusemap, TEXTURE_BASE);
     ground->SetTexture(normalmap, TEXTURE_NORMAL);
     terrain->SetMaterial(ground);
 
     //Create paint material
     auto rocks = CreateMaterial();
-    diffusemap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k.dds");
-    normalmap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k_dot3.dds");
-    auto dispmap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k_disp.dds");
+    diffusemap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k.dds");
+    normalmap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k_dot3.dds");
+    auto dispmap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k_disp.dds");
     rocks->SetTexture(diffusemap, TEXTURE_BASE);
     rocks->SetTexture(normalmap, TEXTURE_NORMAL);
     rocks->SetTexture(dispmap, TEXTURE_DISPLACEMENT);
@@ -39257,7 +39257,7 @@ This example applies a material to a terrain based on the slope at each point.
 #include "h"
 #include "Components/Player/CameraControls.hpp"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -39288,22 +39288,22 @@ int main(int argc, const char* argv[])
 
     //Create terrain
     auto terrain = CreateTerrain(world, 512);
-    terrain->LoadHeightmap("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Terrain/512.r16");
+    terrain->LoadHeightmap("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Terrain/512.r16");
     terrain->SetScale(1, 100, 1);
 
     //Create base material
     auto ground = CreateMaterial();
-    auto diffusemap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/river_small_rocks_diff_4k.dds");
-    auto normalmap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/river_small_rocks_nor_gl_4k.dds");
+    auto diffusemap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/river_small_rocks_diff_4k.dds");
+    auto normalmap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/river_small_rocks_nor_gl_4k.dds");
     ground->SetTexture(diffusemap, TEXTURE_BASE);
     ground->SetTexture(normalmap, TEXTURE_NORMAL);
     terrain->SetMaterial(ground);
 
     //Create paint material
     auto rocks = CreateMaterial();
-    diffusemap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k.dds");
-    normalmap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k_dot3.dds");
-    auto dispmap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k_disp.dds");
+    diffusemap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k.dds");
+    normalmap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k_dot3.dds");
+    auto dispmap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k_disp.dds");
     rocks->SetTexture(diffusemap, TEXTURE_BASE);
     rocks->SetTexture(normalmap, TEXTURE_NORMAL);
     rocks->SetTexture(dispmap, TEXTURE_DISPLACEMENT);
@@ -39382,7 +39382,7 @@ Returns true if the heightmap is successfully loaded, otherwise false is returne
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -39559,7 +39559,7 @@ This example lets you paint a material onto the terrain.
 #include "h"
 #include "Components/Player/CameraControls.hpp"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -39590,13 +39590,13 @@ int main(int argc, const char* argv[])
 
     //Create terrain
     auto terrain = CreateTerrain(world, 512);
-    terrain->LoadHeightmap("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Terrain/512.r16");
+    terrain->LoadHeightmap("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Terrain/512.r16");
     terrain->SetScale(1, 100, 1);
 
     //Create base material
     auto ground = CreateMaterial();
-    auto diffusemap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/river_small_rocks_diff_4k.dds");
-    auto normalmap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/river_small_rocks_nor_gl_4k.dds");
+    auto diffusemap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/river_small_rocks_diff_4k.dds");
+    auto normalmap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/river_small_rocks_nor_gl_4k.dds");
     ground->SetTexture(diffusemap, TEXTURE_DIFFUSE);
     ground->SetTexture(normalmap, TEXTURE_NORMAL);
     int baselayer = terrain->AddLayer(ground);
@@ -39605,9 +39605,9 @@ int main(int argc, const char* argv[])
 
     //Create paint material
     auto rocks = CreateMaterial();
-    diffusemap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k.dds");
-    normalmap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k_dot3.dds");
-    auto dispmap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k_disp.dds");
+    diffusemap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k.dds");
+    normalmap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k_dot3.dds");
+    auto dispmap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/Rocks_Dirt_Ground_2k_disp.dds");
     rocks->SetTexture(diffusemap, TEXTURE_DIFFUSE);
     rocks->SetTexture(normalmap, TEXTURE_NORMAL);
     rocks->SetTexture(dispmap, TEXTURE_DISPLACEMENT);
@@ -39674,15 +39674,15 @@ This method is used to show or hide a single terrain tile.
 
 This example lets you cut holes in the terrain.
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/terrain_settilehidden.jpg)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/terrain_settilehidden.jpg)
 
 ```c++
 #include "h"
 #include "Components/Player/CameraControls.hpp"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
-const WString remotepath = "https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets";
+const WString remotepath = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets";
 
 int main(int argc, const char* argv[])
 {
@@ -39785,7 +39785,7 @@ Returns a new component if successful, otherwise NULL is returned.
 #include "h"
 #include "Components/Mover.hpp"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -39915,7 +39915,7 @@ This method adds a physical force to the object, measured in Newtons.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -39985,7 +39985,7 @@ This method applies a force, measured in Newtons, to an entity at a specified po
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -40076,7 +40076,7 @@ This method adds physical torque to the entity, measured in Newton metres.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -40148,7 +40148,7 @@ This method will align one axis of an entity along a specified vector in global 
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -40231,12 +40231,12 @@ A bone's scale will be disregarded in the entity placement.
 
 This example will load an animated model and add some headgear to keep him warm.
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/entity_attach.jpg)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/entity_attach.jpg)
 
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -40265,7 +40265,7 @@ int main(int argc, const char* argv[])
 
     //Model by PixelMannen
     //https://opengameart.org/content/fox-and-shiba
-    auto model = LoadModel(world, "https://github.com/UltraEngine/Documentation/raw/master/Assets/Models/Characters/Fox.glb");
+    auto model = LoadModel(world, "https://github.com/Leadwerks/Documentation/raw/master/Assets/Models/Characters/Fox.glb");
     model->SetScale(0.05);
     model->Animate(1);
     model->SetRotation(0, -90, 0);
@@ -40276,7 +40276,7 @@ int main(int argc, const char* argv[])
 
     //Model by alissvetlana
     //https://sketchfab.com/3d-models/hat-a7f54e87bea94730b4a1827ec1f770df
-    auto hat = LoadModel(world, "https://github.com/UltraEngine/Documentation/raw/master/Assets/Models/Characters/hat.glb");
+    auto hat = LoadModel(world, "https://github.com/Leadwerks/Documentation/raw/master/Assets/Models/Characters/hat.glb");
     hat->SetScale(0.025);
     hat->SetPosition(-0.3, 0.4, 0);
     hat->Attach(model, head);
@@ -40415,7 +40415,7 @@ This method can be used to find a single child or multiple children. An asterisk
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -40479,7 +40479,7 @@ Returns false if the player is standing on the ground, otherwise true is returne
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -40517,7 +40517,7 @@ int main(int argc, const char* argv[])
     camera->SetPosition(player->position + Vec3(0, 1.7, 0));
 
     //Create the scene
-    WString remotepath = "https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/";
+    WString remotepath = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/";
     auto scene = LoadMap(world, remotepath + "Maps/playertest.ultra");
     world->SetAmbientLight(0.42, 0.42, 0.5);
 
@@ -40716,7 +40716,7 @@ Returns true if the player input has set the crouch state to true or if the play
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -40754,7 +40754,7 @@ int main(int argc, const char* argv[])
     camera->SetPosition(player->position + Vec3(0, 1.7, 0));
 
     //Create the scene
-    WString remotepath = "https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/";
+    WString remotepath = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/";
     auto scene = LoadMap(world, remotepath + "Maps/playertest.ultra");
     world->SetAmbientLight(0.42, 0.42, 0.5);
 
@@ -41226,7 +41226,7 @@ This method sets the entity collision recording mode. Entity collisions will not
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -41384,7 +41384,7 @@ The table below shows the default collision responses the engine defines for eac
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -41486,7 +41486,7 @@ This method sets a damping factor to model resistance.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -41565,7 +41565,7 @@ This method sets the elasticity or "bounciness" of the entity.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -41677,7 +41677,7 @@ The Box2D physics engine only uses kinematic friction.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -41817,7 +41817,7 @@ You can use the [Entity::GetAirborne](Entity_GetAirborne.md) method to check if 
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -41855,7 +41855,7 @@ int main(int argc, const char* argv[])
     camera->SetPosition(player->position + Vec3(0, 1.7, 0));
 
     //Create the scene
-    WString remotepath = "https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/";
+    WString remotepath = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/";
     auto scene = LoadMap(world, remotepath + "Maps/playertest.ultra");
     world->SetAmbientLight(0.42, 0.42, 0.5);
 
@@ -41956,7 +41956,7 @@ This method sets the entity mass for physics interactivity.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -42174,7 +42174,7 @@ The default render layers value is 1.
 
 ```c++
 #include "h"
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -42313,7 +42313,7 @@ This method makes the entity static. A static entity cannot move and can be much
 
 This example shows how a scene can be optimized to make non-moving objects static, resulting in a lower shadow polygon count. In large scenes with many lights this can result in a large reduction of rendered polygons and faster performance.
 
-![](https://github.com/UltraEngine/Documentation/raw/master/Images/API_Entity_MakeStatic.gif)
+![](https://github.com/Leadwerks/Documentation/raw/master/Images/API_Entity_MakeStatic.gif)
 
 ```c++
 #include "Leadwerks.h"
@@ -42416,7 +42416,7 @@ In this example the box on the top will use rendering interpolation, while the b
 #include "h"
 #include "Components/Motion/Mover.hpp"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -42441,14 +42441,14 @@ int main(int argc, const char* argv[])
     camera->Move(0, 0, -5);
 
     //Build scene
-    auto tunnel = LoadModel(world, "https://github.com/UltraEngine/Documentation/raw/master/Assets/Models/Underground/tunnel_t.glb");
+    auto tunnel = LoadModel(world, "https://github.com/Leadwerks/Documentation/raw/master/Assets/Models/Underground/tunnel_t.glb");
     tunnel->SetRotation(0, 180, 0);
     tunnel->Staticize();
 
-    auto cage = LoadModel(world, "https://github.com/UltraEngine/Documentation/raw/master/Assets/Models/Underground/fancage.glb");
+    auto cage = LoadModel(world, "https://github.com/Leadwerks/Documentation/raw/master/Assets/Models/Underground/fancage.glb");
     cage->Staticize();
 
-    auto fan = LoadModel(world, "https://github.com/UltraEngine/Documentation/raw/master/Assets/Models/Underground/fanblades.glb");
+    auto fan = LoadModel(world, "https://github.com/Leadwerks/Documentation/raw/master/Assets/Models/Underground/fanblades.glb");
     fan->SetPosition(0, 2, 0);
     auto mover = fan->AddComponent<Mover>();
     mover->rotationspeed.z = 300;
@@ -42590,7 +42590,7 @@ Once the FileSystemWatcher object is created, it will monitor the directory to d
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 //---------------------------------------------------------------------------------------------------
 // This example demonstrates use of a FileSystemWatcher to allow dynamic asset reloading.
@@ -42609,7 +42609,7 @@ int main(int argc, const char* argv[])
     // Download the texture file
     auto path = GetPath(PATH_DOCUMENTS) + "/Temp";
     CreateDir(path);
-    CopyFile("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/dirt01.jpg", path + "/dirt01.jpg");
+    CopyFile("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/dirt01.jpg", path + "/dirt01.jpg");
     OpenDir(path + "/dirt01.jpg");
 
     //Create FileSystemWatcher to detect changes to files
@@ -42697,7 +42697,7 @@ If the package was loaded with a plugin that does not support writing then false
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 void main(int argc, const char* argv[])
 {
@@ -42744,7 +42744,7 @@ Returns a new package if successful, otherwise NULL is returned.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 void main(int argc, const char* argv[])
 {
@@ -43071,7 +43071,7 @@ Returns a new BufferStream object.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -43133,7 +43133,7 @@ It is not necessary to call this method, as a stream will automatically close wh
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -43191,7 +43191,7 @@ Returns true if the file position is equal to the stream size minus one, otherwi
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -43241,7 +43241,7 @@ This method writes all queued data to the stream. You generally do not need to c
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -43299,7 +43299,7 @@ Returns the stream position in bytes.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -43359,7 +43359,7 @@ Returns the stream size in bytes.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -43429,7 +43429,7 @@ Returns the number of bytes that were read from the stream.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -43486,7 +43486,7 @@ Returns a byte read from the stream.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -43541,7 +43541,7 @@ Returns a double float value read from the stream.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -43596,7 +43596,7 @@ Returns a float value read from the stream.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -43651,7 +43651,7 @@ Returns an integer value read from the stream.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -43709,7 +43709,7 @@ Returns a line of text from the stream.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -43749,7 +43749,7 @@ Returns an unsigned short value read from the stream.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -43805,7 +43805,7 @@ This method reads a string from the stream at the current position. The string w
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -43847,7 +43847,7 @@ Returns a line of wide text from the stream.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -43887,7 +43887,7 @@ Returns a wide string value read from the file.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -43928,7 +43928,7 @@ This method sets the stream position for reading or writing.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -43995,7 +43995,7 @@ Returns the number of bytes that were written to the stream.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -44053,7 +44053,7 @@ This method writes a single byte value to the stream at the current position.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -44109,7 +44109,7 @@ This method writes a double float value to the stream at the current position.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -44165,7 +44165,7 @@ This method writes a float value to the stream at the current position.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -44221,7 +44221,7 @@ This method writes an integer value to the stream at the current position.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -44277,7 +44277,7 @@ This method writes a line of text to the stream at the current position.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -44318,7 +44318,7 @@ This method writes an unsigned short value to the stream at the current position
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -44376,7 +44376,7 @@ This method writes a string to the stream at the current position.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -44419,7 +44419,7 @@ This method writes a line of wide text to the stream at the current position.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 //This example saves a wide string to a UTF-16 encoded text file.
 
@@ -44460,7 +44460,7 @@ This method writes a wide string to the stream at the current position.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 //This example saves a wide string to a UTF-16 encoded text file.
 
@@ -44501,7 +44501,7 @@ Returns the starting folder the application is launched in.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -44530,7 +44530,7 @@ Returns the path of the launched executable.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -44585,7 +44585,7 @@ Returns the file path with corrected capitalization.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -44629,7 +44629,7 @@ Returns true if the directory was successfully changed, otherwise false is retur
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -44683,7 +44683,7 @@ This function creates a new file on the user's hard drive. The new file will ini
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -44717,7 +44717,7 @@ Returns the current folder location.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -44754,7 +44754,7 @@ If any files or subfolders exist within the specified folder, it will not be del
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -44813,7 +44813,7 @@ It is not possible to restore deleted files. Use this feature with caution.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -44868,11 +44868,11 @@ Downloaded files are stored in a local cache. You do not need to implement an ad
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
-	WString src = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/ultraengine_logo.png";
+	WString src = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/Leadwerks_logo.png";
 	WString dst = GetPath(PATH_DOCUMENTS) + "/temp.png";
 
 	Print("Downloading...");
@@ -44912,7 +44912,7 @@ Returns the folder part of the specified path.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -44951,7 +44951,7 @@ Returns the extension part of the specified path.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -45006,7 +45006,7 @@ Returns true of the file exists and is hidden, otherwise false is returned.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -45074,7 +45074,7 @@ Returns the file time, in units of 100 nanosecond intervals that have elapsed si
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -45124,7 +45124,7 @@ Returns 1 if the specified path is a file, 2 if it is a folder, or 0 if it does 
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -45173,7 +45173,7 @@ Returns a string containing a file path.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -45221,7 +45221,7 @@ Returns an array of file names found within the directory. The array will be emp
 ```c++
  #include "pch.h"
  
-using namespace UltraEngine;
+using namespace Leadwerks;
  
 int main(int argc, const char* argv[])
 {
@@ -45255,8 +45255,8 @@ This function loads a C++ table from a JSON file or open stream.
 
 ## Syntax
 
-- [table](https://github.com/UltraEngine/tableplusplus#programming-guide) **LoadTable**(const [WString](WString.md)& path)
-- [table](https://github.com/UltraEngine/tableplusplus#programming-guide) **LoadTable**(shared_ptr<[WString](WString.md)\> stream)
+- [table](https://github.com/Leadwerks/tableplusplus#programming-guide) **LoadTable**(const [WString](WString.md)& path)
+- [table](https://github.com/Leadwerks/tableplusplus#programming-guide) **LoadTable**(shared_ptr<[WString](WString.md)\> stream)
 
 | Parameter | Description |
 |---|---|
@@ -45288,7 +45288,7 @@ Returns true if the directory was opened successfully, otherwise false is return
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -45320,7 +45320,7 @@ Returns an open stream for read and write operations if the file was successfull
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -45381,7 +45381,7 @@ Returns a new [Stream](Stream.md) object If the file was successfully read, othe
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -45427,7 +45427,7 @@ Returns the corrected file path.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -45456,7 +45456,7 @@ Returns true if the file was successfully renamed, otherwise false is returned.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -45504,11 +45504,11 @@ Returns true if the file exists and was executed, otherwise false is returned.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
-	RunFile("https://www.ultraengine.com");
+	RunFile("https://www.Leadwerks.com");
 	return 0;
 }
 
@@ -45522,7 +45522,7 @@ This function saves a table to a JSON file.
 
 ## Syntax
 
-- bool **SaveTable**(const [table](https://github.com/UltraEngine/tableplusplus)& t, const [WString](WString.md)& path)
+- bool **SaveTable**(const [table](https://github.com/Leadwerks/tableplusplus)& t, const [WString](WString.md)& path)
 
 | Parameter | Description |
 |---|---|
@@ -45565,7 +45565,7 @@ Returns the file path with the folder and extension removed.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -45601,7 +45601,7 @@ Returns the file path with the folder removed.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -45637,7 +45637,7 @@ Returns the file path with the extension removed.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -45677,7 +45677,7 @@ Returns an open stream for write operations if the file was successfully created
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -45993,12 +45993,12 @@ To combine programmatic movement with animation, this method should be called af
 
 This example will load and display an animated model, but we will add code to turn the character's head back and forth as they walk.
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/bone_setrotation.jpg)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/bone_setrotation.jpg)
 
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -46027,7 +46027,7 @@ int main(int argc, const char* argv[])
 
     //Model by PixelMannen
     //https://opengameart.org/content/fox-and-shiba
-    auto model = LoadModel(world, "https://github.com/UltraEngine/Documentation/raw/master/Assets/Models/Characters/Fox.glb");
+    auto model = LoadModel(world, "https://github.com/Leadwerks/Documentation/raw/master/Assets/Models/Characters/Fox.glb");
     model->SetScale(0.05);
     model->Animate(1);
     model->SetRotation(0, -90, 0);
@@ -46072,12 +46072,12 @@ To combine programmatic movement with animation, this method should be called af
 
 This example will load and display an animated model, but we will add code to give the character a supersized noggin.
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/bone_setscale.jpg)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/bone_setscale.jpg)
 
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -46106,7 +46106,7 @@ int main(int argc, const char* argv[])
 
     //Model by PixelMannen
     //https://opengameart.org/content/fox-and-shiba
-    auto model = LoadModel(world, "https://github.com/UltraEngine/Documentation/raw/master/Assets/Models/Characters/Fox.glb");
+    auto model = LoadModel(world, "https://github.com/Leadwerks/Documentation/raw/master/Assets/Models/Characters/Fox.glb");
     model->SetScale(0.05);
     model->Animate(1);
     model->SetRotation(0, -90, 0);
@@ -46154,12 +46154,12 @@ To combine programmatic movement with animation, this method should be called af
 
 This example will load and display an animated model, but we will add code to turn the character's head back and forth as they walk.
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/bone_setrotation.jpg)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/bone_setrotation.jpg)
 
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -46188,7 +46188,7 @@ int main(int argc, const char* argv[])
 
     //Model by PixelMannen
     //https://opengameart.org/content/fox-and-shiba
-    auto model = LoadModel(world, "https://github.com/UltraEngine/Documentation/raw/master/Assets/Models/Characters/Fox.glb");
+    auto model = LoadModel(world, "https://github.com/Leadwerks/Documentation/raw/master/Assets/Models/Characters/Fox.glb");
     model->SetScale(0.05);
     model->Animate(1);
     model->SetRotation(0, -90, 0);
@@ -46251,7 +46251,7 @@ Returns the usable area of the screen.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -46300,7 +46300,7 @@ Returns an array of all displays currently in use, with the primary display in t
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -46339,7 +46339,7 @@ Returns the display's position on the bounding virtual display.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -46381,7 +46381,7 @@ Returns the scaling factor of this display.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -46424,7 +46424,7 @@ Returns the display's size, in screen pixels.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -46498,7 +46498,7 @@ This example creates a box brush from scratch.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -46793,7 +46793,7 @@ Returns the font's line height. For most fonts, this will be the distance betwee
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 void main(const char* args, const int argc)
 {
@@ -46859,7 +46859,7 @@ Returns the width the text will be when rendered.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 void main(const char* args, const int argc)
 {
@@ -46927,7 +46927,7 @@ Returns the loaded font, or NULL of the font could not be loaded.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 void main(const char* args, const int argc)
 {
@@ -47005,7 +47005,7 @@ This method will cause the contents of the framebuffer to be copied to a [Pixmap
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 void main(const char* args, const int argc)
 {
@@ -47090,7 +47090,7 @@ A framebuffer cannot be created on a window that uses the WINDOW_RESIZABLE windo
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 void main(const char* args, const int argc)
 {
@@ -47142,7 +47142,7 @@ Returns an array of captured frames and clears the stored items.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 void main(const char* args, const int argc)
 {
@@ -47417,14 +47417,14 @@ This method sets the maximum vertex displacement distance.
 
 ## Example
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/tessellation.jpg)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/tessellation.jpg)
 
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
-const WString remotepath = "https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets";
+const WString remotepath = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets";
 
 int main(int argc, const char* argv[])
 {
@@ -47521,12 +47521,12 @@ Metallic materials use reflections for their color. Therefore you should call [W
 
 ## Example
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/material_setroughness.jpg)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/material_setroughness.jpg)
 
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -47548,8 +47548,8 @@ int main(int argc, const char* argv[])
     camera->SetPosition(0, 0, -10);
     camera->SetFOV(50);
 
-    auto specmap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Environment/Storm/specular.dds");
-    auto diffmap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Environment/Storm/diffuse.dds");
+    auto specmap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Environment/Storm/specular.dds");
+    auto diffmap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Environment/Storm/diffuse.dds");
 
     world->SetEnvironmentMap(specmap, ENVIRONMENTMAP_SPECULAR);
     world->SetEnvironmentMap(diffmap, ENVIRONMENTMAP_DIFFUSE);
@@ -47598,12 +47598,12 @@ This method sets the roughness of a material. A material with low roughness will
 
 ## Example
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/material_setroughness.jpg)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/material_setroughness.jpg)
 
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -47625,8 +47625,8 @@ int main(int argc, const char* argv[])
     camera->SetPosition(0, 0, -10);
     camera->SetFOV(50);
 
-    auto specmap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Environment/Storm/specular.dds");
-    auto diffmap = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Environment/Storm/diffuse.dds");
+    auto specmap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Environment/Storm/specular.dds");
+    auto diffmap = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Environment/Storm/diffuse.dds");
 
     world->SetEnvironmentMap(specmap, ENVIRONMENTMAP_SPECULAR);
     world->SetEnvironmentMap(diffmap, ENVIRONMENTMAP_DIFFUSE);
@@ -47697,9 +47697,9 @@ Tessellation will only be used if the camera has it enabled with [Camera::SetTes
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
-const WString remotepath = "https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets";
+const WString remotepath = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets";
 
 int main(int argc, const char* argv[])
 {
@@ -47789,14 +47789,14 @@ This method sets the transparency mode of the material.
 
 ## Example
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/refraction.jpg)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/refraction.jpg)
 
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
-const WString remotepath = "https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets";
+const WString remotepath = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets";
 
 int main(int argc, const char* argv[])
 {
@@ -48274,7 +48274,7 @@ Vertex colors are not compatible with skinned meshes.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -48913,7 +48913,7 @@ Returns a new texture buffer object.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -49169,7 +49169,7 @@ Rectangle tiles will be orientated around their top-left corner by default.
 
 For text files, the text alignment flags can be used to control the orientation of the text around the tile handle. The default orientation is top-left.
 
-![](https://github.com/UltraEngine/Documentation/blob/master/Images/textalignment.png?raw=true)
+![](https://github.com/Leadwerks/Documentation/blob/master/Images/textalignment.png?raw=true)
 
 ## Returns
 
@@ -49543,7 +49543,7 @@ This method makes the window gain the keyboard focus and brings it to the top of
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -49592,7 +49592,7 @@ Returns the focused window, or NULL if no application window has the focus.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -49658,7 +49658,7 @@ Returns the window client size.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -49724,7 +49724,7 @@ This method uses a global state to detect when the window has been closed. If tw
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -49786,7 +49786,7 @@ This function is used to create a new window.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -49823,7 +49823,7 @@ This method resets the key button states.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -49880,7 +49880,7 @@ This method resets the mouse button states, the mouse wheel position, and the ra
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -49958,7 +49958,7 @@ Returns the system window handle. The return type depends on the platform the pr
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -50027,7 +50027,7 @@ Returns the mouse screen position in the x and y components of the vector, and t
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -50087,7 +50087,7 @@ Returns the window position.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -50147,7 +50147,7 @@ Returns the window size.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -50324,7 +50324,7 @@ Any of the following key codes can be used in this command.
 
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -50498,7 +50498,7 @@ Any of the following key codes can be used in this command.
 
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -50561,7 +50561,7 @@ Returns true if the specified mouse button is currently pressed, otherwise false
 
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -50632,7 +50632,7 @@ This method uses a global state to track whether any MOUSEDOWN events have occur
 
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -50685,7 +50685,7 @@ The window should be created with the WINDOW_RESIZABLE style flag included.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -50734,7 +50734,7 @@ Returns true if the window is maximized, otherwise false is returned.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -50797,7 +50797,7 @@ This method minimizes the window to the desktop taskbar.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -50858,7 +50858,7 @@ This method restores a window that is minimized or maximized to its previous pos
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -50960,7 +50960,7 @@ This method hides a window.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -51043,7 +51043,7 @@ This method moves the mouse pointer to the specified window coordinate.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -51106,7 +51106,7 @@ This method sets the window's position and size.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -51174,7 +51174,7 @@ Returns the transformed coordinate relative to the destination window.
 
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -51323,7 +51323,7 @@ If any event listener callback triggered by this event returns false, no further
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -51407,7 +51407,7 @@ The first example shows another way to quit the program when the window is close
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 bool EventCallback(const Event& ev, shared_ptr<Object> extra)
 {
@@ -51440,7 +51440,7 @@ The example below demonstrates how an event listener can be used for custom resi
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 bool EventCallback(const Event& ev, shared_ptr<Object> extra)
 {
@@ -51511,7 +51511,7 @@ Returns true of the event queue has any events waiting, otherwise false is retur
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -51571,7 +51571,7 @@ Use [PeekEvent](PeekEvent.md) to check if any events are available before callin
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -51644,7 +51644,7 @@ Returns the loaded icon object if successful, otherwise NULL is returned.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -51703,7 +51703,7 @@ Returns a pixmap at the specified scale.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -51798,7 +51798,7 @@ The first example shows how to create an interface directly on a window for an e
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -52239,7 +52239,7 @@ Color schemes are stored in JSON format and define an RGB color for various widg
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -52316,7 +52316,7 @@ When an interface is created directly on a window it will automatically receive 
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -52422,7 +52422,7 @@ If you make all widget positions and sizes a multiple of 4, all coordinates will
 
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 bool Callback(const Event& ev, shared_ptr<Object> extra)
 {
@@ -52575,17 +52575,17 @@ If the pixmap format does not support blitting, then false is returned.
 
 ## Example
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/pixmap_blit.png)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/pixmap_blit.png)
 
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
     // Load pixmap
-    auto pixmap = LoadPixmap("https://github.com/UltraEngine/Documentation/raw/master/Assets/Materials/Brick/brickwall01.dds");
+    auto pixmap = LoadPixmap("https://github.com/Leadwerks/Documentation/raw/master/Assets/Materials/Brick/brickwall01.dds");
 
     // Convert to RGBA format if needed
     if (pixmap->format != TEXTURE_RGBA) pixmap = pixmap->Convert(TEXTURE_RGBA);
@@ -52627,7 +52627,7 @@ Returns a pixmap with the new pixel format if successful, otherwise NULL is retu
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -52723,7 +52723,7 @@ Returns a new pixmap object.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -52803,7 +52803,7 @@ This method writes each pixel of the pixmap with the specified color.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -52877,7 +52877,7 @@ Returns the loaded pixmap, or NULL if no pixmap was loaded.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -52938,7 +52938,7 @@ This method will not work with compressed pixel formats.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -53011,7 +53011,7 @@ If successful a new pixmap is returned, otherwise nil is returned. Pixmaps that 
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -53106,7 +53106,7 @@ This method will not work with compressed pixel formats.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -53185,7 +53185,7 @@ Returns a new timer object.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -53508,7 +53508,7 @@ Returns the index of the new widget item.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -53570,7 +53570,7 @@ Returns a new treeview node if called by a treeview widget, otherwise NULL is re
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -53630,7 +53630,7 @@ This method clears all widget items and redraws the widget.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -53692,7 +53692,7 @@ Returns the widget client size. This is the area inside the widget with all bord
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -53756,7 +53756,7 @@ Returns a new button object.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -53835,7 +53835,7 @@ The combobox widget displays a drop-down box the user can select an item from. T
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -53900,7 +53900,7 @@ The label widget displays a read-only block of text.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -53954,7 +53954,7 @@ Returns a new widget, or NULL if the interface was not created on a window.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -54040,7 +54040,7 @@ int main(int argc, const char* argv[])
             }
             else if (ev.source == menu_helpcontents)
             {
-                RunFile("https://www.ultraengine.com/learn");
+                RunFile("https://www.Leadwerks.com/learn");
             }
             break;
         case EVENT_WINDOWCLOSE:
@@ -54077,7 +54077,7 @@ The listbox widget displays a vertical list of items. The widget emits a WIDGETA
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -54151,7 +54151,7 @@ Returns a new panel widget.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -54214,7 +54214,7 @@ Returns a new progress bar widget.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 bool UpdateProgress(const Event& e, shared_ptr<Object> extra)
 {
@@ -54287,7 +54287,7 @@ Returns a new slider widget.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -54349,7 +54349,7 @@ The tabber widget is a tabbed panel that allows the user to select different "pa
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -54443,7 +54443,7 @@ The TEXTFIELD_DEFAULT style flag is equal to TEXTFIELD_LOSEFOCUSACTIONEVENT + TE
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -54517,7 +54517,7 @@ When the TEXTAREA_WORDWRAP style is used whitespace characters may be optimized 
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -54593,7 +54593,7 @@ The SORT style can be used to automatically sort treeview nodes alphabetically.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -54703,7 +54703,7 @@ The following methods can be overridden to control custom widget behavior:
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 //Declare new style constants
 enum CustomWidgetStyle
@@ -54940,7 +54940,7 @@ Returns the widget item text at the specified index.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -55047,7 +55047,7 @@ Returns the widget position.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -55108,7 +55108,7 @@ Returns the selected widget item index, or -1 if no item is selected.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -55169,7 +55169,7 @@ Returns the selected treeview node, or NULL if none is selected.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -55258,7 +55258,7 @@ Returns the widget size.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -55318,7 +55318,7 @@ Returns the widget state. This may be WIDGETSTATE_SELECTED, WIDGETSTATE_UNSELECT
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -55380,7 +55380,7 @@ Returns the widget text.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -55438,7 +55438,7 @@ Returns the currently set widget value.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -55717,7 +55717,7 @@ In most cases a widget will be automatically drawn when needed, but this method 
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -55805,7 +55805,7 @@ This method removes the item at the specified index.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -55865,7 +55865,7 @@ For use with listbox and combobox widgets, this method selects a widget item.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -55926,7 +55926,7 @@ This method sets the selection state of a tree view node.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -56040,7 +56040,7 @@ This method sets a widget's color value.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -56093,7 +56093,7 @@ This method sets the font weight to make text bold or normal.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -56160,7 +56160,7 @@ This method sets the font scale to make text relatively larger or smaller. The f
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -56241,7 +56241,7 @@ This method adds an icon to the widget.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -56315,7 +56315,7 @@ This method sets a widget item's text and redraws the widget.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -56382,7 +56382,7 @@ This method controls the way a widget behaves when its parent is resized or when
 
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -56463,7 +56463,7 @@ The parent widget may be NULL if you are deleting the widget.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -56523,7 +56523,7 @@ This method sets a widget pixmap. It is preferable to use the [Widget::SetIcon](
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -56576,7 +56576,7 @@ This method sets the progress complete to display, for a progress bar widget.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 bool UpdateProgress(const Event& e, shared_ptr<Object> extra)
 {
@@ -56647,7 +56647,7 @@ If this method is used with a slider widget that uses the SCROLLBAR slider style
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -56719,7 +56719,7 @@ This method sets the widget position and height.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -56776,7 +56776,7 @@ This method sets the widget state. The widget state may be WIDGETSTATE_SELECTED,
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -56828,7 +56828,7 @@ This method sets the widget text.
 ```c+++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -56895,7 +56895,7 @@ This method works by creating a "virtual" pixmap that stores no pixel data, and 
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -56925,7 +56925,7 @@ int main(int argc, const char* argv[])
     auto panel = CreatePanel(ui->background->size.x / 2 - 256, ui->background->size.y / 2 - 256, 512, 512, ui->background);
 
     //Load and assign a texture to the panel
-    auto tex = LoadTexture("https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets/Materials/Ground/river_small_rocks_diff_4k.dds");
+    auto tex = LoadTexture("https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets/Materials/Ground/river_small_rocks_diff_4k.dds");
     panel->SetTexture(tex);
 
     while (true)
@@ -56974,7 +56974,7 @@ This method sets the value of a slider widget.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -57522,7 +57522,7 @@ Returns the length of the vector.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -57553,7 +57553,7 @@ Returns the normalized vector. If the magnitude of this vector is zero, a vector
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -57612,7 +57612,7 @@ Returns the distance between this point and the specified position.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -57653,7 +57653,7 @@ Returns the dot product of this vector and the specified vector.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -57701,7 +57701,7 @@ Returns the inverse vector.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -57734,7 +57734,7 @@ Returns the length of the vector.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -57765,7 +57765,7 @@ Returns the normalized vector. If the magnitude of this vector is zero, a vector
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -57805,7 +57805,7 @@ The cross product calculates a vector that is perpindicular to both input vector
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -57843,7 +57843,7 @@ Returns the reflected vector.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -57919,7 +57919,7 @@ Returns the absolute value.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -57953,7 +57953,7 @@ Returns the arc cosine.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -57991,7 +57991,7 @@ Returns the alpha component of the color.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -58031,7 +58031,7 @@ Returns the arc sine.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -58076,7 +58076,7 @@ Returns the arc tangent, or the angle given by the vector XY.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -58114,7 +58114,7 @@ Returns the blue component of the color.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -58150,7 +58150,7 @@ Returns the upper integer value.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -58189,7 +58189,7 @@ The closest value to the input value that is between the specified minimum and m
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -58223,7 +58223,7 @@ Returns the cosine of the specified angle.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -58261,7 +58261,7 @@ Returns a string containing the hexadecimal number.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -58298,7 +58298,7 @@ Returns the angle, converted to degrees.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -58331,7 +58331,7 @@ Returns the smallest angle between the two angles, in degrees.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -58365,7 +58365,7 @@ Returns the lower integer value.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -58396,7 +58396,7 @@ Returns the green component of the color.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -58435,7 +58435,7 @@ Returns a string containing the hexadecimal number.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -58469,7 +58469,7 @@ Returns the highest of the two specified values.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -58504,7 +58504,7 @@ Returns the lowest of the two specified values.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -58545,7 +58545,7 @@ Returns the result of the linear interpolation.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -58605,7 +58605,7 @@ Returns the result of the modulus operation.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -58641,7 +58641,7 @@ Returns the angle, converted to radians.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -58679,7 +58679,7 @@ Returns a psuedorandom number.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -58712,7 +58712,7 @@ Returns the red component of the color.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -58754,7 +58754,7 @@ Returns an RGBA color packed into a single integer. The individual color channel
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -58790,7 +58790,7 @@ Returns the nearest integer value.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -58814,7 +58814,7 @@ This functions sets the seed for psuedorandom number calculation.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -58853,7 +58853,7 @@ Returns the sine of the specified angle.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -59124,7 +59124,7 @@ When a buffer is first created its contents are random. This method sets each by
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -59162,7 +59162,7 @@ A runtime error will occur if the source or destination range lies outside of th
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -59208,7 +59208,7 @@ If the memory is allocated successfully a new buffer object is returned, otherwi
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -59256,7 +59256,7 @@ Caution should be exercised when using this command. The buffer cannot be resize
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -59296,7 +59296,7 @@ The pointer this method returns may become invalid if the buffer is resized. To 
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -59341,7 +59341,7 @@ Returns the size of the allocated memory block, in bytes.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -59383,7 +59383,7 @@ Returns the loaded buffer if successful, otherwise NULL is returned.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -59437,7 +59437,7 @@ A runtime error will occur if the read range lies outside of the buffer extents.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -59485,7 +59485,7 @@ A runtime error will occur if the read range lies outside of the buffer extents.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -59536,7 +59536,7 @@ A runtime error will occur if the read range lies outside of the buffer extents.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -59583,7 +59583,7 @@ A runtime error will occur if the read range lies outside of the buffer extents.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -59629,7 +59629,7 @@ A runtime error will occur if the read range lies outside of the buffer extents.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -59680,7 +59680,7 @@ A runtime error will occur if the read range lies outside of the buffer extents.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -59719,7 +59719,7 @@ A runtime error will occur if the read range lies outside of the buffer extents.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -59754,7 +59754,7 @@ A runtime error will occur if the destination range lies outside of the buffer e
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -59799,7 +59799,7 @@ A runtime error will occur if the destination range lies outside of the buffer e
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -59843,7 +59843,7 @@ A runtime error will occur if the destination range lies outside of the buffer e
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -59888,7 +59888,7 @@ A runtime error will occur if the destination range lies outside of the buffer e
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -59932,7 +59932,7 @@ A runtime error will occur if the destination range lies outside of the buffer e
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -59977,7 +59977,7 @@ The buffer must have enough space to store the string plus an extra NULL charact
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -60013,7 +60013,7 @@ The buffer must have enough space to store the string plus an extra NULL short v
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -60047,7 +60047,7 @@ Returns true if the memory block is successfully resized, otherwise false is ret
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -60087,7 +60087,7 @@ Returns true if the file is saved successfully, otherwise false is returned.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -60181,7 +60181,7 @@ if the [Resize](Buffer_Resize.md) method is called on a StreamBuffer object, no 
 
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -60242,7 +60242,7 @@ Returns a new Mutex object.
 
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 shared_ptr<Mutex> mutex = CreateMutex();
 int countprimenumbers = 0;
@@ -60313,7 +60313,7 @@ Use of mutexes locks should be minimized, as they can slow down multithreaded co
 
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 shared_ptr<Mutex> mutex = CreateMutex();
 int countprimenumbers = 0;
@@ -60384,7 +60384,7 @@ Use of mutexes locks should be minimized, as they can slow down multithreaded co
 
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 shared_ptr<Mutex> mutex = CreateMutex();
 int countprimenumbers = 0;
@@ -60467,7 +60467,7 @@ Returns a new semaphore object.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 shared_ptr<Object> EntryPoint(shared_ptr<Object> extra)
 {
@@ -60527,7 +60527,7 @@ This method sets the semaphore to the signaled state and releases any threads th
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 shared_ptr<Object> EntryPoint(shared_ptr<Object> extra)
 {
@@ -60587,7 +60587,7 @@ This method waits until the semaphore is signaled by another thread. If the sema
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 shared_ptr<Object> EntryPoint(shared_ptr<Object> extra)
 {
@@ -60689,7 +60689,7 @@ Returns a new thread object.
 
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 void CalcPrimeNumbers(const int start, const int size, std::vector<int>& results)
 {
@@ -60756,7 +60756,7 @@ If the thread is finished the thread result is returned, otherwise NULL is retur
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 //The returned value of the thread entry point will be used as the thread result
 shared_ptr<Object> MyFunc(shared_ptr<Object> o)
@@ -60868,7 +60868,7 @@ Returns the maximum number of threads that can run at once.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -60909,7 +60909,7 @@ This method pauses the calling thread until the specified thread is finished run
 
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 void CalcPrimeNumbers(const int start, const int size)
 {
@@ -61021,7 +61021,7 @@ This example shows one of the simplest possible networked programs. The order of
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -61220,7 +61220,7 @@ This example shows one of the simplest possible networked programs. The order of
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -61374,7 +61374,7 @@ This can be good to use if you are not sure if the object is non-null.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -61412,7 +61412,7 @@ You can cast to a derived type using the [Object::As](Object_As.md) method.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 class MyClass : public Object
 {
@@ -61492,7 +61492,7 @@ If you want to create differently sized characters with accurate navigation, you
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -61586,7 +61586,7 @@ Returns true if a path was plotted to the destination, otherwise false is return
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -61731,7 +61731,7 @@ This method will cancel movement to a destination, if it is active, and the agen
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -61841,7 +61841,7 @@ You do not need to call this method, as the navigation mesh will be updated in t
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -61948,7 +61948,7 @@ Returns a new Navmesh object.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -62047,7 +62047,7 @@ Returns a variable-sized array containing the plotted path points. If a path cou
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -62148,7 +62148,7 @@ Returns a valid position on the navigation mesh.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -62251,7 +62251,7 @@ In this example the entire scene is shifted 100 meters to the right.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -62347,7 +62347,7 @@ This example tilts the scene and the navigation mesh by 45 degrees. Note that th
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -62477,7 +62477,7 @@ Returns a new collider object.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -62509,7 +62509,7 @@ int main(int argc, const char* argv[])
     ground->SetColor(0, 1, 0);
 
     //Load model
-    auto model = LoadModel(world, "https://github.com/UltraEngine/Documentation/raw/master/Assets/Models/Containers/crate01.glb");
+    auto model = LoadModel(world, "https://github.com/Leadwerks/Documentation/raw/master/Assets/Models/Containers/crate01.glb");
     model->SetPosition(0, 5, 0);
     model->SetRotation(0, 0, 15);
     model->SetMass(1);
@@ -62563,7 +62563,7 @@ Returns a new collider object.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -62636,7 +62636,7 @@ This function creates a complex collision shape that is made up of multiple sub-
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -62776,7 +62776,7 @@ Returns a new collider object.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -62864,7 +62864,7 @@ Returns a new collider object.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -62940,7 +62940,7 @@ This function creates a convex hull that encapsulates all vertices of the input 
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -63017,7 +63017,7 @@ An entity that uses a mesh collider will remain stationary and will not react to
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -63045,7 +63045,7 @@ int main(int argc, const char* argv[])
     light->SetRotation(45, 35, 0);
 
     //Load model
-    auto model = LoadModel(world, "https://github.com/UltraEngine/Documentation/raw/master/Assets/Models/Structures/wooden%20bridge.glb");
+    auto model = LoadModel(world, "https://github.com/Leadwerks/Documentation/raw/master/Assets/Models/Structures/wooden%20bridge.glb");
     model->SetRotation(0, 90, 0);
 
     //Create collision
@@ -63106,7 +63106,7 @@ Returns a new collider object.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -63226,7 +63226,7 @@ Returns a new joint.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -63303,7 +63303,7 @@ Returns a new joint object.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -63384,7 +63384,7 @@ To control the entity rotation, you must call [Joint::SetMaxTorque](Joint_SetMax
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -63461,7 +63461,7 @@ Returns a new joint.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -63541,7 +63541,7 @@ Returns a new joint object.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -63623,7 +63623,7 @@ Returns the current angle of a hinge joint in degrees, or position of a slider j
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -63703,7 +63703,7 @@ This methods sets the friction of a hinge or slider joint.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -63781,7 +63781,7 @@ For ball and socket joints, if the minimum limit is set to zero and the maximum 
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -63857,7 +63857,7 @@ This method sets the maximum force a motorized slider or kinematic joint can app
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -63928,7 +63928,7 @@ This method sets the maximum torque a motorized hinge or kinematic joint can app
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -64014,7 +64014,7 @@ This method will have no effect on hinge joints until [Joint::SetMaxForce](Joint
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -64096,7 +64096,7 @@ Calling this method with zero for the spring parameter will disable spring behav
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -64211,7 +64211,7 @@ To avoid forcefully terminating a running process call the [Process::Wait](Proce
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -64288,7 +64288,7 @@ If the program was launched a new process is returned, otherwise NULL is returne
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -64323,7 +64323,7 @@ Returns the process status. This may be PROCESS_RUNNING or PROCESS_FINISHED. The
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 #ifdef _WIN32
 WString apppath = "C:/Windows/notepad.exe";
@@ -64372,7 +64372,7 @@ This method will close the handle to the finished process. You do not need to ca
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -64486,7 +64486,7 @@ Returns the first position in the string where the search term is found, or -1 i
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -64513,7 +64513,7 @@ Returns the number of characters in the string.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -64544,7 +64544,7 @@ Returns the leftmost characters of the string. If the count parameter is equal t
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -64570,7 +64570,7 @@ Returns the string, converted to lowercase.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -64603,7 +64603,7 @@ Returns a string extracted from the specified position and length.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -64636,7 +64636,7 @@ Returns the string with all instances of the search term replaced with the repla
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -64667,7 +64667,7 @@ Returns the rightmost characters of the string. If the count parameter is equal 
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -64705,7 +64705,7 @@ If the delimiter is not found in the string, the entire string will be returned.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -64792,7 +64792,7 @@ Returns the string with whitespace characters removed from the beginning and end
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -64819,7 +64819,7 @@ Returns the string, converted to uppercase.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -64869,7 +64869,7 @@ Returns the encrypted string.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -64940,7 +64940,7 @@ Returns the first position in the string where the search term is found, or -1 i
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -64972,7 +64972,7 @@ Returns the leftmost characters of the string. If the count parameter is equal t
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -65000,7 +65000,7 @@ Returns the number of characters in the string.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -65027,7 +65027,7 @@ Returns the string, converted to lowercase.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -65060,7 +65060,7 @@ Returns a string extracted from the specified position and length.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -65093,7 +65093,7 @@ Returns the string with all instances of the search term replaced with the repla
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -65124,7 +65124,7 @@ Returns the rightmost characters of the string. If the count parameter is equal 
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -65161,7 +65161,7 @@ If the delimiter is not found in the string, the entire string will be returned.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -65245,7 +65245,7 @@ Returns a narrow string.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -65301,7 +65301,7 @@ Returns a narrow string with UTF-8 encoding.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -65356,7 +65356,7 @@ Returns the string with whitespace characters removed from the beginning and end
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -65385,7 +65385,7 @@ Returns the string, converted to uppercase.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -65420,7 +65420,7 @@ Returns the encrypted string.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -65739,7 +65739,7 @@ L->new_usertype<Vampire>
 You should also define the SOL_BASE_CLASSES macro in your header file. Note that the class namespaces must be explicitly defined:
 
 ```c++
-SOL_BASE_CLASSES(Vampire, Monster, UltraEngine::Object);
+SOL_BASE_CLASSES(Vampire, Monster, Leadwerks::Object);
 ```
 
 Note that this macro must be placed *outside* of any namespace.
@@ -65827,7 +65827,7 @@ Here is a simple test that demonstrates wide strings in Lua with concatenation:
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -65857,7 +65857,7 @@ sol::table Monster::debug(sol::this_state ts) const
 
 ## Lua Modules
 
-Lua modules allow scripts to execute code from dynamically linked libraries. You can use the version of Lua found [here](https://github.com/UltraEngine/Lua5.4) to build modules for use with Leadwerks. Lua modules should be placed in the "Scripts/Modules" subfolder in your game's directory.
+Lua modules allow scripts to execute code from dynamically linked libraries. You can use the version of Lua found [here](https://github.com/Leadwerks/Lua5.4) to build modules for use with Leadwerks. Lua modules should be placed in the "Scripts/Modules" subfolder in your game's directory.
 
 ## Additional Information
 
@@ -65882,7 +65882,7 @@ This command executes a Lua function call.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 // Function for showing return values
 void DisplayReturnValue(sol::object val)
@@ -65971,7 +65971,7 @@ Returns true if the string was successfully executed, otherwise false is returne
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main()
 {
@@ -65993,7 +65993,7 @@ int main()
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -66053,7 +66053,7 @@ This is an advanced feature. See the Lua and sol documentation for more informat
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -66113,7 +66113,7 @@ This shows a typical setup for the C++ side of a Lua program.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -66172,7 +66172,7 @@ This shows a typical setup for the C++ side of a Lua program.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 void ExecuteDir(const WString& path)
 {
@@ -66236,7 +66236,7 @@ int main(int argc, const char* argv[])
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -66388,7 +66388,7 @@ Since GetStat() can return -1 if the value is not successfully retrieved, it is 
 #include "h"
 #include "Steamworks/Steamworks.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -66439,7 +66439,7 @@ See the [Steamworks documentation](https://partner.steamgames.com/doc/features/a
 #include "h"
 #include "Steamworks/Steamworks.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -66487,7 +66487,7 @@ See the [Steamworks documentation](https://partner.steamgames.com/doc/features/a
 #include "h"
 #include "Steamworks/Steamworks.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -66542,7 +66542,7 @@ String data will be converted to UTF-8 before sending.
 #include "Steamworks/Steamworks.h"
 #include "ComponentSystem.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 class Player : public Object
 {
@@ -66618,7 +66618,7 @@ int main(int argc, const char* argv[])
     auto floor = CreateBox(world, 50, 1, 50);
     floor->SetPosition(0, -0.5, 0);
     auto mtl = CreateMaterial();
-    mtl->SetTexture(LoadTexture("https://github.com/UltraEngine/Documentation/raw/master/Assets/Materials/Developer/griid_gray.dds"));
+    mtl->SetTexture(LoadTexture("https://github.com/Leadwerks/Documentation/raw/master/Assets/Materials/Developer/griid_gray.dds"));
     floor->SetMaterial(mtl);
 
     // Main loop
@@ -66771,7 +66771,7 @@ See the [Steamworks documentation](https://partner.steamgames.com/doc/features/m
 #include "h"
 #include "Steamworks/Steamworks.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -66851,7 +66851,7 @@ Returns the game's Steam app ID.
 #include "h"
 #include "Steamworks/Steamworks.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -66894,7 +66894,7 @@ Returns the game's Steam build ID.
 #include "h"
 #include "Steamworks/Steamworks.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -66943,7 +66943,7 @@ Returns the ID of the leaderboard if successful, otherwise zero is returned.
 #include "h"
 #include "Steamworks/Steamworks.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -67011,7 +67011,7 @@ See the [Steamworks documentation](https://partner.steamgames.com/doc/features/l
 #include "h"
 #include "Steamworks/Steamworks.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -67067,7 +67067,7 @@ Returns an array of lobbies that match the specified properties.
 #include "h"
 #include "Steamworks/Steamworks.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -67132,7 +67132,7 @@ Returns the maximum number of players allowed in the lobby.
 #include "h"
 #include "Steamworks/Steamworks.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -67184,7 +67184,7 @@ Returns an array of user IDs if the user is in the same lobby, otherwise an arra
 #include "h"
 #include "Steamworks/Steamworks.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -67240,7 +67240,7 @@ If the owner of a lobby leaves, ownership will be transfered to another user and
 #include "h"
 #include "Steamworks/Steamworks.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -67285,7 +67285,7 @@ This function gets a lobby property value for a given key.
 #include "h"
 #include "Steamworks/Steamworks.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -67365,7 +67365,7 @@ This example demonstrates lobbies, voice chat, and simple player movement.
 #include "Steamworks/Steamworks.h"
 #include "ComponentSystem.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 class Player : public Object
 {
@@ -67441,7 +67441,7 @@ int main(int argc, const char* argv[])
     auto floor = CreateBox(world, 50, 1, 50);
     floor->SetPosition(0, -0.5, 0);
     auto mtl = CreateMaterial();
-    mtl->SetTexture(LoadTexture("https://github.com/UltraEngine/Documentation/raw/master/Assets/Materials/Developer/griid_gray.dds"));
+    mtl->SetTexture(LoadTexture("https://github.com/Leadwerks/Documentation/raw/master/Assets/Materials/Developer/griid_gray.dds"));
     floor->SetMaterial(mtl);
 
     // Main loop
@@ -67585,7 +67585,7 @@ Returns the statistic value, or -1 if the value cannot be retrieved.
 #include "h"
 #include "Steamworks/Steamworks.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -67635,7 +67635,7 @@ Returns a pixmap with the user's profile picture.
 #include "Steamworks/Steamworks.h"
 #include "ComponentSystem.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -67679,7 +67679,7 @@ Returns the user ID.
 #include "h"
 #include "Steamworks/Steamworks.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -67750,7 +67750,7 @@ Returns the user's display name.
 #include "h"
 #include "Steamworks/Steamworks.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -67792,7 +67792,7 @@ Returns true if Steamworks is successfully initialized, otherwise false is retur
 #include "h"
 #include "Steamworks/Steamworks.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -67858,7 +67858,7 @@ Returns true if the lobby is successfully joined, otherwise false is returned.
 #include "h"
 #include "Steamworks/Steamworks.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -68008,7 +68008,7 @@ When voice recording is active, your program should provide a visual cue showing
 #include "h"
 #include "Steamworks/Steamworks.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -68150,7 +68150,7 @@ This example demonstrates lobbies, voice chat, and simple player movement.
 #include "Steamworks/Steamworks.h"
 #include "ComponentSystem.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 class Player : public Object
 {
@@ -68226,7 +68226,7 @@ int main(int argc, const char* argv[])
     auto floor = CreateBox(world, 50, 1, 50);
     floor->SetPosition(0, -0.5, 0);
     auto mtl = CreateMaterial();
-    mtl->SetTexture(LoadTexture("https://github.com/UltraEngine/Documentation/raw/master/Assets/Materials/Developer/griid_gray.dds"));
+    mtl->SetTexture(LoadTexture("https://github.com/Leadwerks/Documentation/raw/master/Assets/Materials/Developer/griid_gray.dds"));
     floor->SetMaterial(mtl);
 
     // Main loop
@@ -68381,7 +68381,7 @@ Returns true if the score is successfully set, otherwise false is returned.
 #include "h"
 #include "Steamworks/Steamworks.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -68459,7 +68459,7 @@ When a lobby property changes an LOBBYDATACHANGED event will be emitted for all 
 #include "h"
 #include "Steamworks/Steamworks.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -68525,7 +68525,7 @@ Returns true if the user statistic is successfully stored, otherwise false is re
 #include "h"
 #include "Steamworks/Steamworks.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -68566,7 +68566,7 @@ This function should be called when a Steam app exits.
 #include "h"
 #include "Steamworks/Steamworks.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -68619,7 +68619,7 @@ See the [Steamworks documentation](https://partner.steamgames.com/doc/features/a
 #include "h"
 #include "Steamworks/Steamworks.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -68686,7 +68686,7 @@ This function should be called once per frame when a Steam app is running.
 #include "h"
 #include "Steamworks/Steamworks.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -68758,7 +68758,7 @@ On the Windows operating system the command output will be piped to a file store
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -68803,7 +68803,7 @@ If the user pressed the OK button 1 is returned. If the user presses the cancel 
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -68857,7 +68857,7 @@ Returns the current system time, in milliseconds.
 ```c+
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -68904,7 +68904,7 @@ This functions displays a message box.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 { 
@@ -68940,7 +68940,7 @@ If the user pressed the Yes button 1 is returned. If the user presses the cancel
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -68974,7 +68974,7 @@ This function prints a line of text to the program output.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -68999,7 +68999,7 @@ This function displays a file dialog and lets the user select a folder.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -69061,7 +69061,7 @@ Windows Bitmap (*.bmp):bmp;JPEG Image (*.jpg, *.jprg):jpg,jpeg
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -69088,7 +69088,7 @@ This function generates a critical error and exits the program.
 ```c++
 #include "pch.h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -69128,7 +69128,7 @@ This function should not be used to regulate time-sensitive processes. The accur
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -70739,7 +70739,7 @@ Returns a new world object.
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -70905,12 +70905,12 @@ If a filter callback is provided it will be called for each entity that is evalu
 
 ## Example
 
-![](https://raw.githubusercontent.com/UltraEngine/Documentation/master/Images/World_Pick.gif)
+![](https://raw.githubusercontent.com/Leadwerks/Documentation/master/Images/World_Pick.gif)
 
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 bool PickFilter(std::shared_ptr<Entity> entity, std::shared_ptr<Object> extra) {
     if (entity->GetCollider() == nullptr) { return false; }
@@ -71019,7 +71019,7 @@ This method is used to enable or disable statistics recording. Statistics record
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -71106,9 +71106,9 @@ The syncedframes parameter lets you control the exact number of frames that are 
 ## Example
 
 ```c++
-import UltraEngine;
+import Leadwerks;
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -71244,7 +71244,7 @@ You can access a collection of ready-to-use environment maps in the [downloads m
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
@@ -71266,7 +71266,7 @@ int main(int argc, const char* argv[])
     camera->SetPosition(0, 0, -2);
 
     //Set environment maps
-    const WString remotepath = "https://raw.githubusercontent.com/UltraEngine/Documentation/master/Assets";
+    const WString remotepath = "https://raw.githubusercontent.com/Leadwerks/Documentation/master/Assets";
     auto specmap = LoadTexture(remotepath + "/Materials/Environment/Storm/specular.dds");
     auto diffmap = LoadTexture(remotepath + "/Materials/Environment/Storm/diffuse.dds");
     world->SetEnvironmentMap(specmap, ENVIRONMENTMAP_BACKGROUND);
@@ -71375,7 +71375,7 @@ For greater precision, you can split physics updating up into multiple sub-steps
 ```c++
 #include "h"
 
-using namespace UltraEngine;
+using namespace Leadwerks;
 
 int main(int argc, const char* argv[])
 {
