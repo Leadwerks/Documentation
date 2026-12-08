@@ -4203,7 +4203,7 @@
                             "filename": "World_SetIblIntensity"
                         },
                         {
-                            "title": "SetIblIntensity",
+                            "title": "SetShadowQuality",
                             "filename": "World_SetShadowQuality"
                         },
                         {
