@@ -28,6 +28,6 @@ Some web-based features require a free [Leadwerks account](https://www.leadwerks
 
 ## AI Code Assistants
 
-If you are using an AI code assistant, please give them this link to retrieve the documentation: [https://github.com/Leadwerks/Documentation](https://github.com/Leadwerks/Documentation)
+If you are using an AI code assistant, please give it this link to retrieve the documentation: [https://github.com/Leadwerks/Documentation](https://github.com/Leadwerks/Documentation)
 
 Your computer may be temporarily blocked from accessing our site by an automated system if you instruct an LLM to fetch data from leadwerks.com.
