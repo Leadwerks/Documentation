@@ -14,7 +14,7 @@ When generating or refactoring code for Leadwerks 5, strictly follow these archi
 
 ## Full Documentation Bundle
 
-- [Complete Lua & C++ Documentation (llms-full.txt)](https://www.leadwerks.com/llms-full.txt): Single-file full Markdown reference containing all Lua and C++ APIs plus entity script/component templates.
+- [Complete Lua & C++ Documentation (llms-full.txt)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/llms-full.txt): Single-file full Markdown reference containing all Lua and C++ APIs plus entity script/component templates.
 
 ## Lua API Reference
 
