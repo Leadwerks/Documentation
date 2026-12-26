@@ -36,7 +36,6 @@ Base class: [Object](Object)
 | [SetMinSize](Window_SetMinSize.md) | Method | sets the minimum size the window can be resized to |
 | [SetMousePosition](Window_SetMousePosition.md) | Method | sets the mouse position |
 | [SetShape](Window_SetShape.md) | Method | sets the window position and size |
-| [Show](Window_Show.md) | Method | makes the window visible |
 | [ActiveWindow](ActiveWindow.md) | Function | returns the focused application window |
 | [CreateWindow](CreateWindow.md) | Function | creates a new window |
 | [TransformCoord](TransformCoord.md) | Function | transforms coordinates from one window to another |
