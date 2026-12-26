@@ -2,11 +2,13 @@
 
 This method sets the base Lod distance factor.
 
-- void **SetLodDistance**(number basefactor)
+- void **SetLodDistance**(number d1, number d2, number d3)
 
 | Parameter | Description |
 |---|---|
-| basefactor | distance factor for Lod changes |
+| d1 | distance at which the second LOD appears |
+| d2 | distance at which the third LOD appears |
+| d3 | distance at which the fourth LOD appears |
 
 ## Remarks
 
