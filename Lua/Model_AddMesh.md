@@ -4,11 +4,8 @@ This method creates or inserts an existing mesh on the model.
 
 ## Syntax
 
-- [Mesh](Mesh.md) **AddMesh**()
-- [Mesh](Mesh.md) **AddMesh**(number type = MESH_TRIANGLES)
-- [Mesh](Mesh.md) **AddMesh**(number type = MESH_TRIANGLES, number lod)
-- [Mesh](Mesh.md) **AddMesh**([Mesh](Mesh.md) mesh)
-- [Mesh](Mesh.md) **AddMesh**([Mesh](Mesh.md) mesh, number lod)
+- [Mesh](Mesh.md) **AddMesh**(number type = MESH_TRIANGLES, number lod = 1)
+- **AddMesh**([Mesh](Mesh.md) mesh, number lod = 1)
 
 | Parameter | Description |
 |---|---|
