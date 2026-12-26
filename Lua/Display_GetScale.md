@@ -4,7 +4,7 @@ This function retrieves the display scaling factor that is currently in use on t
 
 ## Syntax
 
-- [iVec2](iVec2.md) **GetScale**()
+- number **GetScale**()
 
 ## Returns
 
