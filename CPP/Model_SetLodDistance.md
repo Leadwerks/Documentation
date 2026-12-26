@@ -2,11 +2,13 @@
 
 This method sets the base Lod distance factor.
 
-- void **SetLodDistance**(const dFloat basefactor)
+- void **SetLodDistance**(const dFloat d0, const dFloat d1, const dFloat d2)
 
 | Parameter | Description |
 |---|---|
-| basefactor | distance factor for Lod changes |
+| d0 | distance at which the second LOD appears |
+| d1 | distance at which the third LOD appears |
+| d2 | distance at which the fourth LOD appears |
 
 ## Remarks
 
