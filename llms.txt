@@ -12,9 +12,10 @@ When generating or refactoring code for Leadwerks 5, strictly follow these archi
 4. **Namespace & Naming**: Never use `UltraEngine` namespaces or prefixes. In C++, use `using namespace Leadwerks;`.
 
 
-## Full Documentation Bundle
+## Full Documentation Bundles
 
-- [Complete Lua & C++ Documentation (llms-full.txt)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/llms-full.txt): Single-file full Markdown reference containing all Lua and C++ APIs plus entity script/component templates.
+- [Complete Lua Documentation (llms-lua.txt)](llms-lua.txt): Single-file Markdown reference containing all Lua APIs and entity script templates.
+- [Complete C++ Documentation (llms-cpp.txt)](llms-cpp.txt): Single-file Markdown reference containing all C++ APIs and entity component templates.
 
 ## Lua API Reference
 
@@ -154,8 +155,6 @@ When generating or refactoring code for Leadwerks 5, strictly follow these archi
 - [SetLooping (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/ParticleEmitter_SetLooping.md): Lua API documentation for SetLooping.
 - [Pivot (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/Pivot.md): Lua API documentation for Pivot.
 - [CreatePivot (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/CreatePivot.md): Lua API documentation for CreatePivot.
-- [CreateProbe (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/CreateProbe.md): Lua API documentation for CreateProbe.
-- [SetFadeDistance (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/Probe_SetFadeDistance.md): Lua API documentation for SetFadeDistance.
 - [Sprite (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/Sprite.md): Lua API documentation for Sprite.
 - [CreateSprite (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/CreateSprite.md): Lua API documentation for CreateSprite.
 - [LoadSprite (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/LoadSprite.md): Lua API documentation for LoadSprite.
@@ -587,9 +586,6 @@ When generating or refactoring code for Leadwerks 5, strictly follow these archi
 - [SetText (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/Widget_SetText.md): Lua API documentation for SetText.
 - [SetTexture (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/Widget_SetTexture.md): Lua API documentation for SetTexture.
 - [SetValue (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/Widget_SetValue.md): Lua API documentation for SetValue.
-- [SetIcon (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/WidgetBlock_SetIcon.md): Lua API documentation for SetIcon.
-- [SetPixmap (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/WidgetBlock_SetPixmap.md): Lua API documentation for SetPixmap.
-- [SetText (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/WidgetBlock_SetText.md): Lua API documentation for SetText.
 - [WidgetItem (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/WidgetItem.md): Lua API documentation for WidgetItem.
 - [Aabb (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/Aabb.md): Lua API documentation for Aabb.
 - [Update (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/Aabb_Update.md): Lua API documentation for Update.
@@ -687,7 +683,6 @@ When generating or refactoring code for Leadwerks 5, strictly follow these archi
 - [Save (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/Buffer_Save.md): Lua API documentation for Save.
 - [StreamBuffer (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/StreamBuffer.md): Lua API documentation for StreamBuffer.
 - [CreateStreamBuffer (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/CreateStreamBuffer.md): Lua API documentation for CreateStreamBuffer.
-- [Semaphore (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/Semaphore.md): Lua API documentation for Semaphore.
 - [Networking (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/Networking.md): Lua API documentation for Networking.
 - [Client (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/Client.md): Lua API documentation for Client.
 - [CreateClient (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/CreateClient.md): Lua API documentation for CreateClient.
@@ -750,37 +745,6 @@ When generating or refactoring code for Leadwerks 5, strictly follow these archi
 - [GetStatus (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/Process_GetStatus.md): Lua API documentation for GetStatus.
 - [Wait (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/Process_Wait.md): Lua API documentation for Wait.
 - [Strings (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/Strings.md): Lua API documentation for Strings.
-- [Find (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/String_Find.md): Lua API documentation for Find.
-- [GetSize (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/String_GetSize.md): Lua API documentation for GetSize.
-- [Left (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/String_Left.md): Lua API documentation for Left.
-- [Lower (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/String_Lower.md): Lua API documentation for Lower.
-- [Mid (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/String_Mid.md): Lua API documentation for Mid.
-- [Replace (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/String_Replace.md): Lua API documentation for Replace.
-- [Right (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/String_Right.md): Lua API documentation for Right.
-- [Split (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/String_Split.md): Lua API documentation for Split.
-- [StartsWith (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/String_StartsWith.md): Lua API documentation for StartsWith.
-- [ToFloat (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/String_ToFloat.md): Lua API documentation for ToFloat.
-- [ToInt (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/String_ToInt.md): Lua API documentation for ToInt.
-- [Trim (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/String_Trim.md): Lua API documentation for Trim.
-- [Upper (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/String_Upper.md): Lua API documentation for Upper.
-- [Uuid (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/Uuid.md): Lua API documentation for Uuid.
-- [Xor (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/String_Xor.md): Lua API documentation for Xor.
-- [Find (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/WString_Find.md): Lua API documentation for Find.
-- [Left (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/WString_Left.md): Lua API documentation for Left.
-- [GetSize (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/WString_GetSize.md): Lua API documentation for GetSize.
-- [Lower (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/WString_Lower.md): Lua API documentation for Lower.
-- [Mid (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/WString_Mid.md): Lua API documentation for Mid.
-- [Replace (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/WString_Replace.md): Lua API documentation for Replace.
-- [Right (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/WString_Right.md): Lua API documentation for Right.
-- [Split (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/WString_Split.md): Lua API documentation for Split.
-- [StartsWith (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/WString_StartsWith.md): Lua API documentation for StartsWith.
-- [ToFloat (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/WString_ToFloat.md): Lua API documentation for ToFloat.
-- [ToInt (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/WString_ToInt.md): Lua API documentation for ToInt.
-- [ToString (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/WString_ToString.md): Lua API documentation for ToString.
-- [ToUtf8String (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/WString_ToUtf8String.md): Lua API documentation for ToUtf8String.
-- [Trim (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/WString_Trim.md): Lua API documentation for Trim.
-- [Upper (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/WString_Upper.md): Lua API documentation for Upper.
-- [Xor (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/WString_Xor.md): Lua API documentation for Xor.
 - [Scripting (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/Scripting.md): Lua API documentation for Scripting.
 - [RunScript (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/RunScript.md): Lua API documentation for RunScript.
 - [AnimationStats (Lua)](https://raw.githubusercontent.com/Leadwerks/Documentation/refs/heads/master/Lua/AnimationStats.md): Lua API documentation for AnimationStats.
